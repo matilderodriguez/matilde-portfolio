@@ -70,11 +70,9 @@ window.addEventListener('hashchange', renderLocation);
 renderLocation();
 
 const directories = [
-    { name: 'DISCOVERY', index: 'Discovery Mode', records: ['mercury', 'pallas', 'invariance-lab', 'pattern-engine', 'code-lab', 'quick-interactive'] },
-    { name: 'METHODS', index: 'Methods', records: ['patterns', 'architecture', 'explanation', 'clarity', 'reusable', 'bridge', 'technical-writing', 'knowledge-design'] },
-    { name: 'TOOLS', index: 'Tools', records: ['tools', 'code-lab', 'response-systems', 'quick-interactive'] },
-    { name: 'PROJECTS', index: 'Projects', records: ['pixel-to-teach', 'curriculum-design', 'learning-design', 'before-learning', 'learning'] },
-    { name: 'ARCHIVE', index: 'Archive', records: ['failure-to-communicate', 'scale', 'map'] }
+    { name: 'PROJECTS', index: 'Professional Work', records: ['pixel-to-teach', 'curriculum-design', 'technical-writing', 'code-lab'] },
+    { name: 'METHODS', index: 'Methods', records: ['architecture', 'learning-design', 'learning', 'explanation', 'clarity', 'reusable', 'bridge', 'knowledge-design', 'before-learning', 'scale', 'tools'] },
+    { name: 'RESEARCH', index: 'Visual & Symbolic Research', records: ['research-atlas', 'patterns', 'mercury', 'pallas', 'failure-to-communicate', 'response-systems', 'invariance-lab', 'pattern-engine', 'quick-interactive', 'map'] }
 ];
 
 async function initialiseBIOS() {
@@ -89,6 +87,7 @@ async function initialiseBIOS() {
     const activities = new Map([...originalDocument.querySelectorAll('.activity-tile')].map(link => [
         link.hash.slice(1), { title: link.querySelector('strong').textContent, summary: link.querySelector('small').textContent }
     ]));
+    activities.set('research-atlas', {title:'Research Atlas', summary:'Personal visual, cultural and symbolic research.'});
     const directoryList = document.getElementById('bios-directories');
     const fileList = document.getElementById('bios-records');
     const index = document.getElementById('bios-index');
@@ -96,14 +95,14 @@ async function initialiseBIOS() {
     const open = document.getElementById('bios-open');
     const help = document.getElementById('bios-help');
     let currentDirectory = 0;
-    let currentRecord = 'mercury';
+    let currentRecord = 'pixel-to-teach';
 
     const serial = position => String(position + 1).padStart(2, '0');
     function filename(id) {
         const command = activities.get(id);
         const source = originalDocument.querySelector('.activity-tile[href="#' + id + '"] .activity-command');
         return (id === 'map' ? 'SYSTEM-DIRECTORY' :
-            command && id !== 'code-lab' ? source.textContent.split(' / ')[1] : id.toUpperCase()) + '.TXT';
+            command && source && id !== 'code-lab' ? source.textContent.split(' / ')[1] : id.toUpperCase()) + '.TXT';
     }
 
     function drawRecord(id) {
