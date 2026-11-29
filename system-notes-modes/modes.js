@@ -72,7 +72,7 @@ renderLocation();
 const directories = [
     { name: 'PROJECTS', index: 'Professional Work', records: ['pixel-to-teach', 'curriculum-design', 'technical-writing', 'code-lab'] },
     { name: 'METHODS', index: 'Methods', records: ['architecture', 'learning-design', 'learning', 'explanation', 'clarity', 'reusable', 'bridge', 'knowledge-design', 'before-learning', 'scale', 'tools'] },
-    { name: 'RESEARCH', index: 'Visual & Symbolic Research', records: ['research-atlas', 'patterns', 'mercury', 'pallas', 'failure-to-communicate', 'response-systems', 'invariance-lab', 'pattern-engine', 'quick-interactive', 'map'] }
+    { name: 'RESEARCH', index: 'Visual & Symbolic Research', records: ['research-atlas', 'patterns', 'mercury', 'pallas', 'failure-to-communicate', 'decision-maps', 'invariance-lab', 'pattern-engine', 'quick-interactive', 'map'] }
 ];
 
 async function initialiseBIOS() {
