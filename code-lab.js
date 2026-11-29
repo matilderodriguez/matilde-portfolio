@@ -3,87 +3,64 @@
 "use strict";
 function structural(input){
  const rows=input.split(/\r?\n/).filter(x=>x.trim()).map(x=>x.split("|").map(y=>y.trim()));
+ if(!rows.length)return "NO RECORDS / Enter a line to test its structure.";
  const counts=rows.map(x=>x.length);
- const uniform=rows.length>0&&rows.every(row=>row.length===3&&row.every(Boolean));
- return (uniform?"ALL RECORDS COMPLETE":"CHECK THE RECORDS / Each line needs three non-empty fields.")+"\nRecords: "+rows.length+"\nFields per record: "+(counts.join(", ")||"—")+"\nThis checks format, not accuracy.";
+ const bad=rows.flatMap((row,i)=>row.length!==3||row.some(x=>!x)?[i+1]:[]);
+ return "Fields per record: "+counts.join(" | ")+"\n"+(bad.length?"PATTERN INTERRUPTED / Check record"+(bad.length===1?" ":"s ")+bad.join(", ")+". Expected three non-empty fields.":"PATTERN RECOGNISED / Every record has three non-empty fields.");
 }
 function evidence(source,quote){
  const norm=x=>x.replace(/\s+/g," ").trim();
  const q=norm(quote);
- if(!q)return "STATUS: ENTER A PASSAGE\nNo evidence comparison performed.";
- const found=norm(source).includes(q);
- return "TEXT MATCH: "+(found?"FOUND":"NOT FOUND")+"\n"+(found?"The passage occurs in the source.":"No matching passage was found.")+"\nMEANING / CLAIM SUPPORT: NOT VALIDATED";
+ if(!q)return "Enter words to find.";
+ return norm(source).includes(q)?"TEXT MATCH / These words occur in the source. Meaning not verified.":"NO TEXT MATCH / These exact words do not occur. Meaning not verified.";
 }
 function boot(){
- const root=document.getElementById("code-lab");
- if(!root)return;
+ const root=document.getElementById("code-lab");if(!root)return;
  const q=id=>root.querySelector("#"+id);
- const data=q("lab-rows"),src=q("lab-source"),quote=q("lab-quote");
+ const data=q("lab-rows"),src=q("lab-source"),quote=q("lab-quote"),toggle=q("lab-change-pattern");
  const defaults={rows:data.value,source:src.value,quote:quote.value};
- let missing=false;const simulate=q("lab-simulate-missing");if(simulate)simulate.addEventListener("click",()=>{missing=!missing;q("lab-status-b").textContent=missing?"MISSING":"ACTIVE";q("lab-status-b").style.color=missing?"#ff9292":"";simulate.textContent=missing?"RESTORE MISSING INFORMATION":"SIMULATE A MISSING VALUE";q("lab-table-feedback").textContent=missing?"INCOMPLETE RECORD / Equipment B is missing its operating status.":"ALL RECORDS COMPLETE / Each equipment record contains the three expected fields.";});
+ let exampleBroken=false;
  function runStructure(){q("lab-structure-output").textContent=structural(data.value)}
  function runEvidence(){q("lab-evidence-output").textContent=evidence(src.value,quote.value)}
- data.addEventListener("input",runStructure);
- src.addEventListener("input",runEvidence);
- quote.addEventListener("input",runEvidence);
- q("lab-reset-structure").addEventListener("click",()=>{data.value=defaults.rows;runStructure();data.focus()});
- q("lab-reset-evidence").addEventListener("click",()=>{src.value=defaults.source;quote.value=defaults.quote;runEvidence();quote.focus()});
- q("lab-change-pattern").addEventListener("click",()=>{data.value="A | 10 | ACTIVE\nB | 20\nC | 30 | INACTIVE";runStructure()});
- q("lab-change-claim").addEventListener("click",()=>{quote.value="Replace the seal before every startup.";runEvidence()});
- function bindChoices(attribute, output, messages){
+ data.addEventListener("input",()=>{exampleBroken=false;toggle.textContent="RESTORE EXAMPLE";runStructure()});
+ toggle.addEventListener("click",()=>{
+  if(exampleBroken||data.value!==defaults.rows){data.value=defaults.rows;exampleBroken=false;}
+  else{data.value="A | 10 | ACTIVE\nB | 20\nC | 30 | INACTIVE";exampleBroken=true;}
+  toggle.textContent=exampleBroken?"RESTORE PATTERN":"BREAK THE PATTERN";runStructure();
+ });
+ src.addEventListener("input",runEvidence);quote.addEventListener("input",runEvidence);
+ q("lab-reset-evidence").addEventListener("click",()=>{src.value=defaults.source;quote.value=defaults.quote;runEvidence()});
+ function bindChoices(attribute,handler){
   const buttons=[...root.querySelectorAll("["+attribute+"]")];
-  buttons.forEach(button=>{
-   button.setAttribute("aria-pressed","false");
-   button.addEventListener("click",()=>{
-    buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
-    const choice=button.getAttribute(attribute);
-    q(output).textContent=messages[choice];
-   });
-  });
+  buttons.forEach(button=>{button.setAttribute("aria-pressed","false");button.addEventListener("click",()=>{
+   buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+   handler(button.getAttribute(attribute));
+  })});
  }
- bindChoices("data-evidence-choice","lab-evidence-feedback",{
-  a:"CORRECT / The extract explicitly instructs the reader to inspect the seal before startup.",
-  b:"INCORRECT / Inspecting a seal and replacing it are different actions. The source does not require replacement.",
-  c:"INCORRECT / Recording pressure is an instruction, not a guarantee of safe operation."
- });
- bindChoices("data-limit-choice","lab-limit-feedback",{
-  yes:"INCORRECT / The extract gives an inspection instruction, but no replacement interval.",
-  no:"CORRECT / No replacement interval is given. Do not invent one."
- });
- const mapState={first:null,second:null};
+ function feedback(id,message){const el=q(id);el.textContent=message;el.hidden=!message;}
+ bindChoices("data-evidence-choice",choice=>feedback("lab-evidence-feedback",({
+  a:"INCORRECT / The source requires an inspection, not replacement.",
+  b:"INCORRECT / The source does not prohibit replacement either.",
+  c:"CORRECT / Inspection is required; the source gives no replacement interval."
+ })[choice]));
+ let first=false,second=false;
+ function clearChoices(attr){root.querySelectorAll("["+attr+"]").forEach(b=>b.setAttribute("aria-pressed","false"))}
  function renderMap(){
-  const step=q("lab-map-step-two"),complete=q("lab-map-completed");if(step)step.hidden=mapState.first!=="correct";if(complete)complete.hidden=!(mapState.first==="correct"&&mapState.second==="correct");
-  q("lab-map-edge-one").textContent=mapState.first==="correct"?"↓ sends readings to":"? / relationship pending";
-  q("lab-map-edge-two").textContent=mapState.second==="correct"?"↓ sends readings to":"? / relationship pending";
-  q("lab-map-status").textContent=mapState.first==="correct"&&mapState.second==="correct"?"You have turned the written description into a diagram. Both connections are supported by the source.":"Select both source-supported relationships to complete the map.";
+  q("lab-map-step-two").hidden=!first;
+  q("lab-map-completed").hidden=!(first&&second);
+  q("lab-map-status").textContent=first&&second?"MAP COMPLETE / Readings travel from sensor to controller to display.":first?"First connection established. Now choose the second arrow.":"Choose the first arrow to start connecting the components.";
  }
- for(const [key,attr,output] of [["first","data-map-first","lab-map-first-feedback"],["second","data-map-second","lab-map-second-feedback"]]){
-  const buttons=[...root.querySelectorAll("["+attr+"]")];
-  buttons.forEach(button=>{
-   button.setAttribute("aria-pressed","false");
-   button.addEventListener("click",()=>{
-    buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
-    mapState[key]=button.getAttribute(attr);
-    if(key==="first"){mapState.second=null;root.querySelectorAll("[data-map-second],[data-map-limit]").forEach(b=>b.setAttribute("aria-pressed","false"));q("lab-map-second-feedback").textContent="Select an answer.";q("lab-map-limit-feedback").textContent="Select Yes or No."; }
-    q(output).textContent=mapState[key]==="correct"?"CORRECT / This follows the source.":"INCORRECT / Read the description again.";
-    renderMap();
-   });
-  });
- }
- bindChoices("data-map-limit","lab-map-limit-feedback",{
-  yes:"INCORRECT / Receiving readings does not establish that the controller changes temperature.",
-  no:"CORRECT / Leave that relationship out unless further evidence supports it."
+ bindChoices("data-map-first",choice=>{
+  first=choice==="correct";second=false;clearChoices("data-map-second");feedback("lab-map-second-feedback","");
+  feedback("lab-map-first-feedback",first?"CORRECT / The sensor sends readings to the controller.":"INCORRECT / The controller receives readings from the sensor.");renderMap();
  });
- q("lab-map-reset").addEventListener("click",()=>{
-  mapState.first=null;mapState.second=null;
-  root.querySelectorAll("[data-map-first],[data-map-second],[data-map-limit]").forEach(b=>b.setAttribute("aria-pressed","false"));
-  q("lab-map-first-feedback").textContent="Choose the direction supported by the brief.";
-  q("lab-map-second-feedback").textContent="Select an answer.";
-  q("lab-map-limit-feedback").textContent="Select Yes or No.";
-  renderMap();
+ bindChoices("data-map-second",choice=>{
+  if(!first)return;second=choice==="correct";
+  feedback("lab-map-second-feedback",second?"CORRECT / The controller sends readings to the display.":"INCORRECT / The display receives readings from the controller.");renderMap();
  });
- renderMap();
- runStructure();runEvidence();
+ bindChoices("data-map-limit",choice=>feedback("lab-map-limit-feedback",choice==="no"?"CORRECT / No temperature-changing relationship is established.":"INCORRECT / Receiving readings does not establish that the controller changes temperature."));
+ q("lab-map-reset").addEventListener("click",()=>{first=false;second=false;for(const attr of ["data-map-first","data-map-second","data-map-limit"])clearChoices(attr);for(const id of ["lab-map-first-feedback","lab-map-second-feedback","lab-map-limit-feedback"])feedback(id,"");renderMap()});
+ renderMap();runStructure();runEvidence();
 }
 if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot()}
 if(typeof module!=="undefined"&&module.exports)module.exports={structural,evidence};

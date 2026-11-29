@@ -708,56 +708,52 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 <p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
 <p class="note-id">DISCOVERY MODE / INTERACTIVE CODE LAB</p>
 <h2 id="code-lab-title">Interactive Code Lab</h2>
-<p class="summary">Three short experiments in preparing reliable learning material from technical information. No programming required.</p>
-<p>Try each experiment using the example provided on the page. You will identify missing information, check a claim against a short source extract and turn a written description into a diagram.</p>
+<p class="summary">Three experiments in how information becomes reliable learning material. No programming required.</p>
 <section class="lab-panel" aria-labelledby="lab-structure-title">
-<h3 id="lab-structure-title">EXPERIMENT 01 / FIND THE MISSING INFORMATION</h3>
-<p>Imagine you are preparing training material from equipment records. Each record should contain an equipment ID, a temperature reading and an operating status. Can you spot missing information before using the records?</p>
-<div class="lab-records"><table><caption>EXAMPLE / FICTIONAL EQUIPMENT RECORDS</caption><thead><tr><th scope="col">Equipment</th><th scope="col">Temp.</th><th scope="col">Status</th></tr></thead><tbody><tr><td>A</td><td>10 °C</td><td>ACTIVE</td></tr><tr><td>B</td><td>20 °C</td><td id="lab-status-b">ACTIVE</td></tr><tr><td>C</td><td>30 °C</td><td>INACTIVE</td></tr></tbody></table></div>
-<p>Press the button to remove the operating status from equipment B. Look at the table and read the result below.</p>
-<div class="lab-controls"><button type="button" id="lab-simulate-missing">SIMULATE A MISSING VALUE</button></div><p class="lab-feedback" id="lab-table-feedback" role="status">ALL RECORDS COMPLETE / Each equipment record contains the three expected fields.</p>
-<p class="lab-takeaway"><strong>WHY THIS MATTERS /</strong> Before turning technical records into learning material, identify missing information. A complete format does not guarantee that the information is accurate.</p>
-<details class="source-fragment lab-extra"><summary>[ OPTIONAL / TRY YOUR OWN RECORDS ]</summary><p>Edit the text below. Each line is a record; a vertical bar separates fields. Remove a field or change a value to compare completeness with accuracy. This simple detector checks the three-field format, not whether the values are true.</p><label for="lab-rows">EDITABLE EQUIPMENT RECORDS</label><textarea id="lab-rows" rows="5" spellcheck="false" maxlength="12000">A | 10 | ACTIVE
+<h3 id="lab-structure-title">01 / BREAK THE PATTERN</h3>
+<p>Imagine these are raw equipment records: each line contains an ID, a temperature (°C) and an operating status. Can a system recognise their structure without understanding their meaning?</p>
+<label for="lab-rows">INPUT / Editable records</label>
+<textarea id="lab-rows" rows="3" spellcheck="false" maxlength="12000">A | 10 | ACTIVE
 B | 20 | ACTIVE
-C | 30 | INACTIVE</textarea><div class="lab-controls"><button type="button" id="lab-change-pattern">REMOVE B'S STATUS</button><button type="button" id="lab-reset-structure">RESTORE ORIGINAL RECORDS</button></div><pre class="lab-output" id="lab-structure-output" aria-live="polite">JavaScript required for live results.</pre></details>
-<p class="source-ref">+-- <a class="note-link" href="research-atlas.html#patterns">Explore Pattern Recognition</a><br>+-- <a class="note-link" href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/structure/repeated-columns.ts">Inspect related production excerpt</a></p>
+C | 30 | INACTIVE</textarea>
+<div class="lab-controls"><button type="button" id="lab-change-pattern">BREAK THE PATTERN</button></div>
+<p class="lab-label">OUTPUT / Live structure check</p><pre class="lab-output" id="lab-structure-output" aria-live="polite">JavaScript required for live results.</pre>
+<p>Try the button, or edit the records yourself. The vertical bars separate the fields.</p>
+<p class="lab-takeaway"><strong>WHAT THIS SHOWS /</strong> A system can detect an irregular format before extracting information. It cannot infer a missing value or verify whether the remaining values are true.</p>
+<details class="source-fragment lab-extra"><summary>Further exploration / concept &amp; source code</summary><p>Explore the idea of repeated structures, or inspect a short documented excerpt from Pixel to Teach that collects repeated-column candidates. The experiment above is a simplified demonstration, not the production algorithm.</p><p class="source-ref">+-- <a class="note-link" href="research-atlas.html#patterns">Explore Pattern Recognition</a><br>+-- <a class="note-link" href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/structure/repeated-columns.ts">Inspect related production excerpt</a></p></details>
 </section>
 <section class="lab-panel" aria-labelledby="lab-evidence-title">
-<h3 id="lab-evidence-title">EXPERIMENT 02 / CAN YOU TRUST THIS INSTRUCTION?</h3><p class="lab-brief">Read the short extract below. Select the instruction that is explicitly supported by it, then answer the follow-up question.</p>
-<p><strong>YOUR TASK:</strong> A colleague is preparing a training guide. Which statement can be included based on this extract alone?</p>
-<div class="lab-document"><p class="lab-label">SOURCE / SIMULATED EQUIPMENT MANUAL EXTRACT</p><p>Inspect the seal before startup.<br>Record the pressure after startup.<br>Report any visible leaks.</p></div>
-<p class="lab-label">01 / SELECT THE SUPPORTED STATEMENT</p>
-<div class="lab-controls lab-choice-stack" role="group" aria-label="Select supported statement"><button type="button" data-evidence-choice="a">A / Inspect the seal before startup.</button><button type="button" data-evidence-choice="b">B / Replace the seal before every startup.</button><button type="button" data-evidence-choice="c">C / Recording pressure guarantees safe operation.</button></div>
-<p class="lab-feedback" id="lab-evidence-feedback" role="status">Select an answer to see whether it is correct.</p>
-<p class="lab-label">02 / DOES THE EXTRACT SAY WHEN TO REPLACE THE SEAL?</p>
-<div class="lab-controls" role="group" aria-label="Does the source establish frequency?"><button type="button" data-limit-choice="yes">YES / A REPLACEMENT INTERVAL IS GIVEN</button><button type="button" data-limit-choice="no">NO / IT IS NOT SPECIFIED</button></div>
-<p class="lab-feedback" id="lab-limit-feedback" role="status">Select Yes or No.</p>
-<details class="source-fragment lab-extra"><summary>[ EXPERIMENT / CHECK YOUR OWN PASSAGE ]</summary><p>The two editable boxes contain the extract and a sentence to search for. Press TRY UNSUPPORTED TEXT to search for a different sentence. RESET INPUT restores both boxes. A text match only confirms that the words appear, not that an interpretation is correct.</p><label for="lab-source">SOURCE / Synthetic training example</label><textarea id="lab-source" rows="4" spellcheck="false" maxlength="12000">Inspect the seal before startup.
-Record the pressure after startup.
-Report any visible leaks.</textarea><label for="lab-quote">PASSAGE TO FIND</label><textarea id="lab-quote" rows="2" spellcheck="false" maxlength="2000">Inspect the seal before startup.</textarea><div class="lab-controls"><button type="button" id="lab-change-claim">TRY UNSUPPORTED TEXT</button><button type="button" id="lab-reset-evidence">RESET INPUT</button></div><pre class="lab-output" id="lab-evidence-output" aria-live="polite">JavaScript required for live results.</pre></details>
-<p class="lab-takeaway"><strong>WHY THIS MATTERS /</strong> A training statement needs evidence. Even a matching quotation does not automatically validate every interpretation attached to it.</p>
-<p class="source-ref">+-- <a class="note-link" href="#before-learning">Explore Evidence / Inference</a><br>+-- <a class="note-link" href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/evidence/verify-source.ts">Inspect related production excerpt</a></p>
+<h3 id="lab-evidence-title">02 / EVIDENCE VS. ASSUMPTION</h3>
+<p>Read this fictional equipment manual extract. A colleague has drawn a conclusion from it. Decide whether the source actually supports that conclusion.</p>
+<div class="lab-document"><p class="lab-label">SOURCE / Example manual</p><p>Before starting the equipment, check the seal for visible damage. Once the equipment is running, record the pressure.</p></div>
+<p><strong>Proposed training instruction:</strong> The seal must be replaced before every startup.</p>
+<div class="lab-controls lab-choice-stack" role="group" aria-label="Evaluate the proposed instruction"><button type="button" data-evidence-choice="a">Supported by the source</button><button type="button" data-evidence-choice="b">Contradicted by the source</button><button type="button" data-evidence-choice="c">Not established by the source</button></div>
+<p class="lab-feedback" id="lab-evidence-feedback" role="status" hidden></p>
+<p class="lab-takeaway"><strong>WHAT THIS SHOWS /</strong> A reliable training guide must distinguish what a document states from what we assume it means.</p>
+<details class="source-fragment lab-extra"><summary>Further exploration / text matching, concept &amp; source code</summary>
+<p>A literal search is a different operation: it checks whether words occur in a source, not whether a claim is justified. Edit either field to test it.</p>
+<label for="lab-source">Source text</label><textarea id="lab-source" rows="3" spellcheck="false" maxlength="12000">Before starting the equipment, check the seal for visible damage. Once the equipment is running, record the pressure.</textarea>
+<label for="lab-quote">Words to find</label><textarea id="lab-quote" rows="2" spellcheck="false" maxlength="2000">check the seal</textarea>
+<pre class="lab-output" id="lab-evidence-output" aria-live="polite">JavaScript required for live results.</pre>
+<div class="lab-controls"><button type="button" id="lab-reset-evidence">RESET EXAMPLE</button></div>
+<p>The concept note explains evidence and inference; the production excerpt shows the entry point for source verification in Pixel to Teach.</p><p class="source-ref">+-- <a class="note-link" href="#before-learning">Explore Evidence / Inference</a><br>+-- <a class="note-link" href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/evidence/verify-source.ts">Inspect related production excerpt</a></p></details>
 </section>
 <section class="lab-panel" aria-labelledby="lab-map-title">
-<h3 id="lab-map-title">EXPERIMENT 03 / TURN INFORMATION INTO A DIAGRAM</h3><p class="lab-brief">Answer two questions using the description below. Your completed diagram will appear only after both answers are correct.</p>
-<p><strong>YOUR TASK:</strong> You need to explain how temperature readings travel through a monitoring system. Use this short description to identify the two connections.</p>
-<div class="lab-document"><p class="lab-label">SOURCE / FICTIONAL TRAINING BRIEF</p><p>The sensor measures temperature. The controller receives readings from the sensor. The display presents readings from the controller.</p></div>
-<p class="lab-label">01 / WHICH COMPONENT SENDS READINGS TO THE CONTROLLER?</p>
-<div class="lab-controls lab-choice-stack" role="group" aria-label="Choose the first relationship"><button type="button" data-map-first="correct">The sensor</button><button type="button" data-map-first="reverse">The display</button></div>
-<p class="lab-feedback" id="lab-map-first-feedback" role="status">Choose the direction supported by the brief.</p>
-<div id="lab-map-step-two" hidden><p class="lab-label">02 / WHERE ARE THE READINGS PRESENTED?</p>
-<div class="lab-controls lab-choice-stack" role="group" aria-label="Choose the second relationship"><button type="button" data-map-second="reverse">On the sensor</button><button type="button" data-map-second="correct">On the display</button></div>
-<p class="lab-feedback" id="lab-map-second-feedback" role="status">Select an answer.</p></div>
-<div id="lab-map-completed" hidden><p class="lab-label">COMPLETED / YOUR RESULT</p>
-<div class="lab-map-result" aria-live="polite"><div class="lab-map-node">SENSOR</div><div class="lab-map-edge" id="lab-map-edge-one">? / relationship pending</div><div class="lab-map-node">CONTROLLER</div><div class="lab-map-edge" id="lab-map-edge-two">? / relationship pending</div><div class="lab-map-node">DISPLAY</div><p id="lab-map-status">Select both source-supported relationships to complete the map.</p></div>
-<p class="lab-label">OPTIONAL / CAN WE ADD ANOTHER RELATIONSHIP?</p><p>Does the brief establish that the controller changes the temperature?</p>
-<div class="lab-controls" role="group" aria-label="Check whether a further relationship is supported"><button type="button" data-map-limit="yes">YES / ADD IT</button><button type="button" data-map-limit="no">NO / NOT ESTABLISHED</button></div>
-<p class="lab-feedback" id="lab-map-limit-feedback" role="status">Distinguish a source-supported relationship from a plausible assumption.</p>
-<div class="lab-controls"><button type="button" id="lab-map-reset">TRY AGAIN / CLEAR YOUR ANSWERS</button></div></div>
-<p class="lab-takeaway"><strong>WHY THIS MATTERS /</strong> A knowledge map is not simply a set of related words. Its arrows represent specific, directional relationships. Every relationship needs support from the source.</p>
-<p class="source-ref">+-- <a class="note-link" href="#architecture">Explore The Architecture of Knowledge</a><br>+-- <a class="note-link" href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/knowledge/map-relations.tsx">Inspect related production excerpt</a></p>
+<h3 id="lab-map-title">03 / BUILD A KNOWLEDGE MAP</h3>
+<p>Turn this description into a diagram by selecting the direction in which information travels.</p>
+<div class="lab-document"><p class="lab-label">SOURCE / Example training brief</p><p>The sensor measures temperature. The controller receives readings from the sensor. The display presents readings from the controller.</p></div>
+<div class="lab-map-result" aria-label="Knowledge map">
+<div class="lab-map-node">SENSOR</div>
+<div class="lab-map-edge"><div class="lab-controls" role="group" aria-label="First connection"><button type="button" data-map-first="correct">↓ sends readings to</button><button type="button" data-map-first="reverse">↑ sends readings to</button></div><p id="lab-map-first-feedback" role="status" hidden></p></div>
+<div class="lab-map-node">CONTROLLER</div>
+<div class="lab-map-edge" id="lab-map-step-two" hidden><div class="lab-controls" role="group" aria-label="Second connection"><button type="button" data-map-second="correct">↓ sends readings to</button><button type="button" data-map-second="reverse">↑ sends readings to</button></div><p id="lab-map-second-feedback" role="status" hidden></p></div>
+<div class="lab-map-node">DISPLAY</div>
+<p id="lab-map-status" role="status">Choose the first arrow to start connecting the components.</p>
+<div id="lab-map-completed" hidden><div class="lab-controls"><button type="button" id="lab-map-reset">TRY AGAIN</button></div></div>
+</div>
+<p class="lab-takeaway"><strong>WHAT THIS SHOWS /</strong> A knowledge map translates written information into explicit, directional relationships. Each connection must be supported by the source.</p>
+<details class="source-fragment lab-extra"><summary>Further exploration / limits, concept &amp; source code</summary><p>Does the brief establish that the controller changes the temperature?</p><div class="lab-controls" role="group" aria-label="Check an additional relationship"><button type="button" data-map-limit="yes">YES</button><button type="button" data-map-limit="no">NOT ESTABLISHED</button></div><p id="lab-map-limit-feedback" role="status" hidden></p><p>The concept note explains knowledge architecture; the code excerpt illustrates how Pixel to Teach positions visual connections.</p><p class="source-ref">+-- <a class="note-link" href="#architecture">Explore The Architecture of Knowledge</a><br>+-- <a class="note-link" href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/knowledge/map-relations.tsx">Inspect related production excerpt</a></p></details>
 </section>
-
 <h3>RELATED NOTES</h3><ul class="related"><li>+-- <a class="note-link" href="#architecture">The Architecture of Knowledge</a></li></ul></article>
 <article class="note" hidden id="curriculum-design" tabindex="-1" aria-labelledby="curriculum-title">
 <p class="back"><a href="#map">[ BACK TO MAP ]</a></p><p class="note-id">INSTRUCTIONAL DESIGN / CURRICULUM ARCHITECTURE</p><h2 id="curriculum-title">C1 &amp; C2 Programme Design</h2><p class="summary">From language content and assessment requirements to a structured learning programme.</p>
@@ -840,5 +836,5 @@ function reset(focus){path=[];render("start",focus)}
 function render(id,focus){current=id;const state=states[id];code.textContent=state.code;question.textContent=state.question;history.replaceChildren();history.hidden=!path.length;for(const entry of path){const li=document.createElement("li"),answer=document.createElement("strong");li.textContent=states[entry.id].question+" ";answer.textContent=entry.label;li.append(answer);history.append(li)}choices.replaceChildren();for(const [label,target] of state.choices){choices.append(button(label,()=>{path.push({id:current,label});render(target,true)}))}if(id==="escalate"){question.textContent="Escalate now.";const evidence=document.createElement("div");evidence.className="quick-evidence";for(const line of ["OBSERVED — what the logs show.","ASSUMED — what you think caused the issue.","Keep the two lines separate."]){const p=document.createElement("p");p.textContent=line;evidence.append(p)}choices.append(evidence)}if(!state.choices.length)choices.append(button("RESTART MAP",()=>reset(true)));if(path.length&&id!=="exit")choices.append(button("BACK",()=>{const previous=path.pop();render(previous.id,true)}));exit.hidden=!state.choices.length;if(focus){question.tabIndex=-1;question.focus({preventScroll:true})}}
 exit.addEventListener("click",()=>{path=[];render("exit",true)});root.addEventListener("toggle",()=>{if(!root.open)reset(false)});window.addEventListener("hashchange",()=>{if(!["#decision-maps","#quick-interactive"].includes(location.hash)){root.open=false;reset(false)}});reset(false)})();
 </script>
-<script src="code-lab.js?v=49" defer></script>
+<script src="code-lab.js?v=50" defer></script>
 </body></html>
