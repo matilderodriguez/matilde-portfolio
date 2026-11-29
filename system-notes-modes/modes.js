@@ -6,7 +6,7 @@ const returnButton = document.getElementById('return-to-mode');
 const recordsURL = new URL('system-notes.html', location.href);
 const labURL = new URL('research-atlas.html', location.href);
 const labRecords = new Set(['research-atlas','patterns','mercury','pallas','failure-to-communicate','invariance-lab','pattern-engine','architectural-memory']);
-const recordURL = id => new URL('#' + encodeURIComponent(id === 'quick-interactive' ? 'decision-maps' : id), labRecords.has(id) ? labURL : recordsURL);
+const recordURL = id => id === 'research-atlas' ? new URL(labURL) : new URL('#' + encodeURIComponent(id === 'quick-interactive' ? 'decision-maps' : id), labRecords.has(id) ? labURL : recordsURL);
 const readingPrefix = '#read/';
 let opener;
 
@@ -74,7 +74,7 @@ renderLocation();
 const directories = [
     { name: 'PROJECTS', index: 'Professional Work', records: ['pixel-to-teach', 'curriculum-design', 'technical-writing', 'code-lab'] },
     { name: 'METHODS', index: 'Methods', records: ['architecture', 'learning-design', 'learning', 'explanation', 'clarity', 'reusable', 'bridge', 'knowledge-design', 'before-learning', 'scale', 'tools'] },
-    { name: 'RESEARCH', index: 'Visual & Symbolic Research', records: ['research-atlas', 'patterns', 'mercury', 'pallas', 'failure-to-communicate', 'decision-maps', 'invariance-lab', 'pattern-engine', 'map'] }
+    { name: 'RESEARCH', index: 'Lab · Research & Experiments', records: ['research-atlas', 'patterns', 'mercury', 'pallas', 'failure-to-communicate', 'decision-maps', 'invariance-lab', 'pattern-engine', 'map'] }
 ];
 
 async function initialiseBIOS() {
@@ -92,7 +92,7 @@ async function initialiseBIOS() {
     const activities = new Map([...labDocument.querySelectorAll('.activity-tile')].map(link => [
         link.hash.slice(1), { title: link.querySelector('strong').textContent, summary: link.querySelector('small')?.textContent || '' }
     ]));
-    activities.set('research-atlas', {title:'Research Atlas', summary:'Personal visual, cultural and symbolic research.'});
+    activities.set('research-atlas', {title:'Lab · Research & Experiments', summary:'Personal visual, cultural and symbolic research.'});
     const directoryList = document.getElementById('bios-directories');
     const fileList = document.getElementById('bios-records');
     const index = document.getElementById('bios-index');
@@ -104,10 +104,8 @@ async function initialiseBIOS() {
 
     const serial = position => String(position + 1).padStart(2, '0');
     function filename(id) {
-        const command = activities.get(id);
-        const source = originalDocument.querySelector('.activity-tile[href="#' + id + '"] .activity-command');
-        return (id === 'map' ? 'SYSTEM-DIRECTORY' :
-            command && source && id !== 'code-lab' ? source.textContent.split(' / ')[1] : id.toUpperCase()) + '.TXT';
+        const canonical = {'research-atlas':'RESEARCH-LAB','invariance-lab':'VISUAL-COMPARISONS','pattern-engine':'PATTERN-ENGINE','code-lab':'INTERACTIVE-CODE-LAB','curriculum-design':'CURRICULUM-ARCHITECTURE','technical-writing':'TECHNICAL-DOCUMENTATION','map':'SYSTEM-DIRECTORY'};
+        return (canonical[id] || id.toUpperCase()) + '.TXT';
     }
 
     function drawRecord(id) {
