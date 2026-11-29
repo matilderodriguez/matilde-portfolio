@@ -4,7 +4,9 @@ const frame = document.getElementById('original-reader');
 const originalLink = document.getElementById('open-original');
 const returnButton = document.getElementById('return-to-mode');
 const recordsURL = new URL('system-notes.html', location.href);
-const recordURL = id => new URL('#' + encodeURIComponent(id), recordsURL);
+const labURL = new URL('research-atlas.html', location.href);
+const labRecords = new Set(['research-atlas','patterns','mercury','pallas','failure-to-communicate','invariance-lab','pattern-engine','architectural-memory']);
+const recordURL = id => new URL('#' + encodeURIComponent(id === 'quick-interactive' ? 'decision-maps' : id), labRecords.has(id) ? labURL : recordsURL);
 const readingPrefix = '#read/';
 let opener;
 
@@ -43,7 +45,7 @@ function syncOriginalLocation() {
     } catch {
         return;
     }
-    if (url.pathname !== recordsURL.pathname) return;
+    if (![recordsURL.pathname, labURL.pathname].includes(url.pathname)) return;
     const id = url.hash.slice(1) || 'map';
     originalLink.href = recordURL(id);
     history.replaceState(null, '', readingPrefix + id);
@@ -72,20 +74,23 @@ renderLocation();
 const directories = [
     { name: 'PROJECTS', index: 'Professional Work', records: ['pixel-to-teach', 'curriculum-design', 'technical-writing', 'code-lab'] },
     { name: 'METHODS', index: 'Methods', records: ['architecture', 'learning-design', 'learning', 'explanation', 'clarity', 'reusable', 'bridge', 'knowledge-design', 'before-learning', 'scale', 'tools'] },
-    { name: 'RESEARCH', index: 'Visual & Symbolic Research', records: ['research-atlas', 'patterns', 'mercury', 'pallas', 'failure-to-communicate', 'decision-maps', 'invariance-lab', 'pattern-engine', 'quick-interactive', 'map'] }
+    { name: 'RESEARCH', index: 'Visual & Symbolic Research', records: ['research-atlas', 'patterns', 'mercury', 'pallas', 'failure-to-communicate', 'decision-maps', 'invariance-lab', 'pattern-engine', 'map'] }
 ];
 
 async function initialiseBIOS() {
     const response = await fetch(recordsURL);
     if (!response.ok) throw new Error('Original System Notes could not be loaded.');
     const originalDocument = new DOMParser().parseFromString(await response.text(), 'text/html');
-    const articles = new Map([...originalDocument.querySelectorAll('article.note')].map(article => [article.id, {
+    const labResponse = await fetch(labURL);
+    if (!labResponse.ok) throw new Error('Research Lab could not be loaded.');
+    const labDocument = new DOMParser().parseFromString(await labResponse.text(), 'text/html');
+    const articles = new Map([...originalDocument.querySelectorAll('article.note'), ...labDocument.querySelectorAll('article.note')].map(article => [article.id, {
         title: article.querySelector('h2').textContent,
-        summary: article.querySelector('.summary').textContent,
+        summary: article.querySelector('.summary')?.textContent || '',
         icon: originalDocument.querySelector('.map a[href="#' + article.id + '"] img')
     }]));
-    const activities = new Map([...originalDocument.querySelectorAll('.activity-tile')].map(link => [
-        link.hash.slice(1), { title: link.querySelector('strong').textContent, summary: link.querySelector('small').textContent }
+    const activities = new Map([...labDocument.querySelectorAll('.activity-tile')].map(link => [
+        link.hash.slice(1), { title: link.querySelector('strong').textContent, summary: link.querySelector('small')?.textContent || '' }
     ]));
     activities.set('research-atlas', {title:'Research Atlas', summary:'Personal visual, cultural and symbolic research.'});
     const directoryList = document.getElementById('bios-directories');
