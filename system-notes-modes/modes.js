@@ -19,7 +19,7 @@ function renderLocation() {
         return;
     }
 
-    const id = location.hash.slice(readingPrefix.length);
+    const id = decodeURIComponent(location.hash.slice(readingPrefix.length));
     const target = recordURL(id);
     if (reader.hidden || originalLink.href !== target.href) {
         if (frame.getAttribute('src')) frame.contentWindow.location.replace(target);
@@ -46,8 +46,8 @@ function syncOriginalLocation() {
         return;
     }
     if (![recordsURL.pathname, labURL.pathname].includes(url.pathname)) return;
-    const id = url.hash.slice(1) || 'map';
-    originalLink.href = recordURL(id);
+    const id = url.hash.slice(1) || (url.pathname === labURL.pathname ? 'research-atlas' : 'map');
+    originalLink.href = url.href;
     history.replaceState(null, '', readingPrefix + id);
 }
 
@@ -128,6 +128,7 @@ async function initialiseBIOS() {
         if (icon) icon.className = 'pixel-icon';
         preview.replaceChildren(...(icon ? [icon, copy] : [copy]));
         open.href = recordURL(id);
+        open.dataset.record = id;
     }
 
     function selectionButton(label, kind, item, handler) {
@@ -158,6 +159,7 @@ async function initialiseBIOS() {
         fileList.replaceChildren(...directory.records.map(id => {
             const link = document.createElement('a');
             link.dataset.item = id;
+            link.dataset.record = id;
             link.href = recordURL(id);
             const name = document.createElement('span');
             name.textContent = filename(id);
@@ -199,9 +201,9 @@ async function initialiseBIOS() {
         if (landing.hidden || help.open || !['F1', 'F2', 'F3', 'F4'].includes(event.key)) return;
         event.preventDefault();
         if (event.key === 'F1') actions.help();
-        if (event.key === 'F2') location.assign(recordURL(currentRecord));
+        if (event.key === 'F2') openRecord(currentRecord, open);
         if (event.key === 'F3') actions.preview();
-        if (event.key === 'F4') location.assign(recordURL('map'));
+        if (event.key === 'F4') location.assign(new URL('system-notes-atlas.html', location.href));
     });
     drawDirectory(currentDirectory);
 }
