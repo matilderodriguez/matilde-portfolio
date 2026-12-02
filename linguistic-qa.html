@@ -1,70 +1,159 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linguistic QA Lab | Matilde Rodríguez</title><meta name="description" content="A source-based workspace for EN–ES terminology review and linguistic quality assurance."><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="linguistic-qa.css?v=8"><script src="linguistic-qa.js?v=2" defer></script><script src="bilingual-qa.js?v=4" defer></script><script src="qa-navigation.js?v=4" defer></script></head>
-<body><header><a href="index.html">← PORTFOLIO</a><p class="eyebrow">APPLIED LINGUISTIC QUALITY ASSURANCE</p><h1>Linguistic QA Lab</h1><p>Technical translation · Terminology · AI output evaluation</p><details class="disclosure"><summary>DEMONSTRATION / DATA HANDLING</summary><p>Use fictional, public or authorised material only. No login, cloud sync or AI service. Glossary reviews stay in this browser; bilingual document reviews are held in memory until exported. Export before replacing a dataset or closing a bilingual session.</p></details></header>
-<div class="lab-layout"><details id="qa-menu"><summary>WORKSPACE MENU / <span id="module-location" aria-live="polite">Overview</span></summary><nav id="module-nav" aria-label="QA workspace"><a href="#home">Overview</a><a href="#case">Case Study</a><a href="#workspace">Review Workspace</a><a href="#evidence">Evidence Library</a><a href="#report">Quality Report</a></nav></details>
-<main><section id="home" aria-label="Lab menu"><div class="dashboard"><a href="#case"><strong>Case Study</strong><span>Follow a completed product-page review.</span></a><a href="#workspace"><strong>Review Workspace</strong><span>Read full documents or review terms.</span></a><a href="#evidence"><strong>Evidence Library</strong><span>Inspect the brief, glossary and specifications.</span></a><a href="#report"><strong>Quality Report</strong><span>See the case outcome or export your review.</span></a></div></section><section id="workspace" hidden><p class="eyebrow">02 / REVIEW WORKSPACE</p><h2>Review your own material</h2><div class="dashboard workflow"><a href="#documents"><strong>Full Document Review</strong><span>Read the original and both Spanish versions.</span></a><a href="#bilingual"><strong>Bilingual Document QA</strong><span>Compare Word documents and inspect protected content.</span></a><a href="#review"><strong>AI Glossary QA</strong><span>Review technical terms and source evidence.</span></a></div></section><section id="documents" hidden><p class="module-back"><a href="#workspace">← Review Workspace</a></p><h2>Full Document Review</h2><p class="eyebrow">FICTIONAL DEMONSTRATION / ASTER L4</p><p>Read the complete example product listing in three versions. No files needed.</p><details class="disclosure" id="bq-full-upload"><summary>Open your own documents</summary><p>Files are read locally, not uploaded or saved. The viewer preserves direct yellow highlighting and paragraph order, but is not a Word or PDF layout renderer. Tables, headers, footnotes, images and inherited formatting are not included. Close or reload the page to clear the files.</p><div class="document-inputs"><label>English source<input id="bq-full-en" type="file" accept=".docx"></label><label>Original Spanish<input id="bq-full-es" type="file" accept=".docx"></label><label>Revised Spanish (optional)<input id="bq-full-rev" type="file" accept=".docx"></label></div><div class="actions"><button id="bq-full-open" type="button">Open selected files</button><button id="bq-full-clear" type="button">Return to example</button></div></details><p id="bq-full-status" role="status">Fictional example · three versions</p><div id="bq-full-view"><label>Reading view<select id="bq-full-mode"><option value="en">English source</option><option value="es">Original Spanish</option><option value="rev">Revised Spanish</option><option value="compare">Compare Spanish versions</option></select></label><p id="bq-full-note"></p><div id="bq-full-content"></div><p id="bq-full-case"><a href="#case">Review the decisions in Case Study →</a></p></div></section><section id="bilingual" hidden><p class="module-back"><a href="#workspace">← Review Workspace</a></p><p class="eyebrow">TRANSLATION QA / CONTEXT-AWARE REVIEW</p><h2>Bilingual document review</h2><p>Compare source and target Word documents.</p><details class="disclosure"><summary>Review instructions</summary><p>Open both files, pair the paragraphs and record a decision. Confirm the brief before treating yellow text as protected.</p></details><div class="pair"><label>Source document (EN)<input id="bq-source" type="file" accept=".docx"></label><label>Target document (ES)<input id="bq-target" type="file" accept=".docx"></label></div><label class="check"><input id="bq-protect" type="checkbox"> Client instructions confirm yellow text is excluded from translation.</label><div class="actions"><button id="bq-load" type="button">Open documents</button><button id="bq-example" type="button">Try fictional example</button></div><p id="bq-status" role="status"></p><div id="bq-work" hidden><details class="disclosure"><summary>Alignment / limitations</summary><p>Paragraph alignment is manual: select the corresponding target paragraph or leave it unmatched. Numbers and highlighted text are comparison prompts, not error classifications. Tables, headers, footnotes and inherited formatting are outside this first version.</p></details><div class="pair"><label>Source paragraph<select id="bq-left"></select></label><label>Target paragraph<select id="bq-right"></select></label><article id="bq-en"></article><article id="bq-es"></article></div><p id="bq-checks"></p><label>Review decision<select id="bq-decision"><option>Pending</option><option>Accepted</option><option>Protected / no error</option><option>Translation issue</option><option>Source issue / escalate</option><option>Alignment uncertain</option></select></label><label>Proposed revision (optional)<textarea id="bq-revision" rows="3"></textarea></label><label>Evidence and rationale<textarea id="bq-rationale" rows="3"></textarea></label><div class="actions"><button id="bq-save" type="button">Save decision</button><button id="bq-next" type="button">Next source paragraph</button><a class="action" href="#report">View quality report →</a></div><p id="bq-summary" role="status"></p></div><details class="disclosure"><summary>Document privacy / session storage</summary><p>Files are read in this browser only. Bilingual reviews remain in memory until exported; closing or reloading the page loses them. Do not publish client documents without permission.</p></details></section><section id="case" aria-labelledby="case-title" hidden>
-  <h2 id="case-title" tabindex="-1">Case Study</h2>
-  <p class="eyebrow">FICTIONAL DEMONSTRATION · EN-GB → ES-ES</p>
-  <h3>Aster L4 LED strip product page</h3>
-  <p>Localise the listing for Spain. Translate the sales copy and technical labels, preserve the highlighted product identifiers and verify specifications against the supplier sheet.</p>
-  <div class="actions"><a class="action" href="#documents">Read full example →</a><a class="action" href="#report">View completed quality report →</a></div>
-  <div class="case-records">
-    <details id="case-scope" data-module="case" open>
-      <summary>Protected identifiers · False positive dismissed</summary>
-      <div class="pair case-pair">
-        <article><h4>English source</h4><p lang="en-GB"><mark>Aster L4</mark> LED strip · SKU <mark>AL4-03</mark></p></article>
-        <article><h4>Spanish draft</h4><p lang="es-ES">Tira LED <mark>Aster L4</mark> · SKU <mark>AL4-03</mark></p></article>
-      </div>
-      <p><strong>Keep the draft.</strong> The identifiers legitimately remain in English. The surrounding product description has been translated.</p>
-      <a href="#evidence-brief">Review the translation brief →</a>
-    </details>
-    <details id="case-term" data-module="case">
-      <summary>Remote control · Terminology corrected</summary>
-      <div class="pair case-pair">
-        <article><h4>English source</h4><p lang="en-GB">Use the included remote control to dim the strip.</p></article>
-        <article><h4>Spanish draft</h4><p lang="es-ES">Usa el control remoto incluido para regular la intensidad de la tira.</p></article>
-      </div>
-      <p><strong>Minor revision.</strong> Use the approved term already present in the listing’s accessories section.</p>
-      <p lang="es-ES">Usa el mando a distancia incluido para regular la intensidad de la tira.</p>
-      <a href="#evidence-terms">Check the approved terminology →</a>
-    </details>
-    <details id="case-spec" data-module="case">
-      <summary>Measurements and temperature · Specifications corrected</summary>
-      <div class="pair case-pair">
-        <article><h4>English source</h4><p lang="en-GB">Length: 3 m. Width: 8 mm. Minimum operating temperature: −5 °C.</p></article>
-        <article><h4>Spanish draft</h4><p lang="es-ES">Longitud: 3 cm. Anchura: 8 mm. Temperatura mínima de funcionamiento: 5 °C.</p></article>
-      </div>
-      <p><strong>Major revision.</strong> Restore the length unit and minus sign. The width is correct.</p>
-      <p lang="es-ES">Longitud: 3 m. Anchura: 8 mm. Temperatura mínima de funcionamiento: −5 °C.</p>
-      <a href="#evidence-spec">Check the supplier specification →</a>
-    </details>
-    <details id="case-source" data-module="case">
-      <summary>Missing power unit · Source issue escalated</summary>
-      <div class="pair case-pair">
-        <article><h4>English source</h4><p lang="en-GB">Rated power: 12.</p></article>
-        <article><h4>Spanish draft</h4><p lang="es-ES">Potencia nominal: 12.</p></article>
-      </div>
-      <p><strong>Hold publication.</strong> Ask the product owner to confirm the unit and whether the rating is per metre or for the full strip. Keep the final wording pending.</p>
-      <a href="#evidence-spec">Check the supplier specification →</a>
-    </details>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linguistic QA Lab | Matilde Rodríguez</title><meta name="description" content="A source-based workspace for EN–ES terminology review and linguistic quality assurance."><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="linguistic-qa.css?v=11"><script src="linguistic-qa.js?v=2" defer></script><script src="bilingual-qa.js?v=5" defer></script><script src="linguistic-qa/case.js?v=2" defer></script><script src="linguistic-qa/glossary-case.js?v=2" defer></script><script src="qa-navigation.js?v=7" defer></script></head>
+<body>
+<a class="skip" href="#lab-title">Skip to content</a>
+<header class="site-header">
+  <a href="#lab">← Lab home</a>
+  <a href="#workspace">Review Workspace</a>
+</header>
+<main id="main" tabindex="-1">
+<section id="lab" class="lab-landing" aria-labelledby="lab-title">
+  <h1 id="lab-title">Linguistic QA Lab</h1>
+  <p>Technical translation and terminology review by Matilde Rodríguez.</p>
+  <div class="lab-cases">
+    <a class="case-brief" href="#case">
+      <strong>Aster L4 product listing</strong>
+      <span>Compare the English source, Spanish draft and revision. Follow the evidence behind the quality report.</span>
+    </a>
+    <a class="case-brief" href="#glossary-case">
+      <strong>Human QA of an AI-generated technical glossary</strong>
+      <span>Read the original Pixel to Teach output and five provisional decisions checked against a DOE handbook.</span>
+    </a>
   </div>
+  <p><a href="#workspace">Open the private Review Workspace →</a></p>
+  <p><a href="index.html">← Portfolio</a></p>
 </section>
-<section id="review" hidden><p class="module-back"><a href="#workspace">← Review Workspace</a></p><p class="eyebrow">02 / REVIEW WORKSPACE</p><h2>Review a glossary</h2><p id="progress"></p><label for="record">Select entry</label><select id="record"></select><div id="source-card" class="pair"></div><form id="review-form"><label>Decision<select name="decision"><option value="Pending">Pending</option><option>Accepted</option><option>Revised</option><option>Escalated</option></select></label><div class="pair"><label>Error category<select name="category"><option>None</option><option>Accuracy</option><option>Terminology</option><option>Consistency</option><option>Linguistic conventions</option><option>Style</option><option>Locale conventions</option><option>Source grounding</option></select></label><label>Severity<select name="severity"><option>None</option><option>Minor</option><option>Major</option><option>Critical</option></select></label></div><label>Revised target term<input name="target" autocomplete="off"></label><label>Revised definition, if applicable<textarea name="definition" rows="2"></textarea></label><label>Source evidence / page or section<textarea name="evidence" rows="3" placeholder="Record the exact location and what it supports."></textarea></label><label>Reviewer rationale<textarea name="rationale" rows="3"></textarea></label><label class="check"><input type="checkbox" name="checked"> I have checked the cited evidence myself.</label><button type="submit">Save review decision</button></form><p id="status" role="status"></p><div class="actions"><button id="prev" type="button">← Previous entry</button><button id="next" type="button">Next entry →</button></div><details><summary>Import your own glossary</summary><p>Paste a glossary copied from Pixel to Teach, tab-separated rows from a spreadsheet, or a JSON array. Use public or non-confidential data only. Check the preview before importing.</p><label for="dataset-name">Dataset name / source document</label><input id="dataset-name" placeholder="Manual title, revision or other provenance"><label for="import">Paste glossary</label><textarea id="import" rows="5" placeholder='[{"source":"term","target":"término","definition":"","reference":""}]'></textarea><button id="preview-import" type="button">Preview import</button><div id="import-preview"></div><button id="load" type="button" disabled>Import previewed dataset</button><p id="import-status" role="status"></p><button id="demo" type="button">Restore practice dataset</button></details></section>
-<section id="evidence" hidden><p class="eyebrow">03 / EVIDENCE LIBRARY</p><h2 tabindex="-1">Evidence Library</h2>
-  <p>Reference material for the fictional Aster L4 review.</p>
-  <details id="evidence-brief" data-module="evidence" class="disclosure"><summary>Translation brief</summary><p>Translate listing copy and specification labels into Spanish for Spain. Preserve “Aster L4” and “AL4-03” exactly. Verify technical claims against the supplier sheet.</p><a href="#case-scope">Return to the protected identifiers →</a></details>
-  <details id="evidence-terms" data-module="evidence" class="disclosure"><summary>Approved terminology</summary><p>Use <span lang="es-ES">mando a distancia</span> for “remote control”. The listing’s accessories section already says <span lang="es-ES">«Incluye mando a distancia»</span>.</p><a href="#case-term">Return to the terminology decision →</a></details>
-  <details id="evidence-spec" data-module="evidence" class="disclosure"><summary>Supplier specification</summary><p>Aster L4 supplier sheet, revision A. Length 3 m, width 8 mm, minimum operating temperature −5 °C. The rated power cell reads “12” with no unit or measurement basis.</p><div class="actions"><a href="#case-spec">Specification correction</a><a href="#case-source">Source escalation</a></div></details><details class="disclosure"><summary>Technical terminology / pumps</summary><article><h3>Grundfos / Spain</h3><p>Manufacturer terminology for shaft seals; the Spanish page uses “cierre mecánico”. This supports terminology usage, not every generated definition.</p><a href="https://www.grundfos.com/es/learn/research-and-insights/shaft-seal" target="_blank" rel="noopener noreferrer">Cierre mecánico ↗</a></article><article><h3>KSB / Spain</h3><p>Product descriptions contain examples of pump component vocabulary, including rodete, impulsor and carcasa. Check the relevant component and context.</p><a href="https://www.ksb.com/es-es/productos/catalogo-de-productos?productType=PUMP" target="_blank" rel="noopener noreferrer">Pump catalogue ↗</a></article><article><h3>KSB / English technical lexicon</h3><p>Distinguish the impeller from the rotor assembly and the surrounding casing before selecting a Spanish equivalent.</p><a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/impeller-1116078" target="_blank" rel="noopener noreferrer">Impeller ↗</a> · <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/rotating-assembly-1116322" target="_blank" rel="noopener noreferrer">Rotating assembly ↗</a> · <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/pump-casing-1118596" target="_blank" rel="noopener noreferrer">Pump casing ↗</a></article><p>Reference pages are not a parallel manual. A reviewer must establish the exact source for each imported entry. No automatic source verification is performed.</p></details></section>
-<section id="report" hidden><p class="eyebrow">04 / QUALITY REPORT</p><h2 tabindex="-1">Quality Report</h2>
-  <div class="report-part">
-    <h3>Aster L4 · Fictional case</h3>
-    <p><strong>Review complete. Publication on hold.</strong> Four excerpts reviewed. Two corrections recorded, one false positive dismissed and one source issue escalated.</p>
-    <ul class="case-report">
-      <li><a href="#case-scope">Protected identifiers</a> · Accepted as drafted.</li>
-      <li><a href="#case-term">Terminology</a> · Minor. Approved term restored.</li>
-      <li><a href="#case-spec">Technical specifications</a> · Major. Length unit and temperature sign restored.</li>
-      <li><a href="#case-source">Source issue</a> · Open. Product owner to confirm the power rating before release.</li>
-    </ul>
+<section id="case" aria-labelledby="aster-title" hidden>
+  <div class="case-intro">
+    <div class="case-brief">
+      <p class="eyebrow">Fictional case · English → International Spanish</p>
+      <h1 id="aster-title">Aster L4 product listing</h1>
+      <p>Check an LED strip listing for international Spanish. Keep product identifiers intact and verify terms and specifications.</p>
+      <div class="case-links"><a href="#report">View quality report ↓</a><a href="#glossary-case">Glossary case →</a></div>
+    </div>
   </div>
-  <h3>Workspace reviews</h3><div class="report-part"><h3>Bilingual document review</h3><p id="bq-report-note">No bilingual document session loaded.</p><details class="report-details"><summary>Inspect bilingual findings</summary><div id="bq-findings"></div></details><button id="bq-export" type="button" disabled>Export bilingual review (JSON)</button></div><h3>Glossary review</h3><p id="counts"></p><p id="completion"></p><details class="report-details"><summary>Inspect glossary findings</summary><div id="findings"></div></details><div class="actions"><button id="export" type="button">Export review (JSON)</button><button id="print" type="button">Print report / Save as PDF</button></div></section></main></div>
-<footer><details class="disclosure"><summary>About this workspace</summary><p>Fictional examples illustrate the review process. Uploaded material is processed locally.</p></details><a href="index.html">← PORTFOLIO</a></footer></body></html>
+  <div class="reader-layout">
+    <aside class="reader-index">
+      <details id="case-index">
+        <summary>Document contents</summary>
+        <nav id="case-contents" aria-label="Document contents"></nav>
+      </details>
+    </aside>
+    <div class="reader-main">
+      <div id="case-versions" class="version-controls" role="group" aria-label="Document version">
+        <button type="button" value="compare" aria-pressed="true" aria-controls="case-reader">Compare Spanish</button>
+        <button type="button" value="en" aria-pressed="false" aria-controls="case-reader">English source</button>
+        <button type="button" value="es" aria-pressed="false" aria-controls="case-reader">Spanish draft</button>
+        <button type="button" value="rev" aria-pressed="false" aria-controls="case-reader">Revised Spanish</button>
+      </div>
+      <div class="reader-heading">
+        <div><h2 id="case-view-title" aria-live="polite">Compare Spanish</h2><p id="case-view-note"></p></div>
+        <p><mark>Protected text</mark></p>
+      </div>
+      <article id="case-reader" aria-labelledby="case-view-title"></article>
+      <button id="case-print" type="button">Print case or save as PDF</button>
+      <noscript><p>Enable JavaScript to read the case documents.</p></noscript>
+    </div>
+  </div>
+  <section id="report" class="case-assessment" aria-labelledby="report-title">
+    <h2 id="report-title" tabindex="-1">Quality report</h2>
+    <p class="release"><strong>Review complete. Publication on hold.</strong> The product owner must confirm the power rating before release.</p>
+    <p>Seven sections reviewed. Two findings corrected, one warning dismissed and one source issue escalated.</p>
+    <ul id="case-results"></ul>
+    <div class="case-links"><a href="#case-versions">Return to documents ↑</a><a href="#lab">Return to the Lab</a></div>
+  </section>
+</section>
+<section id="glossary-case" class="glossary-case" aria-labelledby="glossary-case-title" hidden>
+  <p><a href="#case">← Aster L4 product listing</a></p>
+  <p class="eyebrow">Pixel to Teach · English → International Spanish</p>
+  <h1 id="glossary-case-title">Human QA of an AI-generated technical glossary</h1>
+  <p class="release"><strong>AI-assisted assessment, pending human validation.</strong> The decisions below are provisional.</p>
+  <p>Pixel to Teach generated 15 entries on 2 December 2026 from a 17-page extract on centrifugal pumps.</p>
+  <div class="case-brief">
+    <h2>Source document</h2>
+    <p>U.S. Department of Energy, <cite>DOE Fundamentals Handbook — Mechanical Science</cite>, DOE-HDBK-1018/1-93, January 1993, Rev. 0. Module 3, Pumps · Centrifugal Pumps and Centrifugal Pump Operation.</p>
+    <p>The input extract’s PDF pages 1–17 match printed pages 1–17. In the complete DOE volume, they appear on PDF pages 95–111. External evidence opens in a new tab.</p>
+    <div class="case-links">
+      <a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=95" target="_blank" rel="noopener noreferrer">Open DOE handbook (PDF) ↗</a>
+      <a href="#original-glossary">View original glossary ↓</a>
+    </div>
+  </div>
+  <h2 id="glossary-decisions">Five review decisions</h2>
+  <div class="glossary-findings">
+    <article>
+      <h3 lang="en">Impeller</h3>
+      <p class="decision-outcome">Retain <span lang="es">«impulsor»</span></p>
+      <p>The manual describes the rotating vanes transferring motion to the liquid. The Spanish term is attested in manufacturer literature. A preference for another valid variant does not justify a correction.</p>
+      <details class="review-note"><summary>Check the evidence</summary>
+        <p>“The vanes of the rotating impeller impart a radial and rotary motion to the liquid”</p>
+        <p><a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=95" target="_blank" rel="noopener noreferrer">DOE printed p. 1 · PDF p. 95 ↗</a> · <a href="https://www.ksb.com/es-mx/lc/productos/bomba/bomba-instalada-en-seco/iln/i15a" target="_blank" rel="noopener noreferrer">KSB Mexico · ILN pump ↗</a></p>
+      </details>
+    </article>
+    <article>
+      <h3 lang="en">Volute</h3>
+      <p class="decision-outcome">Retain <span lang="es">«voluta»</span> and strengthen the citation</p>
+      <p>The AI cited a component list. The introduction on the same page explains how the expanding flow area collects the discharge and reduces its velocity.</p>
+      <details class="review-note"><summary>Check the evidence</summary>
+        <p>“gradually cause a reduction in fluid velocity by increasing the flow area”</p>
+        <p><a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=95" target="_blank" rel="noopener noreferrer">DOE printed p. 1 · PDF p. 95 ↗</a></p>
+      </details>
+    </article>
+    <article>
+      <h3 lang="en">Diffuser</h3>
+      <p class="decision-outcome">Retain <span lang="es">«difusor»</span> and correct the page reference</p>
+      <p>Page 1 names the component. Page 3 describes the stationary vanes and explains the efficiency gain, supporting the original definition.</p>
+      <details class="review-note"><summary>Check the evidence</summary>
+        <p>“A diffuser is a set of stationary vanes that surround the impeller.”</p>
+        <p><a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=97" target="_blank" rel="noopener noreferrer">DOE printed p. 3 · PDF p. 97 ↗</a></p>
+      </details>
+    </article>
+    <article>
+      <h3>NPSHR</h3>
+      <p class="decision-outcome">Propose <span lang="es">«NPSH requerido (NPSHR)»</span></p>
+      <p>Pixel to Teach returned <span lang="es">«NPSA requerido»</span>. The proposed notation keeps the handbook’s NPSH family recognisable in equations and pump curves. Apply the same convention to NPSHA.</p>
+      <details class="review-note"><summary>Check the evidence</summary>
+        <p>“The net positive suction head required (NPSHR) is the minimum net positive suction head necessary to avoid cavitation.”</p>
+        <p><a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=106" target="_blank" rel="noopener noreferrer">DOE printed p. 12 · PDF p. 106 ↗</a> · <a href="https://www.grundfos.com/ar/support/faq/what-is-an-npsh-curve-and-what-is-its-significance" target="_blank" rel="noopener noreferrer">Grundfos Argentina · NPSH notation ↗</a></p>
+      </details>
+    </article>
+    <article>
+      <h3 lang="en">Pump runout</h3>
+      <p class="decision-outcome">Escalate <span lang="es">«caudal de excedencia»</span></p>
+      <p>The English source establishes the operating limit. Leave the Spanish equivalent open until a domain reviewer can check it against terminology used for the intended audience.</p>
+      <details class="review-note"><summary>Check the evidence</summary>
+        <p>“Pump runout is the maximum flow that can be developed by a centrifugal pump without damaging the pump.”</p>
+        <p><a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=108" target="_blank" rel="noopener noreferrer">DOE printed p. 14 · PDF p. 108 ↗</a></p>
+      </details>
+    </article>
+  </div>
+  <section class="case-assessment" aria-labelledby="glossary-outcome">
+    <h2 id="glossary-outcome">Overall findings</h2>
+    <p>Proposed outcome for 15 entries. Retain 8, improve evidence for 3, correct 1 source reference, revise 2 notation entries and escalate 1 translation.</p>
+    <p>The cavitation citation on printed page 12 is accurate. The proposed citation uses the clearer summary on <a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=110" target="_blank" rel="noopener noreferrer">printed p. 16 · PDF p. 110</a>.</p>
+    <p><a href="#glossary-decisions">Return to review decisions ↑</a></p>
+  </section>
+  <details id="original-glossary" class="glossary-original">
+    <summary>Original AI glossary · 15 entries</summary>
+    <p><a id="glossary-download" href="linguistic-qa/pixel-to-teach-glossary.md" download>Download the unedited glossary (Markdown) ↓</a></p>
+    <p id="glossary-original-status" role="status"></p>
+    <div id="glossary-entries"></div>
+    <div class="case-links"><a href="#glossary-decisions">Return to review decisions ↑</a><a href="#glossary-case">Return to case overview ↑</a></div>
+  </details>
+</section>
+<section id="workspace" hidden>
+  <h1 id="workspace-title">Review Workspace</h1>
+  <p>Read Word documents, record bilingual decisions or review technical glossary entries. Files are processed in this browser.</p>
+  <nav class="tool-list" aria-label="Private review tools">
+    <a href="#documents"><strong>Read Word documents</strong><span>Read complete supported body text or compare two Spanish versions.</span></a>
+    <a href="#bilingual"><strong>Review a bilingual document</strong><span>Pair paragraphs, check protected text and record review decisions.</span></a>
+    <a href="#review"><strong>Review a glossary</strong><span>Import candidate terms, check evidence and save decisions locally.</span></a>
+    <a href="#workspace-report"><strong>Workspace report</strong><span>Review findings and export decisions.</span></a>
+  </nav>
+</section>
+<section id="documents" hidden><p class="module-back"><a href="#workspace">← Review Workspace</a></p><h2 id="documents-title">Read Word documents</h2><p>Open a source, draft or revised DOCX. Open both Spanish versions to compare them by paragraph order.</p><details class="disclosure" id="bq-full-upload" open><summary>Choose Word files</summary><p>Files are read locally, not uploaded or saved. The viewer preserves direct yellow highlighting and paragraph order, but is not a Word or PDF layout renderer. Tables, headers, footnotes, images and inherited formatting are not included. Close or reload the page to clear the files.</p><div class="document-inputs"><label>English source<input id="bq-full-en" type="file" accept=".docx"></label><label>Original Spanish<input id="bq-full-es" type="file" accept=".docx"></label><label>Revised Spanish (optional)<input id="bq-full-rev" type="file" accept=".docx"></label></div><div class="actions"><button id="bq-full-open" type="button">Open selected files</button><button id="bq-full-clear" type="button">Clear files</button></div></details><p id="bq-full-status" role="status"></p><div id="bq-full-view" hidden><label>Reading view<select id="bq-full-mode"><option value="en">English source</option><option value="es">Original Spanish</option><option value="rev">Revised Spanish</option><option value="compare">Compare Spanish versions</option></select></label><p id="bq-full-note"></p><div id="bq-full-content"></div></div></section>
+<section id="bilingual" hidden><p class="module-back"><a href="#workspace">← Review Workspace</a></p><h2 id="bilingual-title">Bilingual document review</h2><p>Compare source and target Word documents.</p><details class="disclosure"><summary>Review instructions</summary><p>Open both files, pair the paragraphs and record a decision. Confirm the brief before treating yellow text as protected.</p></details><div class="pair"><label>Source document (EN)<input id="bq-source" type="file" accept=".docx"></label><label>Target document (ES)<input id="bq-target" type="file" accept=".docx"></label></div><label class="check"><input id="bq-protect" type="checkbox"> Client instructions confirm yellow text is excluded from translation.</label><div class="actions"><button id="bq-load" type="button">Open documents</button><button id="bq-example" type="button">Try fictional example</button></div><p id="bq-status" role="status"></p><div id="bq-work" hidden><details class="disclosure"><summary>Alignment / limitations</summary><p>Paragraph alignment is manual: select the corresponding target paragraph or leave it unmatched. Numbers and highlighted text are comparison prompts, not error classifications. Tables, headers, footnotes and inherited formatting are outside this first version.</p></details><div class="pair"><label>Source paragraph<select id="bq-left"></select></label><label>Target paragraph<select id="bq-right"></select></label><article id="bq-en"></article><article id="bq-es"></article></div><p id="bq-checks"></p><label>Review decision<select id="bq-decision"><option>Pending</option><option>Accepted</option><option>Protected / no error</option><option>Translation issue</option><option>Source issue / escalate</option><option>Alignment uncertain</option></select></label><label>Proposed revision (optional)<textarea id="bq-revision" rows="3"></textarea></label><label>Evidence and rationale<textarea id="bq-rationale" rows="3"></textarea></label><div class="actions"><button id="bq-save" type="button">Save decision</button><button id="bq-next" type="button">Next source paragraph</button><a class="action" href="#workspace-report">View workspace report →</a></div><p id="bq-summary" role="status"></p></div><details class="disclosure"><summary>Document privacy / session storage</summary><p>Files are read in this browser only. Bilingual reviews remain in memory until exported; closing or reloading the page loses them. Do not publish client documents without permission.</p></details></section>
+<section id="review" hidden><p class="module-back"><a href="#workspace">← Review Workspace</a></p><h2 id="review-title">Review a glossary</h2><p id="progress"></p><label for="record">Select entry</label><select id="record"></select><div id="source-card" class="pair"></div><form id="review-form"><label>Decision<select name="decision"><option value="Pending">Pending</option><option>Accepted</option><option>Revised</option><option>Escalated</option></select></label><div class="pair"><label>Error category<select name="category"><option>None</option><option>Accuracy</option><option>Terminology</option><option>Consistency</option><option>Linguistic conventions</option><option>Style</option><option>Locale conventions</option><option>Source grounding</option></select></label><label>Severity<select name="severity"><option>None</option><option>Minor</option><option>Major</option><option>Critical</option></select></label></div><label>Revised target term<input name="target" autocomplete="off"></label><label>Revised definition, if applicable<textarea name="definition" rows="2"></textarea></label><label>Source evidence / page or section<textarea name="evidence" rows="3" placeholder="Record the exact location and what it supports."></textarea></label><label>Reviewer rationale<textarea name="rationale" rows="3"></textarea></label><label class="check"><input type="checkbox" name="checked"> I have checked the cited evidence myself.</label><button type="submit">Save review decision</button></form><p id="status" role="status"></p><div class="actions"><button id="prev" type="button">← Previous entry</button><button id="next" type="button">Next entry →</button></div><details><summary>Import your own glossary</summary><p>Paste a glossary copied from Pixel to Teach, tab-separated rows from a spreadsheet, or a JSON array. Use public or non-confidential data only. Check the preview before importing.</p><label for="dataset-name">Dataset name / source document</label><input id="dataset-name" placeholder="Manual title, revision or other provenance"><label for="import">Paste glossary</label><textarea id="import" rows="5" placeholder='[{"source":"term","target":"término","definition":"","reference":""}]'></textarea><button id="preview-import" type="button">Preview import</button><div id="import-preview"></div><button id="load" type="button" disabled>Import previewed dataset</button><p id="import-status" role="status"></p><button id="demo" type="button">Restore practice dataset</button></details><p><a href="#workspace-report">View workspace report →</a></p><details class="disclosure"><summary>Technical terminology / pumps</summary><article><h3>Grundfos / Spain</h3><p>Manufacturer terminology for shaft seals; the Spanish page uses “cierre mecánico”. This supports terminology usage, not every generated definition.</p><a href="https://www.grundfos.com/es/learn/research-and-insights/shaft-seal" target="_blank" rel="noopener noreferrer">Cierre mecánico ↗</a></article><article><h3>KSB / Spain</h3><p>Product descriptions contain examples of pump component vocabulary, including rodete, impulsor and carcasa. Check the relevant component and context.</p><a href="https://www.ksb.com/es-es/productos/catalogo-de-productos?productType=PUMP" target="_blank" rel="noopener noreferrer">Pump catalogue ↗</a></article><article><h3>KSB / English technical lexicon</h3><p>Distinguish the impeller from the rotor assembly and the surrounding casing before selecting a Spanish equivalent.</p><a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/impeller-1116078" target="_blank" rel="noopener noreferrer">Impeller ↗</a> · <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/rotating-assembly-1116322" target="_blank" rel="noopener noreferrer">Rotating assembly ↗</a> · <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/pump-casing-1118596" target="_blank" rel="noopener noreferrer">Pump casing ↗</a></article><p>Reference pages are not a parallel manual. A reviewer must establish the exact source for each imported entry. No automatic source verification is performed.</p></details></section>
+<section id="workspace-report" hidden><p><a href="#workspace">← Review Workspace</a></p><h2 id="workspace-report-title">Workspace report</h2><div class="case-links workspace-returns"><a href="#bilingual">Return to bilingual review</a><a href="#review">Return to glossary review</a></div><div class="report-part"><h3>Bilingual document review</h3><p id="bq-report-note">No bilingual document session loaded.</p><details class="report-details"><summary>Inspect bilingual findings</summary><div id="bq-findings"></div></details><button id="bq-export" type="button" disabled>Export bilingual review (JSON)</button></div><h3>Glossary review</h3><p id="counts"></p><p id="completion"></p><details class="report-details"><summary>Inspect glossary findings</summary><div id="findings"></div></details><div class="actions"><button id="export" type="button">Export glossary review (JSON)</button><button id="print" type="button">Print report / Save as PDF</button></div><p><a href="#workspace">Return to Review Workspace ↑</a></p></section>
+</main>
+<footer><a href="#lab">Return to Linguistic QA Lab</a><a href="index.html">Matilde Rodríguez · Portfolio</a></footer>
+</body></html>

@@ -1,66 +1,81 @@
-(()=>{
 'use strict';
 
-const labels={
-  home:'Overview',case:'Case Study',workspace:'Review Workspace',
-  bilingual:'Review Workspace / Bilingual Document QA',review:'Review Workspace / AI Glossary QA',
-  documents:'Review Workspace / Full Document Review',evidence:'Evidence Library',report:'Quality Report'
-};
-const $=id=>document.getElementById(id);
-const desktop=window.matchMedia('(min-width:721px)');
-const menu=$('qa-menu');
+(() => {
+  const get = id => document.getElementById(id);
+  const routes = Array.from(document.querySelectorAll('#main > section'));
+  const landing = get('lab');
+  const skip = document.querySelector('.skip');
+  const earlierLinks = {
+    evidence: 'decision-case-scope',
+    'evidence-brief': 'decision-case-scope',
+    'evidence-terms': 'decision-case-term',
+    'evidence-spec': 'decision-case-spec'
+  };
+  const contents = get('case-index');
+  const wide = matchMedia('(min-width: 900px)');
 
-function display(moveFocus=false){
-  const name=location.hash.slice(1);
-  const requested=$(name);
-  const detail=requested?.matches('details[data-module]')?requested:null;
-  const route=detail?.dataset.module||name;
-  const active=Object.prototype.hasOwnProperty.call(labels,route)?route:'home';
-  for(const key of Object.keys(labels))$(key).hidden=key!==active;
-  $('module-location').textContent=labels[active];
-  const current=active==='bilingual'||active==='review'||active==='documents'?'workspace':active;
-  for(const link of $('module-nav').querySelectorAll('a')){
-    if(link.getAttribute('href')==='#'+current)link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  }
-  menu.open=desktop.matches;
-  if(detail){
-    detail.open=true;
-    detail.scrollIntoView();
-    if(moveFocus)detail.querySelector('summary').focus({preventScroll:true});
-  }else{
-    window.scrollTo(0,0);
-    const heading=$(active).querySelector('h2')||document.querySelector('h1');
-    if(moveFocus&&heading){
-      heading.tabIndex=-1;
-      heading.focus({preventScroll:true});
+  function display(moveFocus) {
+    const hash = location.hash.slice(1);
+    const target = get(earlierLinks[hash] || hash);
+    const route = routes.find(section => section.contains(target)) || landing;
+    for (const section of routes) section.hidden = section !== route;
+
+    const heading = route.querySelector('h1,h2');
+    skip.href = '#' + heading.id;
+    if (!hash) return;
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    const destination = route.contains(target) ? target : route;
+    const focus = destination.matches('details') ? destination.querySelector('summary')
+      : destination.querySelector('h1,h2,h3,button') || destination;
+    if (moveFocus) {
+      if (!focus.matches('summary,button,a')) focus.tabIndex = -1;
+      focus.focus({preventScroll: true});
     }
+    destination.scrollIntoView();
   }
-}
 
-desktop.addEventListener('change',()=>{menu.open=desktop.matches});
-window.addEventListener('hashchange',()=>display(true));
-$('module-nav').addEventListener('click',()=>{if(!desktop.matches)menu.open=false});
+  // Repeated clicks on a current fragment should also restore keyboard focus.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.hash !== location.hash || event.button || event.metaKey
+      || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    display(true);
+  });
 
-let printStates=[];
-window.addEventListener('beforeprint',()=>{
-  printStates=Array.from(document.querySelectorAll('#report details')).map(d=>[d,d.open]);
-  for(const [d] of printStates)d.open=true;
-});
-window.addEventListener('afterprint',()=>{
-  for(const [d,open] of printStates)d.open=open;
-  printStates=[];
-});
+  for (const link of document.querySelectorAll('a[target="_blank"]')) {
+    link.setAttribute('aria-label', link.textContent.trim() + ' (opens in a new tab)');
+  }
 
-const session=$('bq-work'),status=$('bq-summary');
-function syncReport(){
-  const loaded=!session.hidden;
-  $('bq-export').disabled=!loaded;
-  $('bq-report-note').textContent=loaded?status.textContent:'No bilingual document session loaded.';
-}
-const observer=new MutationObserver(syncReport);
-observer.observe(session,{attributes:true,attributeFilter:['hidden']});
-observer.observe(status,{childList:true,subtree:true,characterData:true});
-syncReport();
-display();
+  contents.open = wide.matches;
+  wide.addEventListener('change', () => { contents.open = wide.matches; });
+  get('case-contents').addEventListener('click', () => {
+    if (!wide.matches) contents.open = false;
+  });
+  window.addEventListener('hashchange', () => display(true));
+  display(false);
+
+  const printStates = new Map();
+  window.addEventListener('beforeprint', () => {
+    if (get('workspace-report').hidden) return;
+    for (const detail of get('workspace-report').querySelectorAll('details')) {
+      printStates.set(detail, detail.open);
+      detail.open = true;
+    }
+  });
+  window.addEventListener('afterprint', () => {
+    for (const [detail, open] of printStates) detail.open = open;
+    printStates.clear();
+  });
+
+  const session = get('bq-work');
+  const status = get('bq-summary');
+  function syncReport() {
+    get('bq-export').disabled = session.hidden;
+    get('bq-report-note').textContent = session.hidden ? 'No bilingual document session loaded.' : status.textContent;
+  }
+  const observer = new MutationObserver(syncReport);
+  observer.observe(session, {attributes: true, attributeFilter: ['hidden']});
+  observer.observe(status, {childList: true, subtree: true, characterData: true});
+  syncReport();
 })();
