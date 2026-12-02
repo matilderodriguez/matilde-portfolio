@@ -4,7 +4,7 @@
 const labels={
   home:'Overview',case:'Case Study',workspace:'Review Workspace',
   bilingual:'Review Workspace / Bilingual Document QA',review:'Review Workspace / AI Glossary QA',
-  evidence:'Evidence Library',report:'Quality Report'
+  documents:'Review Workspace / Full Document Review',evidence:'Evidence Library',report:'Quality Report'
 };
 const $=id=>document.getElementById(id);
 const desktop=window.matchMedia('(min-width:721px)');
@@ -18,7 +18,7 @@ function display(moveFocus=false){
   const active=Object.prototype.hasOwnProperty.call(labels,route)?route:'home';
   for(const key of Object.keys(labels))$(key).hidden=key!==active;
   $('module-location').textContent=labels[active];
-  const current=active==='bilingual'||active==='review'?'workspace':active;
+  const current=active==='bilingual'||active==='review'||active==='documents'?'workspace':active;
   for(const link of $('module-nav').querySelectorAll('a')){
     if(link.getAttribute('href')==='#'+current)link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');

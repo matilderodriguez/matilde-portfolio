@@ -109,4 +109,50 @@ $('save').onclick=()=>{const i=Number($('left').value),j=Number($('right').value
 }reviews[i]={targetIndex:j,decision,rationale,revision,scopeConfirmed:$('protect').checked,date:new Date().toISOString()};summary()};
 function summary(){$('summary').textContent=Object.values(reviews).filter(v=>v.decision!=='Pending').length+' of '+left.length+' source paragraphs reviewed. Decisions remain in memory.';$('findings').replaceChildren();for(const [i,v] of Object.entries(reviews)){const a=node('article');a.append(node('strong','Source '+(Number(i)+1)+' / '+v.decision),node('p',v.rationale));$('findings').append(a)}}
 $('export').onclick=()=>{const data={format:'bilingual-qa-v1',names,fictional:isDemo,source:left,target:right,reviews};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=node('a');a.href=url;a.download='bilingual-qa-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+
+/* Private main-body reader. Independent of bilingual review state. */
+let fullDocs={},fullNames={},fullRequest=0;
+const fullPlain=p=>p.map(r=>r.text).join('');
+function showFull(){
+  const mode=$('full-mode').value,container=$('full-content');container.replaceChildren();
+  $('full-note').textContent='';
+  if(mode==='compare'){
+    if(!fullDocs.es||!fullDocs.rev){$('full-note').textContent='Open both Spanish versions to compare.';return}
+    $('full-note').textContent='Paragraph positions are compared by order, not by meaning. Insertions or deletions may shift later rows. This is a reading aid, not an automatic QA verdict.';
+    for(let i=0;i<Math.max(fullDocs.es.length,fullDocs.rev.length);i++){
+      const a=fullDocs.es[i],b=fullDocs.rev[i],row=node('article');row.className='full-compare';
+      row.append(node('h3','Paragraph '+(i+1)+(a&&b&&fullPlain(a)===fullPlain(b)?' · Same text':' · Inspect difference')));
+      const pair=node('div');pair.className='pair';
+      for(const [label,p] of [['Original Spanish',a],['Revised Spanish',b]]){
+        const cell=node('div');cell.append(node('h4',label));const text=node('p');if(p)paint(text,p);else text.textContent='No paragraph at this position.';cell.append(text);pair.append(cell)
+      }
+      row.append(pair);container.append(row)
+    }
+  }else{
+    const rows=fullDocs[mode];if(!rows){$('full-note').textContent='This document has not been opened.';return}
+    $('full-note').textContent=fullNames[mode]+' · '+rows.length+' non-empty body paragraphs';
+    const paper=node('article');paper.className='full-paper';paper.lang=mode==='en'?'en':'es';
+    for(const runs of rows){const p=node('p');paint(p,runs);paper.append(p)}container.append(paper)
+  }
+}
+$('full-open').onclick=async()=>{
+  const request=++fullRequest;
+  const selected=['en','es','rev'].map(k=>[k,$('full-'+k).files[0]]).filter(([,f])=>f);
+  if(!selected.length){$('full-status').textContent='Choose at least one Word file first.';return}
+  $('full-status').textContent='Reading selected documents…';
+  try{
+    const loaded=await Promise.all(selected.map(async ([k,f])=>[k,f.name,xmlParagraphs(await documentXML(f))]));
+    if(request!==fullRequest)return;
+    if(loaded.some(([,name,rows])=>!rows.length))throw Error('One selected document has no supported body text.');
+    fullDocs=Object.fromEntries(loaded.map(([k,,rows])=>[k,rows]));
+    fullNames=Object.fromEntries(loaded.map(([k,name])=>[k,name]));
+    $('full-view').hidden=false;
+    $('full-mode').value=selected[0][0];
+    $('full-status').textContent=loaded.length+' document(s) opened locally.';
+    showFull();
+  }catch(e){if(request===fullRequest)$('full-status').textContent='Unable to open selected files: '+e.message+' Previous reading view, if any, is unchanged.'}
+};
+$('full-mode').onchange=showFull;
+$('full-clear').onclick=()=>{++fullRequest;fullDocs={};fullNames={};for(const k of ['en','es','rev'])$('full-'+k).value='';$('full-content').replaceChildren();$('full-view').hidden=true;$('full-status').textContent='Documents cleared.'};
+
 })();

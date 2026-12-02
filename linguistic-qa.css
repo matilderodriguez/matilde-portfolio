@@ -58,3 +58,13 @@ button{max-width:100%;overflow-wrap:anywhere}
 .case-report li{margin-block:8px}
 #evidence details a,#evidence details p,.case-records p{overflow-wrap:anywhere}
 @media(max-width:540px){.case-pair{gap:8px}}
+
+/* Full document reading view */
+.document-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.document-inputs input{min-width:0;font-size:13px}
+.full-paper{padding:clamp(16px,4vw,36px);background:#151412}
+.full-paper p,.full-compare p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+.full-compare h3{font-size:13px;color:var(--amber)}
+.full-compare h4{font-size:12px;color:#bdbab2;margin:0}
+#bq-full-note,#bq-full-status{font-size:13px;color:#bdbab2;overflow-wrap:anywhere}
+@media(max-width:720px){.document-inputs{grid-template-columns:1fr;gap:0}}
