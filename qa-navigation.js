@@ -2,7 +2,9 @@
 
 (() => {
   const get = id => document.getElementById(id);
-  const routes = ['case', 'glossary-case', 'workspace', 'documents', 'bilingual', 'review', 'workspace-report'];
+  const routes = Array.from(document.querySelectorAll('#main > section'));
+  const landing = get('lab');
+  const skip = document.querySelector('.skip');
   const earlierLinks = {
     evidence: 'decision-case-scope',
     'evidence-brief': 'decision-case-scope',
@@ -15,12 +17,14 @@
   function display(moveFocus) {
     const hash = location.hash.slice(1);
     const target = get(earlierLinks[hash] || hash);
-    const route = routes.includes(hash) ? hash : target?.closest('#glossary-case') ? 'glossary-case' : 'case';
-    for (const id of routes) get(id).hidden = id !== route;
+    const route = routes.find(section => section.contains(target)) || landing;
+    for (const section of routes) section.hidden = section !== route;
 
+    const heading = route.querySelector('h1,h2');
+    skip.href = '#' + heading.id;
     if (!hash) return;
     if (target instanceof HTMLDetailsElement) target.open = true;
-    const destination = target || get(route);
+    const destination = route.contains(target) ? target : route;
     const focus = destination.matches('details') ? destination.querySelector('summary')
       : destination.querySelector('h1,h2,h3,button') || destination;
     if (moveFocus) {
@@ -28,6 +32,19 @@
       focus.focus({preventScroll: true});
     }
     destination.scrollIntoView();
+  }
+
+  // Repeated clicks on a current fragment should also restore keyboard focus.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.hash !== location.hash || event.button || event.metaKey
+      || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    display(true);
+  });
+
+  for (const link of document.querySelectorAll('a[target="_blank"]')) {
+    link.setAttribute('aria-label', link.textContent.trim() + ' (opens in a new tab)');
   }
 
   contents.open = wide.matches;

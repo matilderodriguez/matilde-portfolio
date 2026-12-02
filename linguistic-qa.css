@@ -169,3 +169,16 @@ input[type=file] { font-size: 13px; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.site-header { position: sticky; top: 0; z-index: 1; background: var(--background); }
+.skip:focus { position: fixed; top: 0; }
+:target, .document-section, .review-note { scroll-margin-block-start: 82px; }
+.reader-index { top: 82px; }
+.lab-landing { max-width: 76ch; }
+.lab-cases { display: grid; gap: 12px; margin-block: 20px; }
+.lab-cases .case-brief { display: block; margin: 0; text-decoration: none; }
+.lab-cases strong { display: block; text-decoration: underline; text-underline-offset: .22em; }
+.lab-cases span { display: block; margin-top: 6px; color: var(--ink); }
+.lab-cases a:hover { background: #211e19; }
+.workspace-returns { margin-block: 12px; }
+.review-note .case-links { margin-block: 12px; font-size: 13px; }

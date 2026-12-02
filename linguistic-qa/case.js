@@ -155,6 +155,9 @@
         detail.open = opened.has(detail.id);
         detail.append(element('summary', title), element('p', outcome, 'decision-outcome'),
           element('p', reason), element('p', evidence, 'case-evidence'));
+        const returns = element('div', '', 'case-links');
+        returns.append(link('Return to quality report', 'report'), link('Return to document controls', 'case-versions'));
+        detail.append(returns);
         row.append(detail);
       }
       return row;

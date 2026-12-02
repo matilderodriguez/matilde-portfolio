@@ -50,6 +50,9 @@
         heading.append(spanish);
         const source = element('a', 'Printed p. ' + page + ' · PDF p. ' + (94 + page) + ' ↗');
         source.href = extract + '#page=' + (94 + page);
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        source.setAttribute('aria-label', source.textContent + ' (opens in a new tab)');
         const assessment = element('p', 'Provisional review · ' + decision + ' · ');
         assessment.className = 'version-label';
         assessment.append(source);
