@@ -17,3 +17,33 @@ header h1{color:var(--amber)}
 mark{background:#ffdf53;color:#17130a}
 @media(max-width:350px){.dashboard{grid-template-columns:1fr}}
 @media print{body{color-scheme:light}#report[hidden]{display:block!important}#report button{display:none!important}#report article{color:black;background:white}#report a{color:black}}
+
+/* Teaching Lab layout conventions: progressive disclosure and compact mobile navigation. */
+body{max-width:1180px;line-height:1.6}
+header{border-bottom:1px solid var(--line);margin-bottom:20px;padding:0 0 18px}
+header h1{color:#e4d8c6;letter-spacing:-.06em;line-height:1.1}
+header .eyebrow{color:var(--amber)}
+.disclosure{font-size:13px;color:#bdbab2;margin:8px 0}
+.disclosure>summary,.report-details>summary{color:var(--amber);font-size:13px}
+.disclosure p{margin:8px 0 14px}
+.lab-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px}
+.lab-layout main,#qa-menu{min-width:0}
+#qa-menu>summary{display:none}
+#module-nav{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:0;border:0}
+#module-nav a{display:block;text-align:left;background:transparent;border:0;border-bottom:1px dotted var(--line);padding:10px 8px;min-height:44px;overflow-wrap:anywhere}
+#module-nav a[aria-current=page]{background:#302218;border-left:3px solid var(--amber);font-weight:bold}
+#module-location{color:inherit;font-size:inherit}
+main>section{padding-top:0;border-bottom:0}
+.dashboard{gap:10px}
+.dashboard a{padding:16px;gap:6px;min-height:110px;background:#151412}
+.dashboard a strong{font-size:16px}
+.dashboard a>span:not(.module-number){font-size:13px;color:#bdbab2}
+.module-number{font-size:11px}
+.dashboard-caption{font-size:11px;margin-top:16px;padding-top:12px}
+h2{font-size:clamp(20px,4vw,30px);letter-spacing:-.035em;color:#f0e9d9}
+input,select,textarea{font-size:16px;max-width:100%;border-radius:0}
+button{max-width:100%;overflow-wrap:anywhere}
+.report-details{margin:8px 0 12px}
+@media(min-width:721px){#qa-menu:not([open]) #module-nav{display:flex}}
+@media(max-width:720px){.lab-layout{display:block}#qa-menu>summary{display:list-item;border-bottom:1px dotted var(--line);margin-bottom:16px;font-size:13px;overflow-wrap:anywhere}#qa-menu:not([open]) #module-nav{display:none}#module-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;margin-bottom:20px}#module-nav a{font-size:12px}.dashboard a{padding:12px;min-height:100px}.dashboard a strong{font-size:14px}.dashboard a>span:not(.module-number){font-size:12px}header h1{font-size:clamp(30px,8vw,40px)}}
+@media print{.lab-layout{display:block}#qa-menu{display:none!important}.report-details>summary{display:none}.report-details:not([open])>*:not(summary){display:block!important}}
