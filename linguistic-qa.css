@@ -182,3 +182,13 @@ input[type=file] { font-size: 13px; }
 .lab-cases a:hover { background: #211e19; }
 .workspace-returns { margin-block: 12px; }
 .review-note .case-links { margin-block: 12px; font-size: 13px; }
+
+/* Restore the original four-card dashboard, scoped to Lab home. */
+#lab.lab-landing { max-width: none; }
+#lab .dashboard { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:12px 0; }
+#lab .dashboard a { display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0; padding:16px; min-height:110px; border:1px solid #665333; background:#151412; color:#f0eee9; text-decoration:none; overflow-wrap:anywhere; line-height:1.55; }
+#lab .dashboard a strong { color:var(--amber); font-size:16px; font-weight:600; line-height:1.35; }
+#lab .dashboard a span { font-size:13px; color:#bdbab2; }
+#lab .dashboard a:hover,#lab .dashboard a:focus-visible { background:#1d1913; border-color:var(--amber); }
+@media(max-width:720px){#lab .dashboard a{padding:12px;min-height:100px}#lab .dashboard a strong{font-size:14px}#lab .dashboard a span{font-size:12px}}
+@media(max-width:350px){#lab .dashboard{grid-template-columns:1fr}}
