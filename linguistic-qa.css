@@ -68,3 +68,9 @@ button{max-width:100%;overflow-wrap:anywhere}
 .full-compare h4{font-size:12px;color:#bdbab2;margin:0}
 #bq-full-note,#bq-full-status{font-size:13px;color:#bdbab2;overflow-wrap:anywhere}
 @media(max-width:720px){.document-inputs{grid-template-columns:1fr;gap:0}}
+
+/* Keep the preloaded reading view primary; imports remain optional. */
+#bq-full-upload{border-block:1px dotted var(--line);margin:16px 0;padding:4px 0}
+#bq-full-upload>summary{font-size:14px}
+#bq-full-view>label{margin-top:8px}
+#bq-full-case{font-size:13px}

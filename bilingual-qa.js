@@ -113,6 +113,32 @@ $('export').onclick=()=>{const data={format:'bilingual-qa-v1',names,fictional:is
 /* Private main-body reader. Independent of bilingual review state. */
 let fullDocs={},fullNames={},fullRequest=0;
 const fullPlain=p=>p.map(r=>r.text).join('');
+
+const exampleRows=[
+  ['[Aster L4] LED strip · SKU [AL4-03]','Tira LED [Aster L4] · SKU [AL4-03]','Tira LED [Aster L4] · SKU [AL4-03]'],
+  ['Product description','Descripción del producto','Descripción del producto'],
+  ['Adjust the lighting to suit your space.','Ajusta la iluminación a tu espacio.','Ajusta la iluminación a tu espacio.'],
+  ['Use the included remote control to dim the strip.','Usa el control remoto incluido para regular la intensidad de la tira.','Usa el mando a distancia incluido para regular la intensidad de la tira.'],
+  ['Technical specifications','Especificaciones técnicas','Especificaciones técnicas'],
+  ['Length: 3 m. Width: 8 mm. Minimum operating temperature: −5 °C.','Longitud: 3 cm. Anchura: 8 mm. Temperatura mínima de funcionamiento: 5 °C.','Longitud: 3 m. Anchura: 8 mm. Temperatura mínima de funcionamiento: −5 °C.'],
+  ['Rated power: 12.','Potencia nominal: 12.','Potencia nominal: 12.'],
+  ['Included accessories','Accesorios incluidos','Accesorios incluidos'],
+  ['Remote control included.','Incluye mando a distancia.','Incluye mando a distancia.']
+];
+const exampleRuns=s=>s.split(/(\[[^\]]+\])/).filter(Boolean).map(t=>({text:t.startsWith('[')?t.slice(1,-1):t,yellow:t.startsWith('[')}));
+let fullIsExample=true;
+function openFullExample(){
+  fullIsExample=true;
+  fullDocs=Object.fromEntries(['en','es','rev'].map((k,i)=>[k,exampleRows.map(row=>exampleRuns(row[i]))]));
+  fullNames={en:'Fictional English source',es:'Fictional Spanish draft',rev:'Fictional revised Spanish'};
+  $('full-view').hidden=false;
+  $('full-upload').open=false;
+  $('full-mode').value='en';
+  $('full-status').textContent='Fictional example · three versions';
+  $('full-case').hidden=false;
+  showFull();
+}
+
 function showFull(){
   const mode=$('full-mode').value,container=$('full-content');container.replaceChildren();
   $('full-note').textContent='';
@@ -130,7 +156,7 @@ function showFull(){
     }
   }else{
     const rows=fullDocs[mode];if(!rows){$('full-note').textContent='This document has not been opened.';return}
-    $('full-note').textContent=fullNames[mode]+' · '+rows.length+' non-empty body paragraphs';
+    $('full-note').textContent=fullNames[mode]+(fullIsExample&&mode==='rev'?' · Publication on hold: power unit unconfirmed':'')+' · '+rows.length+' paragraphs';
     const paper=node('article');paper.className='full-paper';paper.lang=mode==='en'?'en':'es';
     for(const runs of rows){const p=node('p');paint(p,runs);paper.append(p)}container.append(paper)
   }
@@ -146,13 +172,17 @@ $('full-open').onclick=async()=>{
     if(loaded.some(([,name,rows])=>!rows.length))throw Error('One selected document has no supported body text.');
     fullDocs=Object.fromEntries(loaded.map(([k,,rows])=>[k,rows]));
     fullNames=Object.fromEntries(loaded.map(([k,name])=>[k,name]));
+    fullIsExample=false;
+    $('full-case').hidden=true;
     $('full-view').hidden=false;
+    $('full-upload').open=false;
     $('full-mode').value=selected[0][0];
     $('full-status').textContent=loaded.length+' document(s) opened locally.';
     showFull();
   }catch(e){if(request===fullRequest)$('full-status').textContent='Unable to open selected files: '+e.message+' Previous reading view, if any, is unchanged.'}
 };
 $('full-mode').onchange=showFull;
-$('full-clear').onclick=()=>{++fullRequest;fullDocs={};fullNames={};for(const k of ['en','es','rev'])$('full-'+k).value='';$('full-content').replaceChildren();$('full-view').hidden=true;$('full-status').textContent='Documents cleared.'};
+$('full-clear').onclick=()=>{++fullRequest;fullDocs={};fullNames={};for(const k of ['en','es','rev'])$('full-'+k).value='';openFullExample()};
+openFullExample();
 
 })();
