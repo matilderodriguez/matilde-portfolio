@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linguistic QA Lab | Matilde Rodríguez</title><meta name="description" content="A source-based workspace for EN–ES terminology review and linguistic quality assurance."><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="linguistic-qa.css?v=9"><script src="linguistic-qa.js?v=2" defer></script><script src="bilingual-qa.js?v=5" defer></script><script src="linguistic-qa/case.js?v=1" defer></script><script src="qa-navigation.js?v=5" defer></script></head>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linguistic QA Lab | Matilde Rodríguez</title><meta name="description" content="A source-based workspace for EN–ES terminology review and linguistic quality assurance."><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="linguistic-qa.css?v=10"><script src="linguistic-qa.js?v=2" defer></script><script src="bilingual-qa.js?v=5" defer></script><script src="linguistic-qa/case.js?v=1" defer></script><script src="linguistic-qa/glossary-case.js?v=1" defer></script><script src="qa-navigation.js?v=6" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -15,7 +15,7 @@
       <p class="eyebrow">Fictional case · English → International Spanish</p>
       <h2>Aster L4 product listing</h2>
       <p>Check an LED strip listing for international Spanish. Keep product identifiers intact and verify terms and specifications.</p>
-      <a href="#report">View quality report ↓</a>
+      <div class="case-links"><a href="#report">View quality report ↓</a><a href="#glossary-case">Explore glossary QA →</a></div>
     </div>
   </div>
   <div class="reader-layout">
@@ -48,6 +48,81 @@
     <ul id="case-results"></ul>
     <p><a href="#case-versions">Return to documents ↑</a></p>
   </section>
+</section>
+<section id="glossary-case" class="glossary-case" aria-labelledby="glossary-case-title" hidden>
+  <p><a href="#case">← Aster L4 product listing</a></p>
+  <p class="eyebrow">Pixel to Teach · English → International Spanish</p>
+  <h1 id="glossary-case-title">Human QA of an AI-generated technical glossary</h1>
+  <p class="release"><strong>AI-assisted assessment, pending human validation.</strong> The decisions below are provisional.</p>
+  <p>Pixel to Teach generated 15 entries on 2 December 2026 from a 17-page extract on centrifugal pumps.</p>
+  <div class="case-brief">
+    <h2>Source document</h2>
+    <p>U.S. Department of Energy, <cite>DOE Fundamentals Handbook — Mechanical Science</cite>, DOE-HDBK-1018/1-93, January 1993, Rev. 0. Module 3, Pumps · Centrifugal Pumps and Centrifugal Pump Operation.</p>
+    <p>The input extract’s PDF pages 1–17 match printed pages 1–17. In the complete DOE volume, they appear on PDF pages 95–111.</p>
+    <div class="case-links">
+      <a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=95">Open DOE handbook (PDF) ↗</a>
+      <a href="#original-glossary">View original glossary ↓</a>
+    </div>
+  </div>
+  <h2>Five review decisions</h2>
+  <div class="glossary-findings">
+    <article>
+      <h3 lang="en">Impeller</h3>
+      <p class="decision-outcome">Retain <span lang="es">«impulsor»</span></p>
+      <p>The manual describes the rotating vanes transferring motion to the liquid. The Spanish term is attested in manufacturer literature. A preference for another valid variant does not justify a correction.</p>
+      <details class="review-note"><summary>Check the evidence</summary>
+        <p>“The vanes of the rotating impeller impart a radial and rotary motion to the liquid”</p>
+        <p><a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=95">DOE printed p. 1 · PDF p. 95 ↗</a> · <a href="https://www.ksb.com/es-mx/lc/productos/bomba/bomba-instalada-en-seco/iln/i15a">KSB Mexico · ILN pump ↗</a></p>
+      </details>
+    </article>
+    <article>
+      <h3 lang="en">Volute</h3>
+      <p class="decision-outcome">Retain <span lang="es">«voluta»</span> and strengthen the citation</p>
+      <p>The AI cited a component list. The introduction on the same page explains how the expanding flow area collects the discharge and reduces its velocity.</p>
+      <details class="review-note"><summary>Check the evidence</summary>
+        <p>“gradually cause a reduction in fluid velocity by increasing the flow area”</p>
+        <p><a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=95">DOE printed p. 1 · PDF p. 95 ↗</a></p>
+      </details>
+    </article>
+    <article>
+      <h3 lang="en">Diffuser</h3>
+      <p class="decision-outcome">Retain <span lang="es">«difusor»</span> and correct the page reference</p>
+      <p>Page 1 names the component. Page 3 describes the stationary vanes and explains the efficiency gain, supporting the original definition.</p>
+      <details class="review-note"><summary>Check the evidence</summary>
+        <p>“A diffuser is a set of stationary vanes that surround the impeller.”</p>
+        <p><a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=97">DOE printed p. 3 · PDF p. 97 ↗</a></p>
+      </details>
+    </article>
+    <article>
+      <h3>NPSHR</h3>
+      <p class="decision-outcome">Propose <span lang="es">«NPSH requerido (NPSHR)»</span></p>
+      <p>Pixel to Teach returned <span lang="es">«NPSA requerido»</span>. The proposed notation keeps the handbook’s NPSH family recognisable in equations and pump curves. Apply the same convention to NPSHA.</p>
+      <details class="review-note"><summary>Check the evidence</summary>
+        <p>“The net positive suction head required (NPSHR) is the minimum net positive suction head necessary to avoid cavitation.”</p>
+        <p><a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=106">DOE printed p. 12 · PDF p. 106 ↗</a> · <a href="https://www.grundfos.com/ar/support/faq/what-is-an-npsh-curve-and-what-is-its-significance">Grundfos Argentina · NPSH notation ↗</a></p>
+      </details>
+    </article>
+    <article>
+      <h3 lang="en">Pump runout</h3>
+      <p class="decision-outcome">Escalate <span lang="es">«caudal de excedencia»</span></p>
+      <p>The English source establishes the operating limit. Leave the Spanish equivalent open until a domain reviewer can check it against terminology used for the intended audience.</p>
+      <details class="review-note"><summary>Check the evidence</summary>
+        <p>“Pump runout is the maximum flow that can be developed by a centrifugal pump without damaging the pump.”</p>
+        <p><a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=108">DOE printed p. 14 · PDF p. 108 ↗</a></p>
+      </details>
+    </article>
+  </div>
+  <section class="case-assessment" aria-labelledby="glossary-outcome">
+    <h2 id="glossary-outcome">Overall findings</h2>
+    <p>Proposed outcome for 15 entries. Retain 8, improve evidence for 3, correct 1 source reference, revise 2 notation entries and escalate 1 translation.</p>
+    <p>The cavitation citation on printed page 12 is accurate. The proposed citation uses the clearer summary on <a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=110">printed p. 16 · PDF p. 110</a>.</p>
+  </section>
+  <details id="original-glossary" class="glossary-original">
+    <summary>Original AI glossary · 15 entries</summary>
+    <p><a id="glossary-download" href="linguistic-qa/pixel-to-teach-glossary.md" download>Download the unedited glossary (Markdown) ↓</a></p>
+    <p id="glossary-original-status" role="status"></p>
+    <div id="glossary-entries"></div>
+  </details>
 </section>
 <section id="workspace" hidden>
   <p><a href="#case">← Fictional case</a></p>

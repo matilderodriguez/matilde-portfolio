@@ -2,7 +2,7 @@
 
 (() => {
   const get = id => document.getElementById(id);
-  const routes = ['case', 'workspace', 'documents', 'bilingual', 'review', 'workspace-report'];
+  const routes = ['case', 'glossary-case', 'workspace', 'documents', 'bilingual', 'review', 'workspace-report'];
   const earlierLinks = {
     evidence: 'decision-case-scope',
     'evidence-brief': 'decision-case-scope',
@@ -15,7 +15,7 @@
   function display(moveFocus) {
     const hash = location.hash.slice(1);
     const target = get(earlierLinks[hash] || hash);
-    const route = routes.includes(hash) ? hash : 'case';
+    const route = routes.includes(hash) ? hash : target?.closest('#glossary-case') ? 'glossary-case' : 'case';
     for (const id of routes) get(id).hidden = id !== route;
 
     if (!hash) return;

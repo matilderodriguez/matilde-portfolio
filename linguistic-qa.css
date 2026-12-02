@@ -150,3 +150,22 @@ input[type=file] { font-size: 13px; }
   mark { color: black; background: white; }
   .revision-pair, .release { break-inside: avoid; }
 }
+
+.case-links { display: flex; flex-wrap: wrap; column-gap: 22px; }
+.glossary-case { max-width: 76ch; }
+.glossary-case .case-assessment { margin-inline-start: 0; }
+.glossary-findings article, .glossary-original, #glossary-entries article {
+  border-top: 1px solid var(--line);
+  padding-block: 14px;
+}
+.glossary-findings article > p { margin-bottom: .45em; }
+.glossary-original { margin-top: 24px; }
+.glossary-original summary { font-weight: bold; }
+.glossary-original blockquote {
+  margin: 0 0 .7em;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--line);
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
