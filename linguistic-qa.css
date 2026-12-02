@@ -47,3 +47,14 @@ button{max-width:100%;overflow-wrap:anywhere}
 @media(min-width:721px){#qa-menu:not([open]) #module-nav{display:flex}}
 @media(max-width:720px){.lab-layout{display:block}#qa-menu>summary{display:list-item;border-bottom:1px dotted var(--line);margin-bottom:16px;font-size:13px;overflow-wrap:anywhere}#qa-menu:not([open]) #module-nav{display:none}#module-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;margin-bottom:20px}#module-nav a{font-size:12px}.dashboard a{padding:12px;min-height:100px}.dashboard a strong{font-size:14px}.dashboard a>span:not(.module-number){font-size:12px}header h1{font-size:clamp(30px,8vw,40px)}}
 @media print{.lab-layout{display:block}#qa-menu{display:none!important}.report-details>summary{display:none}.report-details:not([open])>*:not(summary){display:block!important}}
+
+.case-records{margin-top:20px}
+.case-records details{border-top:1px dotted var(--line);margin:0;padding:4px 0 8px}
+.case-records summary{font-weight:bold}
+.case-pair article{margin:0}
+.case-pair h4{font-size:13px;margin:0 0 8px;color:#bdbab2}
+.case-pair p{margin:0}
+.case-report{padding-inline-start:20px}
+.case-report li{margin-block:8px}
+#evidence details a,#evidence details p,.case-records p{overflow-wrap:anywhere}
+@media(max-width:540px){.case-pair{gap:8px}}
