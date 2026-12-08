@@ -1,0 +1,22 @@
+# Portfolio changelog
+
+Human-readable record of significant changes. Git history remains the authoritative technical record. Dates and commit IDs below identify known changes; this is a retrospective starting point, not an exhaustive history.
+
+## 2026-12-08 — Handover and audit corrections
+- `0058d7a`: Added PROJECT_GUIDE.md to preserve design intent, architecture, dependencies and maintenance rules.
+- `95aa964`: Replaced the public Case Studies PDF with the approved revision. Original retained in backups. GitHub Pages deployment #433 succeeded.
+- `6011c70`: Changed Research Atlas footer label to Independent Research · Research Atlas.
+- `82c3b82`: Preserved the original Case Studies PDF in backups before replacement.
+- `c46d2ca`: Added MQM and ISO professional context to glossary review, without claiming formal conformity.
+- `da7e55c`: Clarified simulated Aster evidence and ownership of review decisions, terminology variant policy, seven glossary rationales, AI-assisted development contribution and meaning of source verification.
+- `b61dd82`: Updated Teaching Lab heading to What does your team need to achieve?
+- `2ac8263`: Clarified case studies, independent project and simulated QA wording.
+- `aa76526`: Refined curriculum and source-linked learning descriptions and removed redundant caveats.
+
+## Outstanding verification
+- Real-browser tests of modified interactive features, including mobile navigation and glossary disclosure.
+- Independent source verification of DOE references and specialist validation of provisional Spanish technical terminology. Earlier review notes alone are not proof.
+- No further redesign is planned.
+
+## Maintenance rule
+For each significant change, add a dated entry describing what changed, why, affected files, and verification status. Update PROJECT_GUIDE.md only when enduring architecture, design intent, dependencies or maintenance rules change. Keep documentation updates in the same commit where practical; do not claim deployment or tests before verification. Minor fixes may be grouped. Do not record confidential information or credentials.

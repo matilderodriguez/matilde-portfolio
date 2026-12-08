@@ -38,7 +38,7 @@ Glossary evidence is loaded on opening its disclosure; check all 15 entries, dec
 3. Back up originals before replacing binaries. Use small commits with clear messages and verify the resulting diff. Never overwrite concurrent edits.
 4. Test desktop and mobile layouts, navigation, PDF links, keyboard controls, interactive states and document handling using non-confidential samples. Verify actual browser behaviour and report untested areas explicitly.
 5. Check GitHub Actions pages build and deployment for the exact commit, then check the public URL (cache-busting query if necessary). A commit is not proof of publication.
-6. Record decisions and unresolved issues in this guide or a separate changelog. Do not claim completed tests without evidence.
+6. Update CHANGELOG.md with each significant change, its reason and verification status. Update this guide only when enduring design, architecture, dependencies or maintenance rules change. Do not claim completed tests without evidence.
 
 ## Handover status
 The approved PDF replacement and earlier copy edits were committed; GitHub reported successful deployment of the PDF baseline. Browser-level interaction tests remain outstanding. Independently recheck DOE handbook citations and Spanish terminology as needed; previous audit notes are not a substitute for source verification. No redesign or additional feature work is authorised by this guide.
