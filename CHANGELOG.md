@@ -19,6 +19,9 @@ Human-readable record of significant changes. Git history remains the authoritat
 ## 2026-12-08 — Font path correction
 - Corrected the IBM Plex Mono relative URL in system-notes-modes/modes.css for BIOS, Atlas and Editorial. Verified the target exists in the repository tree; live browser rendering and deployment remain unverified. Updated PROJECT_GUIDE.md. No layout or font assets changed.
 
+## 2026-12-08 — Research Atlas label
+- Changed the System Notes footer label to Research Atlas · Independent Explorations to avoid repetition while preserving its independent character. Updated PROJECT_GUIDE.md. Link and styling unchanged; deployment not yet verified.
+
 ## Outstanding verification
 - Real-browser tests of modified interactive features, including mobile navigation and glossary disclosure.
 - Independent source verification of DOE references and specialist validation of provisional Spanish technical terminology. Earlier review notes alone are not proof.
