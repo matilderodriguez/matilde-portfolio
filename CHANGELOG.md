@@ -13,10 +13,13 @@ Human-readable record of significant changes. Git history remains the authoritat
 - `2ac8263`: Clarified case studies, independent project and simulated QA wording.
 - `aa76526`: Refined curriculum and source-linked learning descriptions and removed redundant caveats.
 
+## 2026-12-08 — Cross-assistant maintenance instructions
+- Added AGENTS.md as a repository-wide instruction file for AI assistants and maintainers. Updated the guide and changelog policy to include small user-requested wording changes. Documentation only; no website source changes.
+
 ## Outstanding verification
 - Real-browser tests of modified interactive features, including mobile navigation and glossary disclosure.
 - Independent source verification of DOE references and specialist validation of provisional Spanish technical terminology. Earlier review notes alone are not proof.
 - No further redesign is planned.
 
 ## Maintenance rule
-For each significant change, add a dated entry describing what changed, why, affected files, and verification status. Update PROJECT_GUIDE.md only when enduring architecture, design intent, dependencies or maintenance rules change. Keep documentation updates in the same commit where practical; do not claim deployment or tests before verification. Minor fixes may be grouped. Do not record confidential information or credentials.
+For each user-requested portfolio change, including small wording corrections, add a dated entry describing what changed, why, affected files, and verification status. Update PROJECT_GUIDE.md only when enduring architecture, design intent, dependencies or maintenance rules change. Keep documentation updates in the same commit where practical; do not claim deployment or tests before verification. Minor fixes may be grouped. Do not record confidential information or credentials.
