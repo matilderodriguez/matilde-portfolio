@@ -25,6 +25,9 @@ Human-readable record of significant changes. Git history remains the authoritat
 ## 2026-12-08 — Home accessibility and initial rendering
 - Improved header text contrast from 3.85:1 to 4.86:1, deferred script.js, preloaded the existing local regular font, and shortened the terminal introduction from 6.15 s to 2.5 s nominal timing. Added reduced-motion support, click/keyboard dismissal and a hidden-by-default overlay so disabled JavaScript does not obscure content. Existing fonts, Google Fonts weights, layout and copy retained. JavaScript syntax checked; browser and PageSpeed retest pending. GitHub Pages cache policy unchanged.
 
+## 2026-12-08 — Restore original home visual configuration
+- Restored the original header grey and removed the added font preload at the owner's request. Original amber values and font families were already unchanged. Retained faster accessible boot and deferred script. Browser appearance and deployment pending verification.
+
 ## Outstanding verification
 - Real-browser tests of modified interactive features, including mobile navigation and glossary disclosure.
 - Independent source verification of DOE references and specialist validation of provisional Spanish technical terminology. Earlier review notes alone are not proof.
