@@ -2,7 +2,7 @@
 @font-face{font-family:RetroVGA;src:url(../fonts/retro-vga.ttf) format("truetype");font-display:swap}
 @font-face{font-family:RetroCRT;src:url(../fonts/retro-crt.ttf) format("truetype");font-display:swap}
 @font-face{font-family:Anton;src:url(Anton-Regular.ttf) format("truetype");font-display:swap}
-@font-face{font-family:Plex;src:url(../IBMPlexMono-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Plex;src:url(../fonts/IBMPlexMono-Regular.ttf) format("truetype");font-display:swap}
 :root{color-scheme:dark;--black:#080c08;--amber:#39ff14;--light:#e5e5e5;--line:#285c28}
 *{box-sizing:border-box}
 body{margin:0;background:var(--black);color:var(--amber);font:16px/1.5 Plex,monospace}

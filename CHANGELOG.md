@@ -16,6 +16,9 @@ Human-readable record of significant changes. Git history remains the authoritat
 ## 2026-12-08 — Cross-assistant maintenance instructions
 - Added AGENTS.md as a repository-wide instruction file for AI assistants and maintainers. Updated the guide and changelog policy to include small user-requested wording changes. Documentation only; no website source changes.
 
+## 2026-12-08 — Font path correction
+- Corrected the IBM Plex Mono relative URL in system-notes-modes/modes.css for BIOS, Atlas and Editorial. Verified the target exists in the repository tree; live browser rendering and deployment remain unverified. Updated PROJECT_GUIDE.md. No layout or font assets changed.
+
 ## Outstanding verification
 - Real-browser tests of modified interactive features, including mobile navigation and glossary disclosure.
 - Independent source verification of DOE references and specialist validation of provisional Spanish technical terminology. Earlier review notes alone are not proof.
