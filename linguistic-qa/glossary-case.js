@@ -19,6 +19,15 @@
     ['pump runout', ['Escalate terminology', 14]],
     ['gas binding', ['Retain', 15]]
   ]);
+  const rationale = new Map([
+    ['wearing ring', 'DOE p. 8 supports the replaceable wear component; the Spanish equivalent is a provisional linguistic choice.'],
+    ['stuffing box', 'DOE p. 9 distinguishes the housing from the sealing material; retain the descriptive equivalent provisionally.'],
+    ['packing', 'DOE p. 9 describes sealing material around the shaft; empaquetadura preserves that distinction.'],
+    ['gland', 'DOE p. 9 identifies the packing-compression component, not the entire housing. Prensaestopas remains provisional because usage may refer to the assembly.'],
+    ['lantern ring', 'DOE p. 9 describes the perforated ring distributing liquid around the shaft; retain the descriptive equivalent provisionally.'],
+    ['shutoff head', 'DOE p. 14 defines the maximum head at a fixed speed; altura de cierre preserves the operating concept.'],
+    ['gas binding', 'DOE p. 15 describes gas preventing adequate liquid contact with the impeller; bloqueo por gas is a provisional descriptive equivalent.']
+  ]);
   const details = document.getElementById('original-glossary');
   const status = document.getElementById('glossary-original-status');
   const container = document.getElementById('glossary-entries');
@@ -57,6 +66,7 @@
         assessment.className = 'version-label';
         assessment.append(source);
         row.append(heading, element('p', definition), element('blockquote', citation), assessment);
+        if (rationale.has(term)) row.append(element('p', rationale.get(term)));
         return row;
       }));
       status.textContent = '';
