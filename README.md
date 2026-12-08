@@ -25,6 +25,18 @@ The portfolio brings together my experience across learning systems, educational
 - Portfolio case studies in PDF format
 - Direct contact links
 
+## Explore the portfolio
+
+- [Teaching Lab](https://matilderodriguez.github.io/matilde-portfolio/teaching-lab.html): curriculum design and professional English practice.
+- [Linguistic QA Lab](https://matilderodriguez.github.io/matilde-portfolio/linguistic-qa.html): simulated review cases, technical terminology and document review.
+- [System Notes](https://matilderodriguez.github.io/matilde-portfolio/system-notes.html): professional methods and source-linked learning.
+- [Research Atlas](https://matilderodriguez.github.io/matilde-portfolio/research-atlas.html): independent explorations.
+- [Pixel to Teach](https://pixel-to-teach.lovable.app/): independent AI-assisted knowledge-to-learning application, hosted separately.
+
+## Maintenance
+
+Read [AGENTS.md](AGENTS.md), [PROJECT_GUIDE.md](PROJECT_GUIDE.md) and [CHANGELOG.md](CHANGELOG.md) before editing.
+
 ## Live site
 
 https://matilderodriguez.github.io/matilde-portfolio/

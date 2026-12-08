@@ -28,6 +28,9 @@ Human-readable record of significant changes. Git history remains the authoritat
 ## 2026-12-08 — Restore original home visual configuration
 - Restored the original header grey and removed the added font preload at the owner's request. Original amber values and font families were already unchanged. Retained faster accessible boot and deferred script. Browser appearance and deployment pending verification.
 
+## 2026-12-08 — Metadata, semantics and navigation
+- Added sharing metadata to Teaching Lab and Linguistic QA Lab, including Teaching Lab favicon. Changed the home name to H1 with explicit zero margin to preserve styling. Linked three existing System Notes references to confirmed Research Atlas IDs. Updated README with lab links and maintenance documents. No teaching materials, colour values or font configuration changed. Static source checks completed; browser and deployment verification pending.
+
 ## Outstanding verification
 - Real-browser tests of modified interactive features, including mobile navigation and glossary disclosure.
 - Independent source verification of DOE references and specialist validation of provisional Spanish technical terminology. Earlier review notes alone are not proof.
