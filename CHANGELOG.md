@@ -42,3 +42,7 @@ For each user-requested portfolio change, including small wording corrections, a
 
 ## 2026-12-08 — Work availability
 - Home: explicitly include on-site roles alongside hybrid and remote roles. No layout changes.
+
+
+## 2026-12-08 — Complementary terminology evidence
+- Add Boulton Pumps ESN/ESH manual, printed p. 38 (PDF p. 40), as evidence of five Spanish component names. Preserve original glossary and provisional decisions.
