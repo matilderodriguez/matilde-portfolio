@@ -29,6 +29,8 @@ Local assets: fonts/IBMPlexMono-Regular.ttf, fonts/IBMPlexMono-Bold.ttf, fonts/r
 - Matilde_Rodriguez_Portfolio_Case_Studies.pdf: approved public PDF, replaced at baseline commit; original preserved at backups/Matilde_Rodriguez_Portfolio_Case_Studies.pdf. Uploaded revision also exists under Matilde_Rodriguez_Case_Studies_Revision.pdf. Preserve public filename and original backup.
 
 ## Interactive behaviour and privacy
+The home terminal introduction runs once per session, approximately 2.5 seconds, can be dismissed by click or keypress, and is skipped for reduced-motion preferences. The overlay is hidden until JavaScript activates it. Preserve this accessible behaviour. The regular local font is preloaded; retain existing Google Fonts weights until equivalent rendering is verified.
+
 Review Workspace is intentionally retained as approved by Matilde. The Word reader accepts DOCX source and Spanish versions, including optional revised Spanish; local browser processing, direct yellow highlights and paragraph order, not a full Word rendering engine. Yellow highlighting is protected content only when the brief specifies it; do not imply a universal convention. Separate bilingual review and glossary review have distinct purposes. Inspect current code for exact supported formats and export behaviour. Do not upload confidential documents or add persistence/network transmission without explicit approval.
 Glossary evidence is loaded on opening its disclosure; check all 15 entries, decision counts, rationale display and source links. System Notes uses hash-based navigation and interactive decision maps; test opening, back/exit and reset. Do not confuse static code inspection with real browser testing.
 

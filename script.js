@@ -7,6 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const sessionKey = "matilde-portfolio:entered";
     const hideBoot = () => boot.remove();
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        hideBoot();
+        return;
+    }
+
     try {
         if (sessionStorage.getItem(sessionKey)) {
             hideBoot();
@@ -19,7 +24,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    boot.hidden = false;
     window.addEventListener("pagehide", hideBoot, {once: true});
+    window.addEventListener("keydown", hideBoot, {once: true});
+    boot.addEventListener("click", hideBoot, {once: true});
 
     const lines = [
         "user@localhost:~$ ssh matilde@career",
@@ -37,11 +45,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function showNextLine() {
 
+        if (!boot.isConnected) return;
+
         if (lineIndex >= lines.length) {
 
             setTimeout(() => {
                 boot.classList.add("boot-hidden");
-            }, 900);
+                setTimeout(hideBoot, 250);
+            }, 350);
 
             return;
         }
@@ -53,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         lineIndex++;
 
-        setTimeout(showNextLine, line.textContent === "" ? 350 : 650);
+        setTimeout(showNextLine, line.textContent === "" ? 100 : 300);
     }
 
     showNextLine();

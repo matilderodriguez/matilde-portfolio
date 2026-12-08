@@ -67,7 +67,7 @@ header{
 .window-title{
     flex:1;
     text-align:center;
-    color:#777;
+    color:#888;
     font-size:12px;
 }
 
@@ -327,7 +327,7 @@ main{
 #boot.boot-hidden{
     opacity:0;
     pointer-events:none;
-    transition:opacity .6s ease;
+    transition:opacity .25s ease;
 }
 
 @media(max-width:850px){
@@ -337,4 +337,10 @@ main{
         font-size:12px;
     }
 
+}
+
+#boot[hidden]{display:none;}
+@media (prefers-reduced-motion: reduce){
+    #boot{display:none!important;}
+    #boot::after,.window-title::after,.prompt::after{animation:none;}
 }

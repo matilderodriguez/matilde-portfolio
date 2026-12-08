@@ -22,6 +22,9 @@ Human-readable record of significant changes. Git history remains the authoritat
 ## 2026-12-08 — Research Atlas label
 - Changed the System Notes footer label to Research Atlas · Independent Explorations to avoid repetition while preserving its independent character. Updated PROJECT_GUIDE.md. Link and styling unchanged; deployment not yet verified.
 
+## 2026-12-08 — Home accessibility and initial rendering
+- Improved header text contrast from 3.85:1 to 4.86:1, deferred script.js, preloaded the existing local regular font, and shortened the terminal introduction from 6.15 s to 2.5 s nominal timing. Added reduced-motion support, click/keyboard dismissal and a hidden-by-default overlay so disabled JavaScript does not obscure content. Existing fonts, Google Fonts weights, layout and copy retained. JavaScript syntax checked; browser and PageSpeed retest pending. GitHub Pages cache policy unchanged.
+
 ## Outstanding verification
 - Real-browser tests of modified interactive features, including mobile navigation and glossary disclosure.
 - Independent source verification of DOE references and specialist validation of provisional Spanish technical terminology. Earlier review notes alone are not proof.

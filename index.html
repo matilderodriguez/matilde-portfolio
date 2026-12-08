@@ -22,7 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/IBMPlexMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
 <style>
 .hero { display: block; container-type: inline-size; }
 .hero .ascii { display: flex; justify-content: space-between; align-items: center; white-space: normal; margin-bottom: 2rem; }
@@ -40,7 +41,7 @@
 <link rel="icon" href="favicon.svg">
 </head>
 <body>
-<div id="boot" aria-hidden="true"></div>
+<div id="boot" aria-hidden="true" hidden></div>
 <div class="terminal">
 <header>
 <div class="dots" aria-hidden="true">
@@ -110,6 +111,6 @@ Teaching Lab and Linguistic QA Lab complete the picture.
 </div>
 </main>
 </div>
-<script src="script.js"></script>
+<script src="script.js?v=2" defer></script>
 </body>
 </html>
