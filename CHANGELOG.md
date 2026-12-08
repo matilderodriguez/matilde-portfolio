@@ -38,3 +38,7 @@ Human-readable record of significant changes. Git history remains the authoritat
 
 ## Maintenance rule
 For each user-requested portfolio change, including small wording corrections, add a dated entry describing what changed, why, affected files, and verification status. Update PROJECT_GUIDE.md only when enduring architecture, design intent, dependencies or maintenance rules change. Keep documentation updates in the same commit where practical; do not claim deployment or tests before verification. Minor fixes may be grouped. Do not record confidential information or credentials.
+
+
+## 2026-12-08 — Work availability
+- Home: explicitly include on-site roles alongside hybrid and remote roles. No layout changes.
