@@ -50,3 +50,6 @@ For each user-requested portfolio change, including small wording corrections, a
 
 ## 2026-12-08 — Complementary terminology evidence
 - Linguistic QA Lab: link to Boulton Pumps ESN/ESH manual, printed p. 38, for five attested Spanish component terms. Original glossary and decisions unchanged.
+
+## 2026-12-11 — Technical SEO (review branch)
+- Added self-referencing canonical URLs to six principal pages, ProfilePage/Person JSON-LD to the homepage, and sitemap.xml listing those six URLs. Existing titles, descriptions, visible copy, styles and functionality retained. Alternate modes and test pages excluded from sitemap without blocking access or indexing. No deployment or Search Console verification yet.
