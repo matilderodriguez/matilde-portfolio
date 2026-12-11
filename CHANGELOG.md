@@ -69,3 +69,6 @@ For each user-requested portfolio change, including small wording corrections, a
 
 ## 2026-12-11 — Integrated editorial and technical SEO review
 - Combined the editorial review with six canonical URLs, homepage ProfilePage/Person JSON-LD and sitemap.xml. Verified that removing the added metadata restores the editorial files exactly. Existing titles and visible homepage unchanged. Alternative modes omitted from sitemap, not blocked. Browser and deployment verification pending; main unchanged.
+
+## 2026-12-11 — Google Search Console verification
+- Added the owner-provided public HTML verification file at the portfolio root. No existing website pages or settings changed. Google verification and deployment confirmation pending.
