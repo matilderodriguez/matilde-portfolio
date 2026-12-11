@@ -611,7 +611,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ BUILD A RESOURCE OR TOOL ]</pre></figure>
-<p>Once an explanation works, I can ask which parts could live in a checklist, a training resource or a digital tool. For example, a documented sequence of checks can become a guided troubleshooting workflow. The form depends on what the person needs to do with the knowledge.</p>
+<p>Once an explanation works, I consider whether it belongs in a checklist, a training resource or a digital tool. A sequence of checks, for instance, could become a guided troubleshooting workflow.</p>
 <h3>RELATED NOTES</h3>
 <ul class="related">
 <li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#architecture">The Architecture of Knowledge</a></li>
@@ -627,7 +627,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 
 
 <p class="implementation-note"><strong>IN PRACTICE / </strong>Source excerpts are matched against the extracted document, with page references where available. Finding a passage establishes its presence, not the truth of every interpretation attached to it. See <a class="note-link" href="#pixel-to-teach">Pixel to Teach</a>.</p>
-<details class="source-fragment technical-trace"><summary>[ TECHNICAL TRACE / 04 ] EVIDENCE / TRACE</summary><p>The verification function checks the quoted text against the extracted document. Here, verified means a source-text match, not independent validation of meaning. It cannot independently establish whether the attached interpretation is correct.</p><pre tabindex="0"><code>export function verifySource(doc: string, quote: string | null): VerifiedSource {
+<details class="source-fragment technical-trace"><summary>[ TECHNICAL TRACE / 04 ] EVIDENCE / TRACE</summary><p>The verification function checks quoted text against the extracted document. A match confirms that the passage is present, not that its interpretation is correct.</p><pre tabindex="0"><code>export function verifySource(doc: string, quote: string | null): VerifiedSource {
   return verifyIndexed([docTokens(doc, true), docTokens(doc, false)], quote, doc);
 }</code></pre><p class="source-ref">+-- <a href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/evidence/verify-source.ts#L6-L8" target="_blank" rel="noopener noreferrer">Inspect excerpt / verify-source.ts</a> <span class="source-provenance">(Original source: analysis-schema.ts:194–196)</span></p><p class="source-ref">+-- <a class="note-link" href="#pixel-to-teach">Full implementation notes</a></p></details>
 
@@ -640,7 +640,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 <p class="back"><a href="#map">[ BACK TO MAP ]</a></p><h2 id="technical-writing-title">Before the First Sentence</h2><p class="summary">Trace the decisions behind a technical explanation.</p>
 <p>Imagine a setup guide that says ‘Select the default profile’. The engineer means the profile supplied with the product. The trainer means the one the team uses every morning. On a new colleague’s screen, both are available. A perfectly fluent translation of that sentence would leave the colleague with exactly the same problem.</p>
 <p>Before I write the instruction, I want to see that screen with all three people. Which profile does the task require? What distinguishes it on screen? Does it have the same label in the Spanish interface? Once we agree, I can put the identifying detail before the choice and use the label the reader will actually see. If the interface itself leaves the two profiles indistinguishable, that is a question to take back to the product team.</p>
-<p>This is what product thinking and information architecture look like in a single line of documentation. The work includes listening patiently when two specialists use the same word differently, finding out what each means and giving the next person enough information to act independently.</p>
+<p>Writing that single instruction involves listening to specialists who use the same word differently, finding out what each means and giving the reader enough information to act independently.</p>
 
 
 
@@ -708,7 +708,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 <p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
 <p class="note-id">DISCOVERY MODE / INTERACTIVE CODE LAB</p>
 <h2 id="code-lab-title">Interactive Code Lab</h2>
-<p class="summary">Three experiments in how information becomes reliable learning material. No programming required.</p>
+<p class="summary">Three experiments with information and learning materials. No programming required.</p>
 <section class="lab-panel" aria-labelledby="lab-structure-title">
 <h3 id="lab-structure-title">01 / BREAK THE PATTERN</h3>
 <p>Imagine these are raw equipment records: each line contains an ID, a temperature (°C) and an operating status. Can a system recognise their structure without understanding their meaning?</p>
