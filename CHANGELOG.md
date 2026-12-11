@@ -54,3 +54,5 @@ For each user-requested portfolio change, including small wording corrections, a
 ## 2026-12-11 — Conservative editorial lightening (review branch)
 - Condensed 17 selected prose passages across system-notes.html, linguistic-qa.html, teaching-lab.html, research-atlas.html and visual-notes.html to reduce repetitive wording. HTML tag sequences unchanged; homepage untouched.
 - Static checks only; browser testing and deployment pending. Further editorial review of remaining passages and alternate modes pending.
+
+- Follow-up: five further prose replacements in system-notes-editorial.html, system-notes-atlas.html and linguistic-qa.html. Total: 22 replacements across seven pages. BIOS instructions retained. HTML tag sequences checked; no browser test or publication.
