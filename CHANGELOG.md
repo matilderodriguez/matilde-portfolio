@@ -50,3 +50,22 @@ For each user-requested portfolio change, including small wording corrections, a
 
 ## 2026-12-08 — Complementary terminology evidence
 - Linguistic QA Lab: link to Boulton Pumps ESN/ESH manual, printed p. 38, for five attested Spanish component terms. Original glossary and decisions unchanged.
+
+## 2026-12-11 — Conservative editorial lightening (review branch)
+- Condensed 17 selected prose passages across system-notes.html, linguistic-qa.html, teaching-lab.html, research-atlas.html and visual-notes.html to reduce repetitive wording. HTML tag sequences unchanged; homepage untouched.
+- Static checks only; browser testing and deployment pending. Further editorial review of remaining passages and alternate modes pending.
+
+- Follow-up: five further prose replacements in system-notes-editorial.html, system-notes-atlas.html and linguistic-qa.html. Total: 22 replacements across seven pages. BIOS instructions retained. HTML tag sequences checked; no browser test or publication.
+
+- Follow-up: eight shared visual research passages condensed consistently in research-atlas.html and visual-notes.html (16 replacements; cumulative total 38). Preserved historical attribution caveats, symbolic interpretations and HTML tag sequences. Browser testing and deployment pending.
+
+- Follow-up: six selected prose replacements in teaching-lab.html and system-notes.html (44 cumulative). Preserved curriculum, exercise content and HTML tag sequences. Browser testing and deployment pending.
+
+- Semantic review: refined eight existing replacements across System Notes (including Atlas and Editorial), Teaching Lab and Linguistic QA to retain specialist concepts, measurable objectives and terminology acceptance criteria. No additional passages edited. Main unchanged; browser tests pending.
+
+- Visual research semantic review: compared all 23 edited passages against main; refined 12 existing replacements across Research Atlas and Visual Notes to preserve conceptual nuances. No new passages edited. HTML tag sequences unchanged; browser tests pending.
+
+- Final static comparison: all seven edited HTML files retain identical tag/attribute sequences and inline CSS. Six pages retain identical scripts; Teaching Lab's edited inline script passes JavaScript syntax compilation. No browser interaction, visual regression or deployment tests performed. Main remains unchanged.
+
+## 2026-12-11 — Integrated editorial and technical SEO review
+- Combined the editorial review with six canonical URLs, homepage ProfilePage/Person JSON-LD and sitemap.xml. Verified that removing the added metadata restores the editorial files exactly. Existing titles and visible homepage unchanged. Alternative modes omitted from sitemap, not blocked. Browser and deployment verification pending; main unchanged.
