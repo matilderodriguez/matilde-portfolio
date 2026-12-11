@@ -58,3 +58,5 @@ For each user-requested portfolio change, including small wording corrections, a
 - Follow-up: five further prose replacements in system-notes-editorial.html, system-notes-atlas.html and linguistic-qa.html. Total: 22 replacements across seven pages. BIOS instructions retained. HTML tag sequences checked; no browser test or publication.
 
 - Follow-up: eight shared visual research passages condensed consistently in research-atlas.html and visual-notes.html (16 replacements; cumulative total 38). Preserved historical attribution caveats, symbolic interpretations and HTML tag sequences. Browser testing and deployment pending.
+
+- Follow-up: six selected prose replacements in teaching-lab.html and system-notes.html (44 cumulative). Preserved curriculum, exercise content and HTML tag sequences. Browser testing and deployment pending.
