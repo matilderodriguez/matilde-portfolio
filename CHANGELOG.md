@@ -64,3 +64,5 @@ For each user-requested portfolio change, including small wording corrections, a
 - Semantic review: refined eight existing replacements across System Notes (including Atlas and Editorial), Teaching Lab and Linguistic QA to retain specialist concepts, measurable objectives and terminology acceptance criteria. No additional passages edited. Main unchanged; browser tests pending.
 
 - Visual research semantic review: compared all 23 edited passages against main; refined 12 existing replacements across Research Atlas and Visual Notes to preserve conceptual nuances. No new passages edited. HTML tag sequences unchanged; browser tests pending.
+
+- Final static comparison: all seven edited HTML files retain identical tag/attribute sequences and inline CSS. Six pages retain identical scripts; Teaching Lab's edited inline script passes JavaScript syntax compilation. No browser interaction, visual regression or deployment tests performed. Main remains unchanged.
