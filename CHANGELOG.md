@@ -50,3 +50,7 @@ For each user-requested portfolio change, including small wording corrections, a
 
 ## 2026-12-08 — Complementary terminology evidence
 - Linguistic QA Lab: link to Boulton Pumps ESN/ESH manual, printed p. 38, for five attested Spanish component terms. Original glossary and decisions unchanged.
+
+## 2026-12-11 — Conservative editorial lightening (review branch)
+- Condensed 17 selected prose passages across system-notes.html, linguistic-qa.html, teaching-lab.html, research-atlas.html and visual-notes.html to reduce repetitive wording. HTML tag sequences unchanged; homepage untouched.
+- Static checks only; browser testing and deployment pending. Further editorial review of remaining passages and alternate modes pending.
