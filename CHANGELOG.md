@@ -60,3 +60,5 @@ For each user-requested portfolio change, including small wording corrections, a
 - Follow-up: eight shared visual research passages condensed consistently in research-atlas.html and visual-notes.html (16 replacements; cumulative total 38). Preserved historical attribution caveats, symbolic interpretations and HTML tag sequences. Browser testing and deployment pending.
 
 - Follow-up: six selected prose replacements in teaching-lab.html and system-notes.html (44 cumulative). Preserved curriculum, exercise content and HTML tag sequences. Browser testing and deployment pending.
+
+- Semantic review: refined eight existing replacements across System Notes (including Atlas and Editorial), Teaching Lab and Linguistic QA to retain specialist concepts, measurable objectives and terminology acceptance criteria. No additional passages edited. Main unchanged; browser tests pending.
