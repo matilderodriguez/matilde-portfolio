@@ -98,3 +98,7 @@ For each user-requested portfolio change, including small wording corrections, a
 
 ## 2026-12-12 — QA editorial refinement
 - Clarified document reader and manual review limitations, consolidated repeated Boulton Pumps evidence while retaining revision and page details. Changed `linguistic-qa.html` only; no script or CSS changes. Exact source replacements checked; browser and deployment verification pending.
+
+
+## 2026-12-12 — Teaching Lab planning refinement
+- Added distinct observable language objectives for all nine practice exercises when imported into lesson planning; retained original follow-up tasks and added classroom procedure instructions. Original exercises, answer keys, layout and styles unchanged. Static replacement checked; browser regression and publication pending.
