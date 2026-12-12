@@ -15,7 +15,29 @@
 <meta name="twitter:image" content="https://matilderodriguez.github.io/matilde-portfolio/portfolio-share.png">
 <link rel="icon" href="favicon.svg"><link rel="stylesheet" href="linguistic-qa.css?v=12"><script src="linguistic-qa.js?v=2" defer></script><script src="bilingual-qa.js?v=5" defer></script><script src="linguistic-qa/case.js?v=2" defer></script><script src="linguistic-qa/glossary-case.js?v=3" defer></script><script src="qa-navigation.js?v=7" defer></script><link rel="canonical" href="https://matilderodriguez.github.io/matilde-portfolio/linguistic-qa.html">
 <link rel="stylesheet" href="approved-ux.css">
-</head>
+<style>
+@media screen {
+body.ux-qa {max-width:980px;background:#111110;padding-inline:clamp(16px,4vw,48px)}
+.ux-qa .ux-hero {display:block;min-height:0;padding:32px 0 20px;border:0}
+.ux-qa .ux-hero-icon,.ux-qa .ux-kicker,.ux-qa .ux-brand b,.ux-qa .ux-tabs .ux-icon {display:none}
+.ux-qa .ux-hero .ux-hero-title {font-family:"Share Tech Mono","IBM Plex Mono",monospace;font-size:clamp(2rem,5vw,3rem);font-weight:400;letter-spacing:0;color:#dda64f}
+.ux-qa .ux-hero em {color:inherit}
+.ux-qa .qa-hero-description {margin:12px 0;color:#ddba86}
+.ux-qa:has(#lab:not([hidden])) .qa-tabs {display:none}
+.ux-qa .qa-entry {margin:0 0 28px}
+.ux-qa .qa-entry h2 {margin:24px 0 4px;background:#ce9949;color:#151009;padding:8px 12px;font:400 1rem "Share Tech Mono","IBM Plex Mono",monospace;letter-spacing:.04em}
+.ux-qa .qa-entry a {display:block;padding:16px 10px;border-bottom:1px dotted #665333;color:#dda64f;text-decoration:none}
+.ux-qa .qa-entry a strong {display:block;font-weight:400;font-size:1.05rem}
+.ux-qa .qa-entry a small {display:block;color:#ddba86;margin-top:5px;font-size:.85rem}
+.ux-qa .qa-entry a:hover,.ux-qa .qa-entry a:focus-visible {background:#dda64f;color:#151009}
+.ux-qa .qa-entry a:hover small,.ux-qa .qa-entry a:focus-visible small {color:inherit}
+.ux-qa .qa-preview-archive {border:0;background:transparent;padding:0}
+.ux-qa .qa-preview-archive>summary {color:#dda64f;padding:12px 0}
+.ux-qa .ux-panel,.ux-qa .ux-tabs a,.ux-qa .ux-button {border-radius:0;box-shadow:none;background-image:none}
+.ux-qa .ux-tabs a {background:transparent;border:0;border-bottom:1px dotted #665333}
+.ux-qa .ux-tabs a[aria-current] {background:#ce9949;color:#151009}
+}
+</style></head>
 <body class="ux-page ux-qa">
 <a class="skip" href="#lab-title">Skip to content</a>
 <header class="site-header ux-masthead">
@@ -44,7 +66,7 @@
 <main id="main" tabindex="-1">
 <section id="lab" class="lab-landing" aria-labelledby="lab-title">
   <h1 class="ux-sr-only" id="lab-title">Linguistic QA Lab</h1>
-  <div class="qa-workbench">
+  <nav class="qa-entry" aria-label="Choose a case or tool"><h2>CASE STUDIES</h2><a href="#case"><strong>01 / Aster L4 product listing</strong><small>Technical translation · simulated EN–ES review</small></a><a href="#glossary-case"><strong>02 / AI-generated technical glossary</strong><small>Pixel to Teach · human terminology review</small></a><h2>TOOLS &amp; REFERENCES</h2><a href="#workspace"><strong>Review workspace</strong><small>Bilingual review, terminology and documents</small></a><a href="#evidence-library"><strong>Evidence library</strong><small>Sources for both cases</small></a><a href="#quality-reports"><strong>Quality reports</strong><small>Case outcomes and review exports</small></a></nav><details class="qa-preview-archive"><summary>Preview the Aster review</summary><div class="qa-workbench">
     <aside class="ux-panel qa-case-library">
       <details id="qa-case-library" open>
         <summary><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#folder"></use></svg> <span>Case library</span><small>2 cases</small></summary>
@@ -103,6 +125,7 @@
     </ol>
   </nav>
   <details class="ux-panel qa-guide"><summary>About this lab</summary><div class="dashboard"><a href="#case-studies"><strong>Case Studies</strong><span>Explore two applied review cases: a simulated product listing and an AI-generated glossary.</span></a><a href="#workspace"><strong>Review Workspace</strong><span>Read full documents or review terms.</span></a><a href="#evidence-library"><strong>Evidence Library</strong><span>Inspect the sources behind both cases.</span></a><a href="#quality-reports"><strong>Quality Report</strong><span>See case outcomes or export your review.</span></a></div></details>
+</details>
 </section>
 <section id="case-studies" hidden aria-labelledby="case-studies-title">
   <p><a href="#lab">← Lab home</a></p>
