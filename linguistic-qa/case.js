@@ -133,7 +133,7 @@
     const specifications = sections.find(section => section.id === 'case-spec');
     const [source, draft, revised] = specifications.paragraphs[0];
     const pair = comparison(draft, revised);
-    const measurements = text => [...text.matchAll(/−?\d+\s(?:cm|mm|m|°C)\b/g)];
+    const measurements = text => [...text.matchAll(/[−-]?\d+\s*(?:cm|mm|m|°C)(?![\p{L}\p{N}])/gu)];
     const values = [measurements(draft), measurements(revised)];
     for (const [index, panel] of [...pair.children].entries()) {
       const paragraph = panel.querySelector('[lang]');
