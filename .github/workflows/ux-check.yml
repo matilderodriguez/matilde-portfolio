@@ -24,7 +24,7 @@ jobs:
             for (const width of [390, 1440]) {
               const page = await browser.newPage({viewport:{width,height:900}});
               const errors=[];
-              page.on('pageerror', e=>errors.push(e.message));
+              page.on('pageerror', e=>{errors.push(e.message);console.error('PAGE ERROR:',e.message)});
               const base='http://localhost:8765/';
               await page.goto(base+'teaching-lab.html?tl=practice');
               await page.getByRole('button',{name:'perform',exact:true}).click();
@@ -36,7 +36,7 @@ jobs:
               assert(await page.getByText('C1 / 11-week syllabus',{exact:true}).isVisible());
               await page.goto(base+'linguistic-qa.html');
               await page.locator('.qa-entry a[href="#case"]').click();
-              assert(await page.locator('#case').isVisible());
+              await page.locator('#case').waitFor({state:'visible',timeout:10000});
               assert.equal(await page.locator('#case-reader .qa-changed-draft').count(),2);
               await page.locator('.version-controls button[value="en"]').click();
               assert(await page.locator('#case-reader').isVisible());
