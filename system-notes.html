@@ -344,26 +344,98 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 <style>.engine-search{margin:1rem 0;border-top:1px dotted #705738;padding:.7rem 0}.engine-search summary{cursor:pointer;color:#ffad47;padding:.5rem 0}.engine-search label{display:block;font-size:.8rem;margin:.5rem 0}.engine-search input{box-sizing:border-box;width:100%;min-height:44px;background:#101010;color:#ddd;border:1px solid #9a7138;padding:.6rem;font:inherit}.engine-search input:focus-visible{outline:2px solid #ffad47}.engine-search p{font-size:.8rem}.engine-search-result{display:block;padding:.65rem 0;border-top:1px dotted #705738;color:#ffad47!important;text-decoration:none}.engine-search-result small{display:block;color:#ccc;margin-top:.25rem;overflow-wrap:anywhere}.engine-search-result:focus-visible{outline:2px solid #ffad47}</style><style>
 .network-toolbar{display:flex;gap:.45rem;flex-wrap:wrap;margin:.6rem 0}.network-toolbar button,.network-path button,.network-path select{font:inherit;color:#ffad47;background:#101010;border:1px solid #705738;padding:.5rem;min-height:44px;max-width:100%}.network-toolbar button:disabled{opacity:.45}#network-map{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;isolation:isolate;padding:.8rem .15rem}#network-map svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}#network-map .network-node{position:relative;z-index:1}.engine-curated{margin:.8rem 0}.engine-curated[hidden]{display:none!important}.network-node{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-width:0;background:#101010;color:#ffad47;border:1px solid #705738;padding:.45rem;font:inherit;cursor:pointer;text-align:center;overflow-wrap:anywhere;min-height:44px}.network-node img{display:block;width:100%;height:clamp(86px,26vw,145px);object-fit:contain;background:#090909}.network-node span{font-size:.72rem;line-height:1.35}.network-node.center{grid-column:1/-1;width:min(100%,180px);justify-self:center;border-color:#ffad47}.network-node.center img{height:120px}.network-node:focus-visible,#network-map a:focus-visible{outline:2px solid #ffad47;outline-offset:2px}.network-node small{color:#ccc;font-size:.72rem;line-height:1.35;overflow-wrap:anywhere}.network-node span{font-size:.8rem}.network-node{align-self:stretch;justify-content:flex-start}.network-node.center{justify-content:center}.network-path{border-top:1px dotted #705738;margin-top:1rem;padding-top:.7rem}.network-path label,.network-path select{display:block;width:100%;box-sizing:border-box;margin:.5rem 0}.network-path a,#network-evidence a{color:#ffad47}.network-path p,#network-evidence p{font-size:.8rem;overflow-wrap:anywhere}#network-status{font-size:.8rem}#network-evidence{min-width:0}#network-evidence a{display:inline-block;min-height:44px;padding:.5rem 0;box-sizing:border-box}@media(min-width:650px){#network-map{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style><style>.constellation-controls a{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border:1px dotted #a57b43;color:#dedbd3;text-decoration:none;font-size:12px;box-sizing:border-box}.constellation-controls a[aria-pressed=true]{background:#ffad47;color:#101010}.network-intro{font-size:.85rem;line-height:1.55}.network-exit{min-height:44px;display:inline-flex;align-items:center;color:#ffad47;font-size:.75rem}.network-node{text-decoration:none!important;touch-action:manipulation}.network-toolbar{position:relative;z-index:2}#network-map svg{pointer-events:none!important}.network-node img,.network-node span,.network-node small{pointer-events:none}.photo-view header form{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:flex-end}.photo-view header form button{font-size:.72rem;white-space:normal}</style><style>.original-constellation{margin:.5rem 0 1rem}.original-constellation svg{display:block;width:100%;height:auto;max-width:530px;margin:auto}.original-constellation a{cursor:pointer}.original-constellation a:focus-visible .node-hit{stroke:#ffad47;stroke-width:2}.original-constellation a text{pointer-events:none}.original-constellation a .node-hit{pointer-events:all}.original-constellation a:hover .node-dot{fill:#ffad47}</style><style>.original-constellation a.dimmed{opacity:.35}.original-constellation svg line.active{stroke:#ffad47;stroke-width:2;stroke-dasharray:none}.original-constellation svg a{touch-action:manipulation}.original-constellation svg text{font-size:10px}</style><style>.original-constellation svg a:not(.dimmed){opacity:1}.original-constellation svg a.dimmed{opacity:.55}.original-constellation svg text{fill:#dedbd3;paint-order:stroke;stroke:#101010;stroke-width:2px;stroke-linejoin:round}.original-constellation svg .node-dot{fill:#d7ad70}.original-constellation svg g.active .node-dot{fill:#ffad47}.original-constellation svg g.active text{fill:#ffad47}.original-constellation svg line{stroke:#a58965;pointer-events:none}.original-constellation svg a:focus-visible .node-hit{stroke:#ffad47;stroke-width:2px}.original-constellation svg .node-hit{pointer-events:all}</style><style>dialog.photo-view[open]{display:flex;position:fixed;inset:0;margin:auto;z-index:1000;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}dialog.photo-view[open] figure{flex:1 1 auto;min-height:0;overflow:auto}dialog.photo-view[open] .photo-grid img{display:block;max-width:100%;height:auto;object-fit:contain}</style><style>dialog.photo-view[open] .photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));align-items:start;width:100%;}dialog.photo-view[open] .photo-grid img{width:100%;height:auto;max-height:65vh;max-height:65dvh;object-fit:contain;min-width:0}.photo-loading-status{grid-column:1/-1;color:#d7ad70;font-size:.85rem;margin:.5rem 0}@media(max-width:640px){dialog.photo-view[open] .photo-grid{grid-template-columns:1fr}}</style><style>.relation-action{display:block;color:#ffad47;font-size:.72em;letter-spacing:.04em;margin:.2rem 0}.visual-hop .relation-target{display:block;font-weight:600}.visual-hop:active{background:#292016}.visual-hop .relation-action{pointer-events:none}</style><style>.visual-hop .relation-preview{display:flex;float:right;gap:4px;margin:0 0 .45rem .65rem;max-width:42%;align-items:center;justify-content:center;min-height:82px;pointer-events:none}.visual-hop .relation-preview img{display:block;width:68px;height:82px;max-width:100%;object-fit:contain;background:#151515;min-width:0}.visual-hop .relation-preview-text{font-size:.65em;color:#d7ad72;border:1px dotted #705738;padding:5px;text-align:center;min-height:44px}.visual-hop::after{content:"";display:block;clear:both}.visual-hop .relation-target{color:#ffd189}.visual-hop .relation-preview img:not([src]){visibility:hidden}.visual-hop .relation-preview.is-unavailable{display:none}</style><style>dialog.photo-view[open] .photo-grid{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-width:0}dialog.photo-view[open] .fitted-original{display:block;position:relative;flex:1 1 0;min-width:0;width:100%;height: min(60vh,600px);height:min(60dvh,600px);background-repeat:no-repeat;background-position:center;background-size:contain;overflow:hidden;text-decoration:none;touch-action:pan-y}dialog.photo-view[open] .culture-comparison .fitted-original{display:block;width:100%;height:48vh;height:48dvh;background-repeat:no-repeat;background-position:center;background-size:contain;overflow:hidden}.fitted-status{position:absolute;bottom:0;left:0;right:0;text-align:center;background:#101010;color:#d7ad70;padding:6px;font-size:.8rem}@media(max-width:640px){dialog.photo-view[open] .photo-grid{flex-direction:column}dialog.photo-view[open] .fitted-original{flex:none;width:100%;height: min(58vh,135vw);height:min(58dvh,135vw)}}</style><style>.original-constellation .typed-edge line[data-edge]{stroke:#a58965;stroke-width:1.15;pointer-events:none}.original-constellation .typed-edge[data-edge-type="visual"] line[data-edge]{stroke-dasharray:none}.original-constellation .typed-edge[data-edge-type="notation"] line[data-edge]{stroke-dasharray:6 4}.original-constellation .typed-edge[data-edge-type="analogy"] line[data-edge]{stroke-dasharray:1.5 5;stroke-linecap:round}.original-constellation .typed-edge line[data-edge].active,.original-constellation .typed-edge.selected line[data-edge]{stroke:#ffad47;stroke-width:2.2}.original-constellation .typed-edge .edge-hit{stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:pointer;touch-action:manipulation}.edge-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;font-size:.7rem;color:#d7ad72}.edge-legend span{display:inline-flex;align-items:center;gap:6px}.edge-key{width:24px;border-top:2px solid currentColor}.edge-key.notation{border-top-style:dashed}.edge-key.analogy{border-top-style:dotted}.edge-inspector{margin:.8rem 0;border:1px dotted #705738;padding:.7rem}.edge-inspector select{width:100%;max-width:100%;min-height:44px;background:#151515;color:#ffad47;border:1px solid #705738;font:inherit}.edge-comparison-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:.8rem 0}.edge-comparison-pair a{min-width:0;display:block;font-size:.75rem;color:#ffd189}.edge-comparison-pair img{display:block;width:100%;height:clamp(110px,35vw,230px);object-fit:contain;background:#101010}.edge-inspector p{font-size:.85rem;line-height:1.5}.edge-inspector .edge-evidence-kind{color:#ffad47;font-size:.75rem}</style><style>.full-original{display:block;min-width:0;cursor:zoom-in;text-decoration:none}.full-original:focus-visible{outline:2px solid currentColor;outline-offset:3px}.photo-grid>.full-original{flex:1 1 0;max-width:100%;text-align:center}.photo-grid>.full-original>img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain;margin:auto}.culture-comparison .full-original{width:100%}@media(max-width:640px){.photo-grid>.full-original{flex:none;width:100%}}</style><style>.original-constellation .typed-edge line[data-edge].muted{opacity:.42}.original-constellation .typed-edge.selected line[data-edge]{opacity:1}.original-constellation .typed-edge:hover line[data-edge]{opacity:1}</style><style>.overview>.intro{grid-column:1/-1;margin-bottom:32px}.professional-entry .directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.professional-entry .directory-branch p{margin:.5rem 0}.research-links{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;margin:1rem 0}.research-atlas .discovery-intro{margin:1rem 0}.research-context{margin:1rem 0}@media(max-width:640px){.professional-entry .directory-grid{grid-template-columns:1fr}}</style><style>.professional-entry .evidence-link{color:var(--amber);font-size:.875rem;min-height:44px}.evidence-documents{display:flex;flex-wrap:wrap;gap:0 1rem}.research-atlas>summary{min-height:44px;align-content:center}</style><link rel="canonical" href="https://matilderodriguez.github.io/matilde-portfolio/system-notes.html">
+
+<link rel="stylesheet" href="approved-ux.css">
 </head>
-<body>
+<body class="ux-page ux-system">
+<a class="ux-skip" href="#notes-main">Skip to content</a>
 <div class="window">
-<nav class="section-bar" aria-label="Site navigation"><span>SYSTEM NOTES</span><a href="./" aria-label="Return to home page">HOME</a></nav>
-<nav class="mode-switcher" aria-label="Display modes">
-    <a href="system-notes.html" target="_top" aria-current="page">ORIGINAL</a>
-    <a href="system-notes-bios.html" target="_top">BIOS</a>
-    <a href="system-notes-editorial.html" target="_top">EDITORIAL</a>
-    <a href="system-notes-atlas.html" target="_top">ATLAS</a>
+<div class="ux-masthead">
+  <a class="ux-brand" href="./" aria-label="Matilde Rodríguez · Portfolio"><b aria-hidden="true">MR</b><span>Matilde Rodríguez</span></a>
+  <nav class="ux-site-links" aria-label="Portfolio navigation"><a href="./">← Portfolio</a><a href="teaching-lab.html">Teaching Lab</a><a href="linguistic-qa.html">Linguistic QA Lab</a><a href="research-atlas.html">Research Atlas</a></nav>
+  <a class="ux-mobile-back" href="./">← Portfolio</a>
+  <details class="ux-mobile-menu">
+    <summary>Menu <svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#menu"></use></svg></summary>
+    <nav aria-label="Portfolio menu"><a href="./">← Portfolio</a><a href="teaching-lab.html">Teaching Lab</a><a href="linguistic-qa.html">Linguistic QA Lab</a><a href="research-atlas.html">Research Atlas</a></nav>
+  </details>
+</div>
+<header class="ux-hero sys-hero">
+  <div class="ux-hero-copy">
+    <p class="ux-kicker">Knowledge architecture</p>
+    <h1>System Notes</h1>
+    <p class="ux-hero-deck">How I analyse complex information, identify relationships and design learning materials.</p>
+  </div>
+  <div class="sys-scope ux-dot-grid" role="group" aria-label="Areas of work">
+    <span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#stack"></use></svg><span>Programmes<br>&amp; design</span></span>
+    <span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#sheet"></use></svg><span>Technical<br>documentation</span></span>
+    <span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#branch"></use></svg><span>Methods<br>&amp; connections</span></span>
+    <span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#lab"></use></svg><span>Experiments<br>&amp; evidence</span></span>
+  </div>
+</header>
+<nav class="mode-switcher ux-tabs" aria-label="Display modes">
+    <a href="system-notes.html" target="_top" aria-current="page"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#terminal"></use></svg><span>Original<small>Notes &amp; processes</small></span></a>
+    <a href="system-notes-bios.html" target="_top"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#chip"></use></svg><span>BIOS<small>System view</small></span></a>
+    <a href="system-notes-editorial.html" target="_top"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#book"></use></svg><span>Editorial<small>Reading view</small></span></a>
+    <a href="system-notes-atlas.html" target="_top"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#globe"></use></svg><span>Atlas<small>Connected view</small></span></a>
 </nav>
-<main>
-<h1>SYSTEM NOTES</h1>
-<div id="map" class="overview" tabindex="-1"><p class="intro">How I analyse complex information, identify relationships and design learning materials.</p><section class="entry-directory professional-entry" aria-labelledby="entry-directory-title"><h2 id="entry-directory-title">PROFESSIONAL WORK</h2><p class="directory-intro">Learning design, technical documentation and knowledge architecture. Explore completed work, inspect implementation and test the methods.</p><div class="directory-grid">
+<main id="notes-main" tabindex="-1">
+
+<div id="map" class="overview" tabindex="-1"><div class="sys-landing-row">
+  <section class="ux-panel sys-method" aria-labelledby="sys-method-title">
+    <p class="ux-kicker"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#branch"></use></svg> Methods</p>
+    <h2 id="sys-method-title">The Architecture of Knowledge</h2>
+    <p>Learning design, technical documentation and knowledge architecture.</p>
+    <a class="ux-line-link " href="#architecture" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#book"></use></svg><span><strong>Read the note</strong></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a>
+    <a class="ux-line-link " href="#learning-design" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#branch"></use></svg><span><strong>Learning as System Design</strong></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a>
+    <a class="ux-line-link " href="#explanation" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#sheet"></use></svg><span><strong>The Engineering of Explanation</strong></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a>
+  </section>
+  <section class="ux-panel sys-map" aria-labelledby="sys-map-title">
+    <div class="ux-panel-title"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#stack"></use></svg><h2 id="sys-map-title">Knowledge architecture / Relationship map</h2></div>
+    <div class="sys-map-layout">
+      <img src="ux-assets/layers.svg" width="342" height="248" alt="">
+      <ol class="sys-map-index">
+        <li><a class="ux-line-link " href="#curriculum-design" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#stack"></use></svg><span><strong>Projects</strong><small>Programme design</small></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a></li>
+        <li><a class="ux-line-link " href="#architecture" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#branch"></use></svg><span><strong>Methods</strong><small>Learning &amp; knowledge</small></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a></li>
+        <li><a class="ux-line-link " href="#technical-writing" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#sheet"></use></svg><span><strong>Notes</strong><small>Terminology &amp; context</small></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a></li>
+        <li><a class="ux-line-link " href="#pixel-source-inspection" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#folder"></use></svg><span><strong>Sources</strong><small>Evidence &amp; excerpts</small></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a></li>
+      </ol>
+    </div>
+  </section>
+  <section class="ux-panel sys-projects" aria-labelledby="sys-projects-title">
+    <p class="ux-kicker"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#folder"></use></svg> Key projects</p>
+    <h2 class="ux-sr-only" id="sys-projects-title">Key projects</h2>
+    <a class="ux-line-link sys-curriculum" href="#curriculum-design" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#stack"></use></svg><span><strong>C1 &amp; C2 Programme Design</strong><small>Programme design and original teaching documents.</small></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a>
+    <a class="ux-line-link sys-pixel" href="#pixel-to-teach" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#terminal"></use></svg><span><strong>Pixel to Teach</strong><small>From documentation to learning.</small></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a>
+    <p class="ux-kicker sys-methods-label">Experiments</p>
+    <a class="ux-line-link " href="#code-lab" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#terminal"></use></svg><span><strong>Interactive Code Lab</strong></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a>
+    <a class="ux-line-link " href="#decision-maps" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#map"></use></svg><span><strong>Decision Maps</strong></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a>
+  </section>
+</div>
+<section class="ux-panel ux-research-feature" aria-labelledby="ux-angulo-title">
+  <div class="ux-research-heading">
+    <p class="ux-kicker"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#compass"></use></svg> Independent research</p>
+    <h2 id="ux-angulo-title">Angulo</h2>
+    <p>Street lettering, exposed wiring and symbolic composition.</p>
+  </div>
+  <a class="ux-angulo-pair" href="visual-notes.html#photo-angulo" aria-label="Compare the Angulo images in Visual Notes">
+    <img src="images/notes/angulo-sign.webp" width="900" height="1200" alt="ANGULO street sign beneath cables and junction boxes.">
+    <img src="images/notes/angulo-figure-preview.webp" width="192" height="288" alt="Illustrated figure with ANGULO lettering across the chest.">
+  </a>
+  <div class="ux-research-actions">
+    <a class="ux-line-link " href="visual-notes.html#photo-angulo" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#image"></use></svg><span><strong>Visual Notes</strong></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a>
+    <a class="ux-line-link " href="research-atlas.html#pattern-engine" ><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#map"></use></svg><span><strong>Research Atlas</strong></span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#arrow"></use></svg></a>
+  </div>
+</section>
+<details class="ux-panel sys-directory">
+  <summary>Professional work · Notes and evidence</summary>
+<section class="entry-directory professional-entry" aria-labelledby="entry-directory-title"><h2 id="entry-directory-title">PROFESSIONAL WORK</h2><p class="directory-intro">Learning design, technical documentation and knowledge architecture. Explore completed work, inspect implementation and test the methods.</p><div class="directory-grid">
 <div class="directory-branch"><h3>01 / BUILD</h3><a class="note-link" href="#pixel-to-teach">Pixel to Teach</a><p>Document-to-learning application, source checks and knowledge maps. I defined the learning design and source-checking requirements and reviewed outputs, using AI development tools.</p><a class="note-link evidence-link" href="https://pixel-to-teach.lovable.app/" target="_blank" rel="noopener noreferrer">[ OPEN LIVE APPLICATION ]</a><a class="note-link" href="https://github.com/matilderodriguez/matilde-portfolio/tree/main/pixel-to-teach-showcase">Technical Showcase / GitHub</a></div>
 <div class="directory-branch"><h3>02 / DESIGN</h3><a class="note-link" href="#curriculum-design">Curriculum Architecture / C1 &amp; C2</a><p>Programme design and original teaching documents.</p><div class="evidence-documents"><a class="note-link evidence-link" href="C1%20Programme%20Syllabus.pdf" target="_blank" rel="noopener noreferrer">[ C1 SYLLABUS / PDF ]</a><a class="note-link evidence-link" href="C2%20Programme.pdf" target="_blank" rel="noopener noreferrer">[ C2 PROGRAMME / PDF ]</a></div><a class="note-link" href="#learning-design">Learning as System Design</a></div>
 <div class="directory-branch"><h3>03 / EXPLAIN</h3><a class="note-link" href="#technical-writing">Technical Documentation</a><p>Terminology, context and usable instructions.</p><a class="note-link" href="#explanation">The Engineering of Explanation</a></div>
 <div class="directory-branch"><h3>04 / EXPERIMENT</h3><a class="note-link" href="#code-lab">Interactive Code Lab</a><p>Try structural recognition, source matching and knowledge mapping in the browser.</p><a class="note-link" href="#architecture">The Architecture of Knowledge</a><a class="note-link" href="#decision-maps">Decision Maps</a></div>
-</div></section><footer style="grid-column:1/-1;margin-top:24px;padding-top:16px;border-top:1px dotted #705738;font-size:.8rem"><a href="research-atlas.html" style="color:#39ff14">Research Atlas · Independent Explorations</a></footer></div>
+</div></section><footer style="grid-column:1/-1;margin-top:24px;padding-top:16px;border-top:1px dotted #705738;font-size:.8rem"><a href="research-atlas.html" style="color:#39ff14">Research Atlas · Independent Explorations</a></footer></details></div>
 <article class="note" hidden id="learning" tabindex="-1" aria-labelledby="learning-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <h2 id="learning-title">Learning Patterns</h2>
 <p class="summary">What needs to be learnt first?</p>
 <figure><figcaption class="visually-hidden">WHAT THE LEARNER KNOWS leads to WHAT THE TASK REQUIRES leads to WHAT TO PRACTISE NEXT.</figcaption><pre aria-hidden="true">[ WHAT THE LEARNER KNOWS ]
@@ -382,7 +454,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 </ul>
 </article>
 <article class="note" hidden id="pixel-to-teach" tabindex="-1" aria-labelledby="pixel-to-teach-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <h2 id="pixel-to-teach-title">Pixel to Teach</h2>
 <p class="summary">From documentation to learning.</p>
 <figure><figcaption class="visually-hidden">TECHNICAL DOCUMENTATION leads to CONCEPTS AND DEPENDENCIES leads to TRAINING RESOURCES.</figcaption><pre aria-hidden="true">[ TECHNICAL DOCUMENTATION ]
@@ -393,7 +465,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   v
 [ TRAINING RESOURCES ]</pre></figure>
 <p>Pixel to Teach explores how technical documentation can become structured learning material. A source can inform a bilingual glossary, a training module or an assessment question. Keeping the source visible lets someone review whether the learning material preserves the original meaning.</p>
-<p class="project-access"><a class="note-link" href="https://pixel-to-teach.lovable.app/">[ OPEN APPLICATION ]</a> <a class="note-link" href="#code-lab">[ TRY THE METHOD ]</a> <a class="note-link" href="https://github.com/matilderodriguez/matilde-portfolio/tree/main/pixel-to-teach-showcase">[ INSPECT SOURCE ]</a></p>
+<p class="project-access"><a class="note-link" href="https://pixel-to-teach.lovable.app/"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#external"></use></svg>[ OPEN APPLICATION ]</a> <a class="note-link" href="#code-lab">[ TRY THE METHOD ]</a> <a class="note-link" href="https://github.com/matilderodriguez/matilde-portfolio/tree/main/pixel-to-teach-showcase">[ INSPECT SOURCE ]</a> <a class="note-link" href="linguistic-qa.html#glossary-case">[ REVIEW GLOSSARY EVIDENCE ]</a></p>
 <h3>FROM PATTERN RECOGNITION TO SOURCE-LINKED LEARNING</h3><p>System Notes explores the principles. Pixel to Teach puts them into practice.</p><figure><figcaption class="visually-hidden">Source document, evidence and structural candidates, knowledge representation, learning resources and verification.</figcaption><pre aria-hidden="true">[ SOURCE DOCUMENT ]
   |
   v
@@ -407,7 +479,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ SOURCE + STRUCTURE CHECKS ]</pre></figure><h3>LANGUAGE / EVIDENCE</h3><p>The analysis schema defines an EN–ES glossary, summaries and source-linked learning materials. The verification code matches excerpts against extracted text and records page numbers where available. It distinguishes a literal term occurrence from evidence for a generated definition. <a href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/evidence/verify-source.ts#L6-L8" target="_blank" rel="noopener noreferrer">Inspect evidence verification</a>.</p><h3>STRUCTURE / RELATIONSHIPS</h3><p>A local experimental engine represents text blocks, symbols and candidate repeated columns. The generated knowledge map uses concepts and labelled directed relationships. The instructions ask for a shared inventory of knowledge units linked to evidence, with observations kept separate from inferences. Candidate structural patterns and generated relationships are not independently validated facts. <a href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/structure/repeated-columns.ts#L6-L10" target="_blank" rel="noopener noreferrer">Inspect structural engine</a> · <a href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/docs/analysis-design.md" target="_blank" rel="noopener noreferrer">Inspect analysis design</a>.</p><h3>INSTRUCTIONAL DESIGN / APPLICATION</h3><p>The interface provides a summary, knowledge map, glossary, objectives, module and quiz. The analysis instructions ask that objectives, explanations, practice and assessment be aligned with the source. Quiz candidates are checked for structure and source matching; up to five passing questions are shown, and fewer may be available. Those checks do not prove semantic correctness or learning effectiveness. <a href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/interface/result-tabs.tsx#L6-L12" target="_blank" rel="noopener noreferrer">Inspect application interface</a>.</p><p class="implementation-note"><strong>LIMITS / </strong>These descriptions reflect the repository implementation, not a live end-to-end test. PDF extraction can lose layout; the local structural engine does not recover missing coordinates from flattened matrices. Human review remains necessary.</p>
-<section class="source-inspection" aria-label="Source code inspection"><h3>SOURCE INSPECTION / TECHNICAL DISCOVERY</h3><p>Four excerpts from a fixed revision of the application. Open the public technical showcase to inspect selected source files and their provenance. The complete production repository remains private.</p><details class="source-fragment"><summary>SOURCE INSPECTION / 001 / Evidence and assessment checks</summary><p>The code filters quiz candidates for structural validity and matching source excerpts, then selects up to five.</p><pre tabindex="0"><code>  const structured = raw.quiz.filter(isStructurallyValidQuiz);
+<section id="pixel-source-inspection" class="source-inspection" aria-label="Source code inspection"><h3>SOURCE INSPECTION / TECHNICAL DISCOVERY</h3><p>Four excerpts from a fixed revision of the application. Open the public technical showcase to inspect selected source files and their provenance. The complete production repository remains private.</p><details class="source-fragment"><summary>SOURCE INSPECTION / 001 / Evidence and assessment checks</summary><p>The code filters quiz candidates for structural validity and matching source excerpts, then selects up to five.</p><pre tabindex="0"><code>  const structured = raw.quiz.filter(isStructurallyValidQuiz);
   const verified = structured.map(v).filter(q =&gt; q.source.verified);
   const quiz = verified.slice(0, 5);</code></pre><p class="source-ref">+-- <a href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/assessment/filter-questions.ts#L6-L8" target="_blank" rel="noopener noreferrer">Inspect excerpt / filter-questions.ts</a> <span class="source-provenance">(Original source: analysis-schema.ts:239–241)</span></p></details><details class="source-fragment"><summary>SOURCE INSPECTION / 002 / Structural candidates</summary><p>The local engine explicitly records limitations. Repeated columns are candidates rather than validated semantic relationships.</p><pre tabindex="0"><code>  }
   flush();
@@ -430,7 +502,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 </ul>
 </article>
 <article class="note" hidden id="clarity" tabindex="-1" aria-labelledby="clarity-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <p class="note-id">SYSTEM NOTE 003</p>
 <h2 id="clarity-title">From Complexity to Clarity</h2>
 <p class="summary">Reveal the structure behind the explanation.</p>
@@ -450,7 +522,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 </ul>
 </article>
 <article class="note" hidden id="architecture" tabindex="-1" aria-labelledby="architecture-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <p class="note-id">SYSTEM NOTE 001</p>
 <h2 id="architecture-title">The Architecture of Knowledge</h2>
 <p class="summary">Organise information so it can guide action.</p>
@@ -481,7 +553,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 </ul>
 </article>
 <article class="note" hidden id="explanation" tabindex="-1" aria-labelledby="explanation-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <p class="note-id">SYSTEM NOTE 004</p>
 <h2 id="explanation-title">The Engineering of Explanation</h2>
 <p class="summary">Design the path from a system to its reader.</p>
@@ -506,7 +578,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 </ul>
 </article>
 <article class="note" hidden id="reusable" tabindex="-1" aria-labelledby="reusable-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <h2 id="reusable-title">From Problems to Reusable Solutions</h2>
 <p class="summary">Turn repeated questions into accessible guidance.</p>
 <figure><figcaption class="visually-hidden">RECURRING PROBLEM leads to IDENTIFY THE PATTERN leads to DOCUMENT THE SOLUTION leads to MAKE IT REUSABLE.</figcaption><pre aria-hidden="true">[ RECURRING PROBLEM ]
@@ -528,7 +600,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 </ul>
 </article>
 <article class="note" hidden id="learning-design" tabindex="-1" aria-labelledby="learning-design-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <h2 id="learning-design-title">Learning as System Design</h2>
 <p class="summary">Sequence concepts, examples and practice.</p>
 <figure><figcaption class="visually-hidden">PRIOR KNOWLEDGE leads to CONCEPTS AND EXAMPLES leads to PRACTICE AND APPLICATION.</figcaption><pre aria-hidden="true">[ PRIOR KNOWLEDGE ]
@@ -554,7 +626,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 </ul>
 </article>
 <article class="note" hidden id="bridge" tabindex="-1" aria-labelledby="bridge-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <h2 id="bridge-title">The Bridge Between Domains</h2>
 <p class="summary">Connect engineering, language and learning.</p>
 <figure><figcaption class="visually-hidden">ENGINEERING + LANGUAGE leads to AUDIENCE AND CONTEXT leads to UNDERSTANDING leads to APPLICATION.</figcaption><pre aria-hidden="true">[ ENGINEERING + LANGUAGE ]
@@ -579,7 +651,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 </ul>
 </article>
 <article class="note" hidden id="scale" tabindex="-1" aria-labelledby="scale-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <p class="note-id">SYSTEM NOTE 005</p>
 <h2 id="scale-title">Knowledge That Scales</h2>
 <p class="summary">Make the same knowledge easier to teach and maintain.</p>
@@ -601,7 +673,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 </ul>
 </article>
 <article class="note" hidden id="tools" tabindex="-1" aria-labelledby="tools-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <p class="note-id">SYSTEM NOTE 006</p>
 <h2 id="tools-title">From Abstract Thinking to Practical Systems</h2>
 <p class="summary">Turn a working explanation into something people can use.</p>
@@ -621,7 +693,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 </ul>
 </article>
 <article class="note" hidden id="before-learning" tabindex="-1" aria-labelledby="before-learning-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p><h2 id="before-learning-title">Before Learning Begins</h2><p class="summary">Follow the structure from source to learning activity.</p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p><h2 id="before-learning-title">Before Learning Begins</h2><p class="summary">Follow the structure from source to learning activity.</p>
 <p>A table records a value. A diagram connects two points. The author suggests that one might explain the other. When I turn the page into a teaching resource, one of the easiest things to lose is the word <em>might</em>.</p>
 <p>I first follow the information across words, numbers, diagrams and languages, then identify which relationships those pieces support and which remain open. A line in a diagram might indicate sequence, dependency or the author’s working hypothesis.</p>
 <p>That distinction shaped my thinking about Pixel to Teach. Asking ‘Why does A cause B?’ quietly settles the matter. Asking ‘What led the author to connect A and B?’ gives the learner a reason to return to the evidence. The relationship I identify upstream changes the learning activity downstream.</p>
@@ -638,7 +710,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 <li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#learning-design">Learning as System Design</a></li>
 <li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#pixel-to-teach">Pixel to Teach</a></li></ul></article>
 <article class="note" hidden id="technical-writing" tabindex="-1" aria-labelledby="technical-writing-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p><h2 id="technical-writing-title">Before the First Sentence</h2><p class="summary">Trace the decisions behind a technical explanation.</p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p><h2 id="technical-writing-title">Before the First Sentence</h2><p class="summary">Trace the decisions behind a technical explanation.</p>
 <p>Imagine a setup guide that says ‘Select the default profile’. The engineer means the profile supplied with the product. The trainer means the one the team uses every morning. On a new colleague’s screen, both are available. A perfectly fluent translation of that sentence would leave the colleague with exactly the same problem.</p>
 <p>Before I write the instruction, I want to see that screen with all three people. Which profile does the task require? What distinguishes it on screen? Does it have the same label in the Spanish interface? Once we agree, I can put the identifying detail before the choice and use the label the reader will actually see. If the interface itself leaves the two profiles indistinguishable, that is a question to take back to the product team.</p>
 <p>Writing that single instruction involves listening to specialists who use the same word differently, finding out what each means and giving the reader enough information to act independently.</p>
@@ -650,7 +722,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 
 <li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#reusable">From Problems to Reusable Solutions</a></li></ul></article>
 <article class="note" hidden id="knowledge-design" tabindex="-1" aria-labelledby="knowledge-design-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p><h2 id="knowledge-design-title">Where Language, Learning and Systems Meet</h2><p class="summary">Explore three ways into the same piece of knowledge.</p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p><h2 id="knowledge-design-title">Where Language, Learning and Systems Meet</h2><p class="summary">Explore three ways into the same piece of knowledge.</p>
 <p>Building a Cambridge C2 Proficiency programme from scratch gave me one way into knowledge design. A syllabus has to establish what learners can already do, what comes next and how they can demonstrate the difference. Technical translation gives me another way in. An English term and its Spanish equivalent have to lead the reader back to the same component, action or condition.</p>
 <p>Engineering adds a third question. Which part depends on which other part? The order that makes sense on a parts list may differ from the order in which someone needs to learn a procedure. In corporate training, that difference matters when a new colleague has the manual open and needs to decide what to do.</p>
 <p>This is the intersection I explore through Pixel to Teach. A bilingual glossary can preserve a distinction between terms. A map can make a dependency visible. A practice task can ask someone to use both. The practical aim is to make expertise easier to find, teach and reuse across a team.</p>
@@ -660,7 +732,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 <li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#architecture">The Architecture of Knowledge</a></li>
 <li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#tools">From Abstract Thinking to Practical Systems</a></li></ul></article>
 <article class="note" hidden id="decision-maps" tabindex="-1" aria-labelledby="decision-maps-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <p class="note-id">KNOWLEDGE ARCHITECTURE / DECISION MAPS</p>
 <h2 id="decision-maps-title">Decision Maps</h2>
 <p class="summary">From recurring judgement to explicit decision rules.</p>
@@ -706,19 +778,25 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 <ul><li>Each question tests one condition and leads to a defined next step or action.</li><li>A map makes the order of checks explicit: what to verify first and why.</li><li>Separate evidence from inference, the same principle used in <a class="note-link" href="#pixel-to-teach">Pixel to Teach</a>.</li></ul>
 <h3>RELATED NOTES</h3><ul class="related"><li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#architecture">The Architecture of Knowledge</a></li><li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#code-lab">Interactive Code Lab</a></li></ul></article>
 <article class="note" hidden id="code-lab" tabindex="-1" aria-labelledby="code-lab-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p>
 <p class="note-id">DISCOVERY MODE / INTERACTIVE CODE LAB</p>
 <h2 id="code-lab-title">Interactive Code Lab</h2>
 <p class="summary">Three experiments in turning information into source-based learning materials. No programming required.</p>
+<nav class="ux-tabs lab-experiments" aria-label="Interactive experiments">
+<a href="#lab-structure-title"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#branch"></use></svg><span>Break the pattern</span></a>
+<a href="#lab-evidence-title"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#search"></use></svg><span>Evidence vs. assumption</span></a>
+<a href="#lab-map-title"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#map"></use></svg><span>Build a knowledge map</span></a>
+</nav>
 <section class="lab-panel" aria-labelledby="lab-structure-title">
 <h3 id="lab-structure-title">01 / BREAK THE PATTERN</h3>
 <p>Imagine these are raw equipment records: each line contains an ID, a temperature (°C) and an operating status. Can a system recognise their structure without understanding their meaning?</p>
-<label for="lab-rows">INPUT / Editable records</label>
+<div class="lab-experiment-grid"><div><label for="lab-rows">INPUT / Editable records</label>
 <textarea id="lab-rows" rows="3" spellcheck="false" maxlength="12000">A | 10 | ACTIVE
 B | 20 | ACTIVE
 C | 30 | INACTIVE</textarea>
 <div class="lab-controls"><button type="button" id="lab-change-pattern">BREAK THE PATTERN</button></div>
-<p class="lab-label">OUTPUT / Live structure check</p><pre class="lab-output" id="lab-structure-output" aria-live="polite">JavaScript required for live results.</pre>
+</div><div><p class="lab-label">OUTPUT / Live structure check</p><pre class="lab-output" id="lab-structure-output" aria-live="polite">JavaScript required for live results.</pre>
+</div></div>
 <p>Try the button, or edit the records yourself. The vertical bars separate the fields.</p>
 <p class="lab-takeaway"><strong>WHAT THIS SHOWS /</strong> A system can detect an irregular format before extracting information. It cannot infer a missing value or verify whether the remaining values are true.</p>
 <details class="source-fragment lab-extra"><summary>Further exploration / concept &amp; source code</summary><p>Explore the idea of repeated structures, or inspect a short documented excerpt from Pixel to Teach that collects repeated-column candidates. The experiment above is a simplified demonstration, not the production algorithm.</p><p class="source-ref">+-- <a class="note-link" href="research-atlas.html#patterns">Explore Pattern Recognition</a><br>+-- <a class="note-link" href="https://github.com/matilderodriguez/matilde-portfolio/blob/main/pixel-to-teach-showcase/src/structure/repeated-columns.ts">Inspect related production excerpt</a></p></details>
@@ -757,7 +835,7 @@ C | 30 | INACTIVE</textarea>
 </section>
 <h3>RELATED NOTES</h3><ul class="related"><li>+-- <a class="note-link" href="#architecture">The Architecture of Knowledge</a></li></ul></article>
 <article class="note" hidden id="curriculum-design" tabindex="-1" aria-labelledby="curriculum-title">
-<p class="back"><a href="#map">[ BACK TO MAP ]</a></p><p class="note-id">INSTRUCTIONAL DESIGN / CURRICULUM ARCHITECTURE</p><h2 id="curriculum-title">C1 &amp; C2 Programme Design</h2><p class="summary">From language content and assessment requirements to a structured learning programme.</p>
+<p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p><p class="note-id">INSTRUCTIONAL DESIGN / CURRICULUM ARCHITECTURE</p><h2 id="curriculum-title">C1 &amp; C2 Programme Design</h2><p class="summary">From language content and assessment requirements to a structured learning programme.</p>
 <p>I designed these C1 and C2 English-language programmes. The C1 syllabus sequences teaching and assessment over eleven weeks; the C2 programme defines a language-focus inventory informed by examination requirements. Both are examples of my curriculum design work.</p>
 <h3>01 / C1 PROGRAMME SYLLABUS</h3><p class="curriculum-pdf"><a href="C1%20Programme%20Syllabus.pdf" target="_blank" rel="noopener noreferrer">[ OPEN ORIGINAL C1 SYLLABUS / PDF ]</a></p><pre class="protocol-ascii" tabindex="0" role="img" aria-label="C1 sequence: weeks 1 to 4, language focus and task practice; week 5, mock exam; weeks 6 to 7, language and integrated skills; week 8, mock exam; weeks 9 to 11, consolidation and exam practice.">[ WEEKS 01–04 ]
  Language focus + task practice
@@ -818,7 +896,7 @@ C | 30 | INACTIVE</textarea>
 </main></div>
 <script>
 const overview=document.getElementById("map"),notes=[...document.querySelectorAll("article.note")],byId=new Map(notes.map(n=>[n.id,n]));
-function renderView(moveFocus){const id=location.hash.slice(1),sub=document.getElementById(id),active=byId.get(id)||(sub&&sub.closest("article.note"));overview.hidden=Boolean(active);notes.forEach(n=>n.hidden=n!==active);if(active){if(sub&&sub!==active){for(let p=sub;p&&p!==active;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;}if(moveFocus||id){(sub||active).scrollIntoView({block:"start"});if(moveFocus)active.focus({preventScroll:true});}}else if(moveFocus){overview.focus({preventScroll:true});window.scrollTo(0,0);}}
+function renderView(moveFocus){const id=location.hash.slice(1),sub=document.getElementById(id),active=byId.get(id)||(sub&&sub.closest("article.note"));overview.hidden=Boolean(active);notes.forEach(n=>n.hidden=n!==active);if(active){if(sub&&sub!==active){for(let p=sub;p&&p!==active;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;}if(moveFocus||id){(sub||active).scrollIntoView({block:"start"});if(moveFocus){const heading=sub?.querySelector("summary,h2,h3")||sub||active;if(!heading.matches("summary,a,button"))heading.tabIndex=-1;heading.focus({preventScroll:true});}}}else if(moveFocus){overview.focus({preventScroll:true});window.scrollTo(0,0);}}
 renderView(false);window.addEventListener("hashchange",()=>renderView(true));
 </script>
 <script>

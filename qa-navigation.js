@@ -12,13 +12,27 @@
     'evidence-spec': 'decision-case-spec'
   };
   const contents = get('case-index');
+  const library = get('qa-case-library');
+  const regionLinks = document.querySelectorAll('[data-qa-region]');
   const wide = matchMedia('(min-width: 900px)');
+
+  function updateRegion(route, target) {
+    let active = 'cases';
+    if (route.id === 'evidence-library') active = 'evidence';
+    else if (['quality-reports', 'workspace-report'].includes(route.id) || target?.id === 'report') active = 'report';
+    else if (['workspace', 'documents', 'bilingual', 'review'].includes(route.id)) active = 'workspace';
+    for (const link of regionLinks) {
+      if (link.dataset.qaRegion === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
 
   function display(moveFocus) {
     const hash = location.hash.slice(1);
     const target = get(earlierLinks[hash] || hash);
     const route = routes.find(section => section.contains(target)) || landing;
     for (const section of routes) section.hidden = section !== route;
+    updateRegion(route, target);
 
     const heading = route.querySelector('h1,h2');
     skip.href = '#' + heading.id;
@@ -31,7 +45,8 @@
       if (!focus.matches('summary,button,a')) focus.tabIndex = -1;
       focus.focus({preventScroll: true});
     }
-    destination.scrollIntoView();
+    if (routes.includes(destination)) window.scrollTo(0, 0);
+    else destination.scrollIntoView();
   }
 
   // Repeated clicks on a current fragment should also restore keyboard focus.
@@ -47,8 +62,12 @@
     link.setAttribute('aria-label', link.textContent.trim() + ' (opens in a new tab)');
   }
 
-  contents.open = wide.matches;
-  wide.addEventListener('change', () => { contents.open = wide.matches; });
+  function updateIndexes() {
+    contents.open = wide.matches;
+    if (library) library.open = wide.matches;
+  }
+  updateIndexes();
+  wide.addEventListener('change', updateIndexes);
   get('case-contents').addEventListener('click', () => {
     if (!wide.matches) contents.open = false;
   });
@@ -57,8 +76,10 @@
 
   const printStates = new Map();
   window.addEventListener('beforeprint', () => {
-    if (get('workspace-report').hidden) return;
-    for (const detail of get('workspace-report').querySelectorAll('details')) {
+    const disclosures = [];
+    if (!get('workspace-report').hidden) disclosures.push(...get('workspace-report').querySelectorAll('details'));
+    if (!get('case').hidden) disclosures.push(get('aster-brief'));
+    for (const detail of disclosures) {
       printStates.set(detail, detail.open);
       detail.open = true;
     }
