@@ -102,3 +102,7 @@ For each user-requested portfolio change, including small wording corrections, a
 
 ## 2026-12-12 — Teaching Lab planning refinement
 - Added distinct observable language objectives for all nine practice exercises when imported into lesson planning; retained original follow-up tasks and added classroom procedure instructions. Original exercises, answer keys, layout and styles unchanged. Static replacement checked; browser regression and publication pending.
+
+
+## 2026-12-12 — System Notes conceptual refinement
+- Differentiated seven short notes through concrete hypothetical examples and distinct instructional, technical and maintenance purposes. Titles, diagrams, links, scripts, styles and personal essays unchanged. Exact text substitutions checked; browser and deployment verification pending.
