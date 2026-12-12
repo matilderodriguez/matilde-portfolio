@@ -1,0 +1,163 @@
+name: Comparative portfolio navigation
+on:
+  push:
+    branches: ['audit-comparative-navigation-2026-12-12']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cd04a53b9005044cfb5d506d2cf91a39c903f757
+          path: current
+      - uses: actions/checkout@v4
+        with:
+          ref: 9c6225d581bcf6c7b3cfbd9ae81d443b4c291eb7
+          path: previous
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/compare playwright @axe-core/playwright
+      - run: /tmp/compare/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - run: python3 -m http.server 8765 > /tmp/server.log 2>&1 &
+      - run: |
+          mkdir -p captures
+          node <<'JS'
+          const {chromium,firefox,webkit}=require('/tmp/compare/node_modules/playwright');
+          const {AxeBuilder}=require('/tmp/compare/node_modules/@axe-core/playwright');
+          const fs=require('fs');
+          const results=[];
+          (async()=>{
+            for(const [engine,type] of Object.entries({chromium,firefox,webkit})){
+              const browser=await type.launch();
+              for(const version of ['previous','current'])for(const width of [390,1440]){
+                const page=await browser.newPage({viewport:{width,height:900}});
+                const base='http://localhost:8765/'+version+'/';
+                page.setDefaultTimeout(6000);
+                const errors=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                async function test(name,fn){errors.length=0;try{const observations=await fn();results.push({engine,version,width,name,observations,errors:[...errors]})}catch(e){results.push({engine,version,width,name,error:String(e),errors:[...errors]})}}
+                for(const file of ['index.html','teaching-lab.html','linguistic-qa.html','system-notes.html','system-notes-bios.html','system-notes-editorial.html','system-notes-atlas.html','research-atlas.html','visual-notes.html']){
+                  await test(file,async()=>{
+                    const response=await page.goto(base+file);
+                    if(file==='index.html')await page.waitForTimeout(3500);
+                    await page.evaluate(()=>document.fonts.ready);
+                    await page.screenshot({path:'captures/'+engine+'-'+version+'-'+width+'-'+file+'.png'});
+                    const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,visibleLinks:[...document.querySelectorAll('a[href]')].filter(a=>a.getClientRects().length).length}));
+                    const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+                    return {status:response.status(),layout,violations:audit.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))};
+                  });
+                }
+                await test('QA comparison markings',async()=>{
+                  await page.goto(base+'linguistic-qa.html#case-term');
+                  const section=page.locator('#case-term');
+                  await section.waitFor({state:'visible'});
+                  const terms=await section.locator('mark').allTextContents();
+                  const specs=await page.locator('#case-spec mark').allTextContents();
+                  const source=await page.locator('#case-source mark').allTextContents();
+                  return {terms,specs,source,text:await section.innerText()};
+                });
+                await test('QA back forward and keyboard',async()=>{
+                  await page.goto(base+'linguistic-qa.html#case-term');
+                  await page.locator('#case-term').waitFor({state:'visible'});
+                  await page.evaluate(()=>location.hash='workspace');
+                  await page.locator('#workspace').waitFor({state:'visible'});
+                  await page.goBack();
+                  await page.locator('#case-term').waitFor({state:'visible'});
+                  await page.goForward();
+                  await page.locator('#workspace').waitFor({state:'visible'});
+                  await page.keyboard.press('Tab');
+                  return {hash:new URL(page.url()).hash,focus:await page.evaluate(()=>document.activeElement?.outerHTML.slice(0,300))};
+                });
+                await test('Teaching unsaved form navigation',async()=>{
+                  await page.goto(base+'teaching-lab.html?tl=lessons');
+                  await page.locator('#f-title').fill('UNSAVED COMPARATIVE AUDIT');
+                  let dialog=false;page.once('dialog',async d=>{dialog=true;await d.dismiss()});
+                  await page.goto(base+'teaching-lab.html?tl=tools').catch(()=>{});
+                  await page.goto(base+'teaching-lab.html?tl=lessons').catch(()=>{});
+                  return {dialog,value:await page.locator('#f-title').inputValue()};
+                });
+                await test('Teaching practice reload',async()=>{
+                  await page.goto(base+'teaching-lab.html?tl=practice');
+                  await page.getByRole('button',{name:'carry out',exact:true}).click();
+                  await page.reload();
+                  return {answerEnabled:await page.getByRole('button',{name:'carry out',exact:true}).isEnabled().catch(()=>false)};
+                });
+                await test('BIOS every record',async()=>{
+                  await page.goto(base+'system-notes-bios.html');
+                  await page.locator('#bios-directories button').first().waitFor();
+                  const records=[];
+                  const dirs=await page.locator('#bios-directories button').count();
+                  for(let i=0;i<dirs;i++){
+                    await page.locator('#bios-directories button').nth(i).click();
+                    const names=await page.locator('#bios-records a[data-record]').evaluateAll(a=>a.map(x=>x.dataset.record));
+                    for(const id of names){
+                      await page.locator('#bios-records a[data-record="'+id+'"]').click();
+                      await page.locator('#record-reader').waitFor({state:'visible'});
+                      const frame=page.frameLocator('#original-reader');
+                      await frame.locator('body').waitFor();
+                      await page.waitForTimeout(180);
+                      const visible=await frame.locator('article.note:not([hidden])').evaluateAll(a=>a.map(x=>x.id)).catch(()=>[]);
+                      records.push({id,visible,url:await page.locator('#open-original').getAttribute('href')});
+                      await page.locator('#return-to-mode').click();
+                      await page.locator('#mode-landing').waitFor({state:'visible'});
+                    }
+                  }
+                  return records;
+                });
+                for(const mode of ['bios','editorial','atlas']){
+                  await test(mode+' direct record and history',async()=>{
+                    await page.goto(base+'system-notes-'+mode+'.html#read/learning');
+                    await page.locator('#record-reader').waitFor({state:'visible'});
+                    await page.frameLocator('#original-reader').locator('#learning').waitFor({state:'visible'});
+                    await page.locator('#return-to-mode').click();
+                    await page.locator('#mode-landing').waitFor({state:'visible'});
+                    await page.goBack();
+                    await page.locator('#record-reader').waitFor({state:'visible'});
+                    await page.goForward();
+                    await page.locator('#mode-landing').waitFor({state:'visible'});
+                    return {hash:new URL(page.url()).hash};
+                  });
+                }
+                await test('Visual Notes return to origin',async()=>{
+                  await page.goto(base+'visual-notes.html?return=system-notes-bios.html%23map#photo-angulo');
+                  const section=page.locator('#photo-angulo');
+                  await section.waitFor({state:'visible'});
+                  const link=section.locator('header a').first();
+                  return {label:await link.innerText(),href:await link.getAttribute('href')};
+                });
+                await test('Visual Notes history',async()=>{
+                  await page.goto(base+'visual-notes.html#photo-angulo');
+                  await page.evaluate(()=>location.hash='photo-marcurius');
+                  await page.locator('#photo-marcurius').waitFor({state:'visible'});
+                  await page.goBack();
+                  await page.locator('#photo-angulo').waitFor({state:'visible'});
+                  const previous=page.locator('#photo-angulo .archive-prev');
+                  return {previousVisible:await previous.isVisible(),hash:new URL(page.url()).hash};
+                });
+                await test('System Notes return scroll',async()=>{
+                  await page.goto(base+'system-notes.html#map');
+                  const link=page.locator('a[href="#learning"]').filter({visible:true}).last();
+                  await link.scrollIntoViewIfNeeded();
+                  const before=await page.evaluate(()=>scrollY);
+                  await link.click();
+                  await page.locator('#learning').waitFor({state:'visible'});
+                  await page.locator('#learning a[href="#map"]').first().click();
+                  await page.locator('#map').waitFor({state:'visible'});
+                  return {before,after:await page.evaluate(()=>scrollY)};
+                });
+                await page.close();
+              }
+              await browser.close();
+            }
+            fs.writeFileSync('captures/comparative-results.json',JSON.stringify(results,null,2));
+            console.log(JSON.stringify(results.map(({engine,version,width,name,error,errors})=>({engine,version,width,name,error,errors}))));
+          })().catch(e=>{fs.writeFileSync('captures/comparative-results.json',JSON.stringify(results,null,2));console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparative-navigation-results
+          path: captures/
