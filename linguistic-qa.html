@@ -69,8 +69,14 @@
         <a href="#case-versions">Read the complete documents →</a>
       </details>
       <div class="qa-decision">
-        <div><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#review"></use></svg> <strong>Review decision</strong></div>
-        <div><strong id="qa-summary-outcome"></strong><p id="qa-summary-reason"></p></div>
+        <div class="qa-decision-heading">
+          <svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#review"></use></svg>
+          <div><strong>Review decision</strong><strong id="qa-summary-outcome"></strong></div>
+        </div>
+        <details class="qa-decision-reason">
+          <summary>Rationale</summary>
+          <p id="qa-summary-reason"></p>
+        </details>
       </div>
       <div class="qa-board-actions">
         <a class="ux-button" href="#report"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#bars"></use></svg> View quality report</a>
@@ -138,7 +144,10 @@
     <div class="case-brief">
       <p class="eyebrow">Simulated review case · English → International Spanish</p>
       <h1 id="aster-title">Aster L4 product listing</h1>
-      <p>Check an LED strip listing for international Spanish. Keep product identifiers intact and verify terms and specifications. The source, draft and brief were created for this exercise; the review decisions are mine.</p>
+      <details id="aster-brief" class="qa-case-brief">
+        <summary>Case brief</summary>
+        <p>Check an LED strip listing for international Spanish. Keep product identifiers intact and verify terms and specifications. The source, draft and brief were created for this exercise; the review decisions are mine.</p>
+      </details>
       <div class="case-links"><a href="#report">View quality report ↓</a><a href="#glossary-case">Glossary case →</a></div>
     </div>
   </div>

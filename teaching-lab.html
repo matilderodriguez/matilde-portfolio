@@ -39,7 +39,7 @@
   </div>
   <img class="tl-shelves" src="ux-assets/curriculum-shelves.svg" width="340" height="164" alt="">
 </header>
-<div id="workspace"><details id="workspace-nav"><summary>WORKSPACE MENU</summary><nav aria-label="Workspace views" id="nav"></nav></details><main id="main" tabindex="-1"></main></div><p id="status" role="status"></p><footer><section><details class="tl-data-notice"><summary>DEMONSTRATION / DATA HANDLING</summary><p>Use fictional or anonymised data only. Records stay in this browser; no login, cloud sync or AI service. Do not enter confidential sources or personal learner details.</p></details><a href="index.html">Portfolio</a> · <a href="system-notes.html#curriculum-design">Curriculum design</a> · <a href="https://pixel-to-teach.lovable.app">Pixel to Teach</a></section></footer>
+<div id="workspace"><details id="workspace-nav" open><summary>Worked lessons</summary><nav aria-label="Worked lessons" id="nav"></nav></details><main id="main" tabindex="-1"></main></div><p id="status" role="status"></p><footer><section><details class="tl-data-notice"><summary>DEMONSTRATION / DATA HANDLING</summary><p>Use fictional or anonymised data only. Records stay in this browser; no login, cloud sync or AI service. Do not enter confidential sources or personal learner details.</p></details><a href="index.html">Portfolio</a> · <a href="system-notes.html#curriculum-design">Curriculum design</a> · <a href="https://pixel-to-teach.lovable.app">Pixel to Teach</a></section></footer>
 <script>
 'use strict';
 const key='teaching-lab-v1';
@@ -263,7 +263,6 @@ for(const r of data[k].filter(r=>r.caseCode==='CASE_001'&&!r.previous)){const ca
 if(k==='language'){for(const extra of ['cambridge','translation']){const d=el('details');d.append(el('summary',config[extra].title));for(const r of data[extra].filter(r=>r.caseCode==='CASE_001'&&!r.previous)){for(const [field,label] of config[extra].fields){if(r[field]&&field!=='source')d.append(el('small',label),el('pre',r[field]))}}s.append(d)}}
 const actions=el('div');actions.className='tour-actions';if(caseStep>0)actions.append(button('← Previous',()=>{caseStep--;recordRoute()}));actions.append(button(caseStep<caseViews.length-1?'Next — '+caseViews[caseStep+1][1]+' →':'Finish — open lesson pack →',()=>{if(caseStep<caseViews.length-1){caseStep++;recordRoute()}else{selectedReference=0;go('pack')}}));s.append(actions,button('Open editable records for this step',()=>go(k)));
 }
-const groups=[['TEACHING LAB',[['home','Overview'],['curriculum','Curriculum'],['pack','Lessons & materials'],['practice','Language Lab'],['tools','Teaching workspace']]]];
 const workspaceLinks=[['learners','Learner groups','Keep track of needs and levels.'],['evaluation','Learning progress','Record what worked and what to revisit.'],['lessons','Lesson planning','Optional detailed planning.'],['resources','Resource studio','Adapt and save worksheets and answers.'],['sources','Source library','Optional reference material.'],['language','Vocabulary records','Collect useful language.'],['cambridge','Exam task records','Save original practice tasks.'],['translation','Technical English records','Save translation and terminology work.'],['case','Guided example','Explore the complete teaching workflow.']];
 function renderTools(s){s.append(el('h2','Teaching workspace'),el('p','Organise your teaching without completing a formal lesson plan. Use the other tools only when needed.'));const tiles=el('div');tiles.className='tiles';const extra=el('details');extra.append(el('summary','More teaching tools'));for(const [k,t,d] of workspaceLinks){const x=button('',()=>go(k));x.className='tile';x.append(el('strong',t),el('small',d));if(['learners','evaluation'].includes(k))tiles.append(x);else extra.append(x)}const materials=button('',()=>{selectedReference=null;go('pack')});materials.className='tile';materials.append(el('strong','Lessons & materials'),el('small','Find and print teaching materials'));tiles.append(materials);s.append(tiles,extra,button('Export all records (JSON)',()=>download(data,'teaching-lab.json')),button('Import records (JSON)',importBackup))}
 function moduleFor(k){return ['curriculum','pack','practice','home'].includes(k)?k:k==='case'?'pack':['language','cambridge','translation'].includes(k)?'practice':'tools'}
@@ -314,7 +313,6 @@ function renderWorkstreams(current) {
   for (const [route,label,icon] of workstreams) {
     const link = tlLink(routeURL(route).href,label,icon);
     if (current === route) link.setAttribute('aria-current',view === route ? 'page' : 'location');
-    if (current === 'home' && route === 'curriculum') link.className = 'tl-featured-tab';
     nav.append(link);
   }
   return nav;
@@ -427,21 +425,26 @@ function render(){
 const workspace=document.getElementById('workspace');
 const navDetails=document.getElementById('workspace-nav');
 const overview=view==='home';
+const currentModule=moduleFor(view);
 workspace.classList.toggle('overview-workspace',overview);
-const nav=document.getElementById('nav');const currentModule=moduleFor(view);const currentLabel=groups[0][1].find(([k])=>k===currentModule)?.[1]||'Overview';const summary=document.querySelector('#workspace-nav > summary');summary.textContent='WORKSPACE MENU / '+currentLabel;nav.replaceChildren();for(const [group,items] of groups){const label=el('p',group);label.className='nav-group';nav.append(label);for(const [k,t] of items){const b=el('a',t);b.href=routeURL(k).href;if(k===currentModule){b.setAttribute('aria-current','page');b.classList.add('current-module')}nav.append(b)}}
+navDetails.hidden=!overview;
+const nav=document.getElementById('nav');
 if (overview) {
-  nav.replaceChildren(el('p','TEACHING LAB'));
-  nav.firstChild.className='nav-group';
-  const home=tlLink(routeURL('home').href,'Overview','grid');
-  home.className='current-module';
-  home.setAttribute('aria-current','page');
-  nav.append(home);
-  const worked=el('p','WORKED LESSONS');
-  worked.className='nav-group';
-  nav.append(worked);
+  nav.replaceChildren();
   for (const index of [1,2,0,3]) nav.append(tlLink(routeURL('pack',index).href,referencePacks[index].title,'sheet'));
 }
-const main=document.getElementById('main');main.replaceChildren(renderWorkstreams(currentModule));const s=el('section');main.append(s);if(view!=='home'){const where=el('p');where.className='current-location';where.textContent=currentLabel+(view==='pack'&&selectedReference!==null?' / '+referencePacks[selectedReference].title:config[view]?' / '+config[view].title:view==='case'?' / Guided example':'');s.append(where)}if(view!=='home'&&!(view==='pack'&&selectedReference!==null)){const back=moduleFor(view)!==view?moduleFor(view):'home';s.append(button(back==='tools'?'← Teaching workspace':back==='pack'?'← Lessons & materials':back==='practice'?'← Language Lab':'← Overview',()=>{selectedReference=null;go(back)}))}if(view==='tools'){renderTools(s);return;}if(view==='home'){renderHome(s);return;}if(view==='case'){renderCase(s);return;}if(view==='pack'){renderPack(s);return;}if(view==='curriculum'||view==='practice'){s.append(el('h2',view==='curriculum'?'Curriculum library':'Language Practice / 9 exercises'));if(view==='curriculum')renderLibrary(s);else{renderPractice(s);const more=el('details');more.append(el('summary','Optional language records'));for(const [k,t] of [['language','Vocabulary & collocations'],['cambridge','Cambridge-style task records'],['translation','Technical English']])more.append(button(t,()=>go(k)));s.append(more)}return;}s.append(el('h2',config[view].title));
+const main=document.getElementById('main');
+main.replaceChildren(renderWorkstreams(currentModule));
+const s=el('section');
+main.append(s);
+if (!overview) {
+  s.className='tl-inner'+(view==='curriculum'?' tl-curriculum':'');
+  const trail=el('div');
+  trail.className='tl-trail';
+  trail.append(tlLink(routeURL('home').href,'← Overview'));
+  s.append(trail);
+}
+if(view==='tools'){renderTools(s);return;}if(view==='home'){renderHome(s);return;}if(view==='case'){renderCase(s);return;}if(view==='pack'){renderPack(s);return;}if(view==='curriculum'||view==='practice'){s.append(el('h2',view==='curriculum'?'Curriculum library':'Language Practice / 9 exercises'));if(view==='curriculum')renderLibrary(s);else{renderPractice(s);const more=el('details');more.append(el('summary','Optional language records'));for(const [k,t] of [['language','Vocabulary & collocations'],['cambridge','Cambridge-style task records'],['translation','Technical English']])more.append(button(t,()=>go(k)));s.append(more)}return;}s.append(el('h2',config[view].title));
 if(view==='evaluation'){const recent=el('article');recent.append(el('strong','Assessment history'));const assessed=data.evaluation.filter(r=>r.date&&r.evidence).sort((a,b)=>a.date.localeCompare(b.date));if(!assessed.length)recent.append(el('p','No dated assessment evidence recorded. The worked example is a baseline plan, not an assessed result.'));else for(const r of assessed){recent.append(el('p',new Date(r.date+'T12:00:00').toLocaleDateString('en-GB')+' / '+r.learner+' / '+r.rating));}s.append(recent)}
 if(view==='lessons'||view==='cambridge'){const p=el('p');p.append('Existing curriculum: ');for(const [name,url] of [['C1 syllabus','C1%20Programme%20Syllabus.pdf'],['C2 programme','C2%20Programme.pdf']]){const a=el('a',name);a.href=url;p.append(a,' · ')}s.append(p,el('small','Original curriculum references; not a current examination specification.'))}
 if(view==='resources'){s.append(el('p','Create a structured draft from a selected source and lesson. This is a template generator, not AI; teacher review is required.'));const sourceChoice=el('select'),lessonChoice=el('select');for(const [control,records,label] of [[sourceChoice,data.sources,'Select original source'],[lessonChoice,data.lessons,'Select lesson version']]){control.setAttribute('aria-label',label);const placeholder=el('option',label);placeholder.value='';control.append(placeholder);for(const r of records){const o=el('option',(r.title||r.id)+' / v'+r.version);o.value=r.id;control.append(o)}s.append(control)}s.append(button('Build draft template',()=>{const src=data.sources.find(r=>r.id===sourceChoice.value),lesson=data.lessons.find(r=>r.id===lessonChoice.value);if(!src||!lesson){status('Select an original source and a lesson version first.');return}if(editing){status('Finish or leave the revision before building a new draft.');return}document.getElementById('f-title').value=lesson.title+' / practice pack';setFieldValue(document.getElementById('f-source'),src.id);setFieldValue(document.getElementById('f-lesson'),lesson.id);document.getElementById('f-content').value='OBJECTIVE\n'+lesson.objective+'\n\nSOURCE EXTRACT (unchanged)\n'+src.original+'\n\nLANGUAGE FOCUS\n[Select vocabulary and collocations]\n\nPRACTICE\n[Write learner-facing tasks here; put solutions in the separate answer key field]\n\nPROFESSIONAL TRANSFER\n'+(lesson.followup||'[Define application task]')+'\n\nEVALUATION\n[Specify evidence of learning]';document.getElementById('f-approval').value='Draft';status('Draft template built using selected source and lesson; inspect references before saving.')}))}
@@ -450,6 +453,5 @@ s.append(el('h2','Saved records / revision history'));for(const r of [...data[vi
 const actions=el('section');actions.append(button('Export all records (JSON)',()=>download(data,'teaching-lab.json')),button('Import records (JSON)',importBackup),button('Clear local demo data',()=>{if(confirm('Clear all Teaching Lab records in this browser? Export first if needed.')){for(const k of Object.keys(config))data[k]=[];data.practice={};save();editing=null;render()}}));main.append(actions)}
 // Migrate only the unedited original demo plan and obsolete exercise 6 attempt.
 let migrated=false;for(const rec of data.lessons)if(rec.caseCode==='CASE_001'&&!rec.previous&&rec.plan==="60 minutes: 0–10 diagnostic discussion; 10–20 identify facts and unknowns in the source; 20–30 collocation and reformulation practice; 30–45 pair role-play (engineer and service manager); 45–55 individual update and peer feedback; 55–60 set follow-up. For six learners, use three pairs and rotate roles."){rec.plan=caseProcedure();migrated=true}if(data.practice[5]&&data.practice[5].revision!==2){delete data.practice[5];migrated=true}if(migrated)save();
-const navMedia=window.matchMedia('(max-width:720px)');function syncNav(){document.getElementById('workspace-nav').open=!navMedia.matches}syncNav();if(navMedia.addEventListener)navMedia.addEventListener('change',syncNav);else navMedia.addListener(syncNav);restoreRoute();const programme=new URL(location.href).searchParams.get('programme');
-if(navMedia.matches&&view!=='home'&&!(view==='curriculum'&&['c1','c2'].includes(programme)))document.getElementById('workspace-nav').open=true;
+restoreRoute();
 </script></body></html>

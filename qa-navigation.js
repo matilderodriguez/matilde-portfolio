@@ -76,8 +76,10 @@
 
   const printStates = new Map();
   window.addEventListener('beforeprint', () => {
-    if (get('workspace-report').hidden) return;
-    for (const detail of get('workspace-report').querySelectorAll('details')) {
+    const disclosures = [];
+    if (!get('workspace-report').hidden) disclosures.push(...get('workspace-report').querySelectorAll('details'));
+    if (!get('case').hidden) disclosures.push(get('aster-brief'));
+    for (const detail of disclosures) {
       printStates.set(detail, detail.open);
       detail.open = true;
     }
