@@ -26,7 +26,7 @@ function boot(){
  toggle.addEventListener("click",()=>{
   if(exampleBroken||data.value!==defaults.rows){data.value=defaults.rows;exampleBroken=false;}
   else{data.value="A | 10 | ACTIVE\nB | 20\nC | 30 | INACTIVE";exampleBroken=true;}
-  toggle.textContent=exampleBroken?"RESTORE PATTERN":"BREAK THE PATTERN";runStructure();
+  toggle.textContent=exampleBroken?"RESTORE EXAMPLE":"BREAK THE PATTERN";runStructure();
  });
  src.addEventListener("input",runEvidence);quote.addEventListener("input",runEvidence);
  q("lab-reset-evidence").addEventListener("click",()=>{src.value=defaults.source;quote.value=defaults.quote;runEvidence()});
@@ -51,11 +51,11 @@ function boot(){
   q("lab-map-status").textContent=first&&second?"MAP COMPLETE / Readings travel from sensor to controller to display.":first?"First connection established. Now choose the second arrow.":"Choose the first arrow to start connecting the components.";
  }
  bindChoices("data-map-first",choice=>{
-  first=choice==="correct";second=false;clearChoices("data-map-second");feedback("lab-map-second-feedback","");
+  first=choice==="correct";second=false;clearChoices("data-map-second");feedback("lab-map-second-feedback","");clearChoices("data-map-limit");feedback("lab-map-limit-feedback","");
   feedback("lab-map-first-feedback",first?"CORRECT / The sensor sends readings to the controller.":"INCORRECT / Check which component receives the readings. Try the other direction.");renderMap();
  });
  bindChoices("data-map-second",choice=>{
-  if(!first)return;second=choice==="correct";
+  if(!first)return;second=choice==="correct";clearChoices("data-map-limit");feedback("lab-map-limit-feedback","");
   feedback("lab-map-second-feedback",second?"CORRECT / The controller sends readings to the display.":"INCORRECT / Identify the component that presents the readings. Try the other direction.");renderMap();
  });
  bindChoices("data-map-limit",choice=>feedback("lab-map-limit-feedback",choice==="no"?"CORRECT / No temperature-changing relationship is established.":"INCORRECT / Look for an explicit statement about changing temperature."));
