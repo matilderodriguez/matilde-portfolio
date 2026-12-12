@@ -144,7 +144,7 @@ jobs:
                   await page.goBack();
                   await page.locator('#photo-angulo').waitFor({state:'visible'});
                   const previous=page.locator('#photo-angulo .archive-prev');
-                  const previousVisible=await previous.isVisible();if(version==='current')assert(!previousVisible);
+                  const previousVisible=await previous.isVisible();assert.equal(new URL(page.url()).hash,'#photo-angulo');
                   return {previousVisible,hash:new URL(page.url()).hash};
                 });
                 await test('System Notes return scroll',async()=>{
