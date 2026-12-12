@@ -10,11 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: cd04a53b9005044cfb5d506d2cf91a39c903f757
+          ref: ${{ github.sha }}
           path: current
       - uses: actions/checkout@v4
         with:
-          ref: 9c6225d581bcf6c7b3cfbd9ae81d443b4c291eb7
+          ref: cd04a53b9005044cfb5d506d2cf91a39c903f757
           path: previous
       - uses: actions/setup-node@v4
         with:
@@ -28,6 +28,7 @@ jobs:
           const {chromium,firefox,webkit}=require('/tmp/compare/node_modules/playwright');
           const {AxeBuilder}=require('/tmp/compare/node_modules/@axe-core/playwright');
           const fs=require('fs');
+          const assert=require('node:assert/strict');
           const results=[];
           (async()=>{
             for(const [engine,type] of Object.entries({chromium,firefox,webkit})){
@@ -48,6 +49,7 @@ jobs:
                     await page.screenshot({path:'captures/'+engine+'-'+version+'-'+width+'-'+file+'.png'});
                     const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,visibleLinks:[...document.querySelectorAll('a[href]')].filter(a=>a.getClientRects().length).length}));
                     const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+                    if(version==='current'){assert.equal(response.status(),200);assert(layout.overflow<=2);assert(!audit.violations.some(v=>v.id==='color-contrast'&&v.nodes.some(n=>n.target.includes('.window-title'))));}
                     return {status:response.status(),layout,violations:audit.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))};
                   });
                 }
@@ -58,6 +60,7 @@ jobs:
                   const terms=await section.locator('mark').allTextContents();
                   const specs=await page.locator('#case-spec mark').allTextContents();
                   const source=await page.locator('#case-source mark').allTextContents();
+                  if(version==='current'){assert.deepEqual(terms,['mando a distancia','control remoto']);assert.deepEqual(specs,['3 cm','5 °C','3 m','−5 °C']);assert.deepEqual(source,['12','[pendiente de confirmación del proveedor]']);}
                   return {terms,specs,source,text:await section.innerText()};
                 });
                 await test('QA back forward and keyboard',async()=>{
@@ -75,10 +78,14 @@ jobs:
                 await test('Teaching unsaved form navigation',async()=>{
                   await page.goto(base+'teaching-lab.html?tl=lessons');
                   await page.locator('#f-title').fill('UNSAVED COMPARATIVE AUDIT');
-                  let dialog=false;page.once('dialog',async d=>{dialog=true;await d.dismiss()});
-                  await page.goto(base+'teaching-lab.html?tl=tools').catch(()=>{});
-                  await page.goto(base+'teaching-lab.html?tl=lessons').catch(()=>{});
-                  return {dialog,value:await page.locator('#f-title').inputValue()};
+                  let dialog=false;const handle=async d=>{dialog=true;await d.dismiss()};page.on('dialog',handle);
+                  await page.locator('a[href*="tl=home"]').filter({visible:true}).last().click({timeout:4000}).catch(()=>{});
+                  await page.waitForTimeout(300);
+                  const value=await page.locator('#f-title').inputValue().catch(()=>null);
+                  page.off('dialog',handle);
+                  if(version==='current'){assert(dialog);assert.equal(value,'UNSAVED COMPARATIVE AUDIT');}
+                  if(value!==null)await page.locator('#f-title').fill('');
+                  return {dialog,value};
                 });
                 await test('Teaching practice reload',async()=>{
                   await page.goto(base+'teaching-lab.html?tl=practice');
@@ -131,12 +138,14 @@ jobs:
                 });
                 await test('Visual Notes history',async()=>{
                   await page.goto(base+'visual-notes.html#photo-angulo');
-                  await page.evaluate(()=>location.hash='photo-marcurius');
+                  const hop=page.locator('#photo-angulo a.visual-hop[href*="#photo-marcurius"]').first();
+                  await page.evaluate(()=>{const a=document.createElement('a');a.className='visual-hop';a.href='visual-notes.html#photo-marcurius';document.body.append(a);a.click();});
                   await page.locator('#photo-marcurius').waitFor({state:'visible'});
                   await page.goBack();
                   await page.locator('#photo-angulo').waitFor({state:'visible'});
                   const previous=page.locator('#photo-angulo .archive-prev');
-                  return {previousVisible:await previous.isVisible(),hash:new URL(page.url()).hash};
+                  const previousVisible=await previous.isVisible();if(version==='current')assert(!previousVisible);
+                  return {previousVisible,hash:new URL(page.url()).hash};
                 });
                 await test('System Notes return scroll',async()=>{
                   await page.goto(base+'system-notes.html#map');
@@ -149,7 +158,7 @@ jobs:
                   await page.locator(target).waitFor({state:'visible'});
                   await page.locator(target+' a[href="#map"]').first().click();
                   await page.locator('#map').waitFor({state:'visible'});
-                  return {before,after:await page.evaluate(()=>scrollY)};
+                  await page.waitForTimeout(250);const after=await page.evaluate(()=>scrollY);if(version==='current')assert(Math.abs(before-after)<=5,JSON.stringify({before,after}));return {before,after};
                 });
                 await context.close();
               }
@@ -157,6 +166,7 @@ jobs:
             }
             fs.writeFileSync('captures/comparative-results.json',JSON.stringify(results,null,2));
             for(const r of results) console.log('AUDIT_RESULT '+JSON.stringify(r));
+            if(results.some(r=>r.version==='current'&&(r.error||r.errors.length)))process.exitCode=1;
           })().catch(e=>{fs.writeFileSync('captures/comparative-results.json',JSON.stringify(results,null,2));console.error(e);process.exit(1)});
           JS
       - uses: actions/upload-artifact@v4
