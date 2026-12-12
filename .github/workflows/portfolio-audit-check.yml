@@ -14,6 +14,17 @@ jobs:
           node-version: '22'
       - run: npm install --prefix /tmp/audit playwright
       - run: /tmp/audit/node_modules/.bin/playwright install --with-deps chromium
+      - run: |
+          python3 - <<'PY'
+          import zipfile
+          from xml.sax.saxutils import escape
+          for name,rows in [('en',[('AL4-03',True),('Length: 3 m',False)]),('es',[('AL4-03',True),('Longitud: 3 cm',False)]),('rev',[('AL4-03',True),('Longitud: 3 m',False)])]:
+              xml='<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+''.join('<w:p><w:r>'+('<w:rPr><w:highlight w:val="yellow"/></w:rPr>' if marked else '')+'<w:t>'+escape(text)+'</w:t></w:r></w:p>' for text,marked in rows)+'</w:body></w:document>'
+              with zipfile.ZipFile('/tmp/audit-'+name+'.docx','w',zipfile.ZIP_DEFLATED) as z:
+                  z.writestr('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')
+                  z.writestr('_rels/.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
+                  z.writestr('word/document.xml',xml)
+          PY
       - run: python3 -m http.server 8765 > /tmp/server.log 2>&1 &
       - run: |
           mkdir -p captures
@@ -126,6 +137,40 @@ jobs:
                   assert(await page.locator('#hc-link').isVisible());
                   await page.locator('#hc-next').click();
                 }
+              });
+              await check('DOCX reader and bilingual export',async()=>{
+                await page.goto(base+'linguistic-qa.html#documents');
+                for(const k of ['en','es','rev'])await page.locator('#bq-full-'+k).setInputFiles('/tmp/audit-'+k+'.docx');
+                await page.locator('#bq-full-open').click();
+                await page.locator('#bq-full-view').waitFor({state:'visible'});
+                assert.equal(await page.locator('#bq-full-content mark').innerText(),'AL4-03');
+                await page.locator('#bq-full-mode').selectOption('compare');
+                assert.match(await page.locator('#bq-full-content').innerText(),/Longitud: 3 cm/);
+                assert.match(await page.locator('#bq-full-content').innerText(),/Longitud: 3 m/);
+                await page.locator('#bq-full-clear').click();
+                assert(!(await page.locator('#bq-full-view').isVisible()));
+                await page.goto(base+'linguistic-qa.html#bilingual');
+                await page.locator('#bq-source').setInputFiles('/tmp/audit-en.docx');
+                await page.locator('#bq-target').setInputFiles('/tmp/audit-es.docx');
+                await page.locator('#bq-load').click();
+                await page.locator('#bq-work').waitFor({state:'visible'});
+                await page.locator('#bq-right').selectOption('0');
+                await page.locator('#bq-protect').check();
+                await page.locator('#bq-decision').selectOption('Protected / no error');
+                await page.locator('#bq-rationale').fill('Protected model identifier preserved.');
+                await page.locator('#bq-save').click();
+                await page.locator('#bq-left').selectOption('1');
+                await page.locator('#bq-right').selectOption('1');
+                assert.match(await page.locator('#bq-checks').innerText(),/Possible specification mismatch/);
+                await page.locator('#bq-decision').selectOption('Translation issue');
+                await page.locator('#bq-rationale').fill('Metres changed to centimetres.');
+                await page.locator('#bq-save').click();
+                await page.evaluate(()=>location.hash='workspace-report');
+                const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#bq-export').click()]);
+                const result=JSON.parse(require('fs').readFileSync(await download.path(),'utf8'));
+                assert.equal(result.fictional,false);
+                assert.equal(result.reviews['0'].decision,'Protected / no error');
+                assert.equal(result.reviews['1'].decision,'Translation issue');
               });
               await page.close();
             }
