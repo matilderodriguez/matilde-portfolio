@@ -21,23 +21,29 @@ jobs:
           const assert = require('node:assert/strict');
           (async () => {
             const browser = await chromium.launch();
+            require('node:fs').mkdirSync('ux-captures',{recursive:true});
             for (const width of [390, 1440]) {
               const page = await browser.newPage({viewport:{width,height:900}});
               const errors=[];
+              const capture=async(name)=>{await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:'ux-captures/'+name+'-'+width+'.png',fullPage:true});};
               page.on('pageerror', e=>{errors.push(e.message);console.error('PAGE ERROR:',e.message)});
               const base='http://localhost:8765/';
               await page.goto(base+'teaching-lab.html?tl=practice');
               await page.getByRole('button',{name:'perform',exact:true}).click();
               assert(await page.getByText('perform — Your answer (incorrect)',{exact:true}).isVisible());
               assert(await page.getByText('address — Correct answer',{exact:true}).isVisible());
+              await capture('practice-feedback');
               await page.getByRole('button',{name:'Try again (reset attempt)'}).first().click();
               assert(await page.getByRole('button',{name:'perform',exact:true}).isEnabled());
               await page.goto(base+'teaching-lab.html');
               assert(await page.getByText('C1 / 11-week syllabus',{exact:true}).isVisible());
+              await capture('teaching-index');
               await page.goto(base+'linguistic-qa.html');
+              await capture('qa-index');
               await page.locator('.qa-entry a[href="#case"]').click();
               await page.locator('#case').waitFor({state:'visible',timeout:10000});
               assert.equal(await page.locator('#case-reader .qa-changed-draft').count(),2);
+              await capture('aster-comparison');
               await page.locator('.version-controls button[value="en"]').click();
               assert(await page.locator('#case-reader').isVisible());
               await page.goto(base+'system-notes.html#code-lab');
@@ -52,3 +58,9 @@ jobs:
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux-captures
+          path: ux-captures/
