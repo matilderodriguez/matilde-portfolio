@@ -136,6 +136,19 @@
           p.append(text.slice(end));
         }
       }
+      // These case-specific annotations distinguish terminology consistency
+      // and an unresolved source query from numerical translation errors.
+      const annotations = [
+        {before: 'mando a distancia', after: 'control remoto', classes: ['qa-changed-draft', 'qa-changed-revised']},
+        {before: 'Potencia nominal: 12.', after: 'Potencia nominal: [pendiente de confirmación del proveedor].', classes: ['qa-source-query', 'qa-source-query'], spans: ['12', '[pendiente de confirmación del proveedor]']}
+      ];
+      for (const annotation of annotations) {
+        if (!draft.includes(annotation.before) || !revised.includes(annotation.after)) continue;
+        const span = annotation.spans?.[index] || (index === 0 ? annotation.before : annotation.after);
+        const start = text.indexOf(span);
+        if (start < 0) continue;
+        p.replaceChildren(text.slice(0, start), element('mark', span, annotation.classes[index]), text.slice(start + span.length));
+      }
       part.append(element('p', label, 'version-label'), p);
       pair.append(part);
     }

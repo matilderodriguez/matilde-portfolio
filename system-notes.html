@@ -920,7 +920,31 @@ C | 30 | INACTIVE</textarea>
 </main></div>
 <script>
 const overview=document.getElementById("map"),notes=[...document.querySelectorAll("article.note")],byId=new Map(notes.map(n=>[n.id,n]));
-function renderView(moveFocus){const id=location.hash.slice(1),sub=document.getElementById(id),active=byId.get(id)||(sub&&sub.closest("article.note"));overview.hidden=Boolean(active);notes.forEach(n=>n.hidden=n!==active);if(active){if(sub&&sub!==active){for(let p=sub;p&&p!==active;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;}if(moveFocus||id){(sub||active).scrollIntoView({block:"start"});if(moveFocus){const heading=sub?.querySelector("summary,h2,h3")||sub||active;if(!heading.matches("summary,a,button"))heading.tabIndex=-1;heading.focus({preventScroll:true});}}}else if(moveFocus){overview.focus({preventScroll:true});window.scrollTo(0,0);}}
+let overviewScroll=0, overviewOpener=null, overviewVisited=false;
+function rememberOverview(){
+  if(!overview.hidden){overviewScroll=window.scrollY;overviewVisited=true;}
+}
+overview.addEventListener("click",event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!link||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const destination=document.getElementById(link.hash.slice(1));
+  if(!destination?.closest("article.note"))return;
+  rememberOverview();overviewOpener=link;
+});
+window.addEventListener("scroll",()=>{if(!overview.hidden && (!location.hash||location.hash==="#map"))rememberOverview();},{passive:true});
+function renderView(moveFocus){
+  const id=location.hash.slice(1),sub=document.getElementById(id),active=byId.get(id)||(sub&&sub.closest("article.note"));
+  const wasReading=overview.hidden;
+  overview.hidden=Boolean(active);notes.forEach(n=>n.hidden=n!==active);
+  if(active){
+    if(sub&&sub!==active){for(let p=sub;p&&p!==active;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;}
+    if(moveFocus||id){(sub||active).scrollIntoView({block:"start"});if(moveFocus){const heading=sub?.querySelector("summary,h2,h3")||sub||active;if(!heading.matches("summary,a,button"))heading.tabIndex=-1;heading.focus({preventScroll:true});}}
+  }else if(moveFocus){
+    const restore=wasReading&&overviewVisited?overviewScroll:0;
+    (wasReading&&overviewOpener?.isConnected?overviewOpener:overview).focus({preventScroll:true});
+    requestAnimationFrame(()=>window.scrollTo(0,restore));
+  }
+}
 renderView(false);window.addEventListener("hashchange",()=>renderView(true));
 </script>
 <script>
