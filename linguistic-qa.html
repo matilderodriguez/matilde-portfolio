@@ -13,9 +13,50 @@
 <meta name="twitter:title" content="Linguistic QA Lab | Matilde Rodríguez">
 <meta name="twitter:description" content="Applied English–Spanish linguistic quality assurance, technical terminology, AI output evaluation and human review.">
 <meta name="twitter:image" content="https://matilderodriguez.github.io/matilde-portfolio/portfolio-share.png">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="linguistic-qa.css?v=12"><script src="linguistic-qa.js?v=2" defer></script><script src="bilingual-qa.js?v=5" defer></script><script src="linguistic-qa/case.js?v=2" defer></script><script src="linguistic-qa/glossary-case.js?v=3" defer></script><script src="qa-navigation.js?v=7" defer></script><link rel="canonical" href="https://matilderodriguez.github.io/matilde-portfolio/linguistic-qa.html">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="linguistic-qa.css?v=12"><script src="linguistic-qa.js?v=2" defer></script><script src="bilingual-qa.js?v=5" defer></script><script src="linguistic-qa/case.js?v=3" defer></script><script src="linguistic-qa/glossary-case.js?v=3" defer></script><script src="qa-navigation.js?v=7" defer></script><link rel="canonical" href="https://matilderodriguez.github.io/matilde-portfolio/linguistic-qa.html">
 <link rel="stylesheet" href="approved-ux.css">
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+@media screen {
+body.ux-qa {max-width:980px;background:#111110;padding-inline:clamp(16px,4vw,48px)}
+.ux-qa .ux-hero {display:block;min-height:0;padding:32px 0 20px;border:0}
+.ux-qa .ux-hero-icon,.ux-qa .ux-kicker,.ux-qa .ux-brand b,.ux-qa .ux-tabs .ux-icon {display:none}
+.ux-qa .ux-hero .ux-hero-title {font-family:"Share Tech Mono","IBM Plex Mono",monospace;font-size:clamp(2rem,5vw,3rem);font-weight:400;letter-spacing:0;color:#dda64f}
+.ux-qa .ux-hero em {color:inherit}
+.ux-qa .qa-hero-description {margin:12px 0;color:#ddba86}
+.ux-qa:has(#lab:not([hidden])) .qa-tabs {display:none}
+.ux-qa .qa-entry {margin:0 0 28px}
+.ux-qa .qa-entry h2 {margin:24px 0 4px;background:#ce9949;color:#151009;padding:8px 12px;font:400 1rem "Share Tech Mono","IBM Plex Mono",monospace;letter-spacing:.04em}
+.ux-qa .qa-entry a {display:block;padding:16px 10px;border-bottom:1px dotted #665333;color:#dda64f;text-decoration:none}
+.ux-qa .qa-entry a strong {display:block;font-weight:400;font-size:1.05rem}
+.ux-qa .qa-entry a small {display:block;color:#ddba86;margin-top:5px;font-size:.85rem}
+.ux-qa .qa-entry a:hover,.ux-qa .qa-entry a:focus-visible {background:#dda64f;color:#151009}
+.ux-qa .qa-entry a:hover small,.ux-qa .qa-entry a:focus-visible small {color:inherit}
+.ux-qa .qa-preview-archive {border:0;background:transparent;padding:0}
+.ux-qa .qa-preview-archive>summary {color:#dda64f;padding:12px 0}
+.ux-qa .ux-panel,.ux-qa .ux-tabs a,.ux-qa .ux-button {border-radius:0;box-shadow:none;background-image:none}
+.ux-qa .ux-tabs a {background:transparent;border:0;border-bottom:1px dotted #665333}
+.ux-qa .ux-tabs a[aria-current] {background:#ce9949;color:#151009}
+}
+@media screen {
+body.ux-qa {background:#101010;color:#d8d8d8;max-width:1200px}
+.ux-qa .ux-hero .ux-hero-title {font-size:clamp(24px,4vw,36px);letter-spacing:.04em}
+.ux-qa .qa-entry {max-width:760px;font-family:"Share Tech Mono","IBM Plex Mono",monospace}
+.ux-qa .qa-entry h2 {font-size:clamp(19px,2.4vw,25px);padding:.4em .65em;letter-spacing:0;font-weight:400}
+.ux-qa .qa-entry a {display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:clamp(16px,2vw,21px);padding:.85em .65em;min-height:44px;border-bottom:1px dotted #b68b47}
+.ux-qa .qa-entry a.qa-entry-case {justify-content:flex-start;gap:clamp(14px,4vw,32px)}
+.ux-qa .qa-entry-case svg {width:clamp(65px,15vw,108px);height:auto;flex:none}
+.ux-qa .qa-entry a strong {font-size:inherit}
+.ux-qa .qa-entry a small {font-size:.86em}
+.ux-qa .qa-open {display:block;margin-top:8px;font-size:.8em}
+.ux-qa .qa-preview-archive {max-width:760px}
+.ux-qa .qa-preview-archive>summary {font-size:14px}
+.ux-qa .qa-preview-archive .qa-toolkit,.ux-qa .qa-preview-archive .qa-case-library,.ux-qa .qa-preview-archive .qa-workflow,.ux-qa .qa-preview-archive .qa-guide {display:none}
+.ux-qa .qa-preview-archive .qa-workbench {display:block}
+.ux-qa .qa-preview-archive .qa-comparison-board {max-width:none}
+.ux-qa #main>section:not(#lab) h1 {font-family:"Share Tech Mono","IBM Plex Mono",monospace;font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:0}
+}
+</style><style>@media screen{.ux-qa mark.qa-changed-draft{background:#39201d;color:#ffaaa0;border-bottom:1px solid currentColor}.ux-qa mark.qa-changed-revised{background:#192d20;color:#a7dfbd;border-bottom:1px solid currentColor}}</style><style>@media screen{.ux-qa .ux-hero{padding:24px 0 12px}.ux-qa .ux-hero .ux-hero-title{letter-spacing:0}.ux-qa .qa-entry{margin-bottom:18px}.ux-qa .qa-entry h2{margin-top:18px}.ux-qa .qa-entry a{padding:.68em .65em}}</style></head>
 <body class="ux-page ux-qa">
 <a class="skip" href="#lab-title">Skip to content</a>
 <header class="site-header ux-masthead">
@@ -44,7 +85,19 @@
 <main id="main" tabindex="-1">
 <section id="lab" class="lab-landing" aria-labelledby="lab-title">
   <h1 class="ux-sr-only" id="lab-title">Linguistic QA Lab</h1>
-  <div class="qa-workbench">
+  <nav class="qa-entry" aria-label="Choose a case or tool">
+<h2>CASE STUDIES</h2>
+<a class="qa-entry-case" href="#case"><svg viewBox="0 0 96 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><path d="M5 5H43V66H5ZM53 5H91V66H53Z"/><path opacity=".6" d="M12 14H36M12 22H36M12 37H36M12 45H36M12 53H36M60 14H84M60 22H84M60 37H84M60 45H84M60 53H84"/></g><path fill="#a94b38" d="M11 27H37V33H11Z"/><path fill="#608a65" d="M59 27H85V33H59Z"/></svg><span><strong>01 / Aster L4</strong><small>Technical translation review</small><span class="qa-open">Open case →</span></span></a>
+<a class="qa-entry-case" href="#glossary-case"><svg viewBox="0 0 96 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><path d="M5 5H91V66H5ZM42 5V66M75 5V66M5 20H91M5 35H91M5 50H91"/><path opacity=".6" d="M12 13H35M49 13H68M12 28H35M49 28H68M12 43H35M49 43H68M12 58H35M49 58H68"/></g><g stroke="#8bb18a" fill="none"><path d="M79 12L82 15L88 8M79 27L82 30L88 23M79 57L82 60L88 53"/></g><text x="84" y="46" font-size="12" text-anchor="middle" fill="currentColor">?</text></svg><span><strong>02 / Pixel to Teach</strong><small>AI-generated glossary review</small><span class="qa-open">Open case →</span></span></a>
+<h2>QA WORKSPACE</h2>
+<a href="#bilingual">Bilingual review <span aria-hidden="true">→</span></a>
+<a href="#review">Terminology search <span aria-hidden="true">→</span></a>
+<a href="#documents">Document reader <span aria-hidden="true">→</span></a>
+<h2>REFERENCES</h2>
+<a href="#evidence-library">Evidence library <span aria-hidden="true">→</span></a>
+<a href="#quality-reports">Quality reports <span aria-hidden="true">→</span></a>
+<a href="#workspace">Workspace index <span aria-hidden="true">→</span></a>
+</nav><details class="qa-preview-archive"><summary>Preview the Aster review</summary><div class="qa-workbench">
     <aside class="ux-panel qa-case-library">
       <details id="qa-case-library" open>
         <summary><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#folder"></use></svg> <span>Case library</span><small>2 cases</small></summary>
@@ -103,6 +156,7 @@
     </ol>
   </nav>
   <details class="ux-panel qa-guide"><summary>About this lab</summary><div class="dashboard"><a href="#case-studies"><strong>Case Studies</strong><span>Explore two applied review cases: a simulated product listing and an AI-generated glossary.</span></a><a href="#workspace"><strong>Review Workspace</strong><span>Read full documents or review terms.</span></a><a href="#evidence-library"><strong>Evidence Library</strong><span>Inspect the sources behind both cases.</span></a><a href="#quality-reports"><strong>Quality Report</strong><span>See case outcomes or export your review.</span></a></div></details>
+</details>
 </section>
 <section id="case-studies" hidden aria-labelledby="case-studies-title">
   <p><a href="#lab">← Lab home</a></p>
@@ -171,7 +225,7 @@
       </div>
       <div class="reader-heading">
         <div><h2 id="case-view-title" aria-live="polite">Compare Spanish</h2><p id="case-view-note"></p></div>
-        <p><mark>Protected text</mark></p>
+        <p><mark>Protected text</mark> · <mark class="qa-changed-draft">Draft error</mark> · <mark class="qa-changed-revised">Correction</mark></p>
       </div>
       <article id="case-reader" aria-labelledby="case-view-title"></article>
       <button id="case-print" type="button">Print case or save as PDF</button>

@@ -118,9 +118,25 @@
 
   function comparison(draft, revised) {
     const pair = element('div', '', 'revision-pair');
-    for (const [label, text] of [[modes.es, draft], [modes.rev, revised]]) {
+    const measurements = text => [...text.matchAll(/[−-]?\d+\s*(?:cm|mm|m|°C)(?![\p{L}\p{N}])/gu)];
+    const values = [measurements(draft), measurements(revised)];
+    for (const [index, [label, text]] of [[modes.es, draft], [modes.rev, revised]].entries()) {
       const part = element('div');
-      part.append(element('p', label, 'version-label'), paragraph(text, 'es'));
+      const p = paragraph(text, 'es');
+      // Highlight changed measurements separately from protected identifiers.
+      if (values[0].length && values[0].length === values[1].length && !/\[(?:Aster L4|AL4-03)\]/.test(text)) {
+        const changes = values[index].filter((match, i) => match[0] !== values[1-index][i][0]);
+        if (changes.length) {
+          let end = 0;
+          p.replaceChildren();
+          for (const match of changes) {
+            p.append(text.slice(end, match.index), element('mark', match[0], index === 0 ? 'qa-changed-draft' : 'qa-changed-revised'));
+            end = match.index + match[0].length;
+          }
+          p.append(text.slice(end));
+        }
+      }
+      part.append(element('p', label, 'version-label'), p);
       pair.append(part);
     }
     return pair;
@@ -129,25 +145,9 @@
   function renderComparisonPreview() {
     const preview = get('qa-specimen');
     if (!preview) return;
-
     const specifications = sections.find(section => section.id === 'case-spec');
     const [source, draft, revised] = specifications.paragraphs[0];
     const pair = comparison(draft, revised);
-    const measurements = text => [...text.matchAll(/−?\d+\s(?:cm|mm|m|°C)\b/g)];
-    const values = [measurements(draft), measurements(revised)];
-    for (const [index, panel] of [...pair.children].entries()) {
-      const paragraph = panel.querySelector('[lang]');
-      const text = paragraph.textContent;
-      const changes = values[index].filter((match, i) => match[0] !== values[1 - index][i]?.[0]);
-      let end = 0;
-      paragraph.replaceChildren();
-      for (const match of changes) {
-        paragraph.append(text.slice(end, match.index), element('mark', match[0]));
-        end = match.index + match[0].length;
-      }
-      paragraph.append(text.slice(end));
-    }
-
     preview.append(pair);
     get('qa-summary-en').append(paragraph(source, 'en-GB'));
     get('qa-summary-outcome').textContent = specifications.finding.outcome;
