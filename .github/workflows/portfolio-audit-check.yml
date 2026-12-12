@@ -1,0 +1,103 @@
+name: Portfolio browser audit
+on:
+  push:
+    branches: ['fix/portfolio-audit']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/audit playwright
+      - run: /tmp/audit/node_modules/.bin/playwright install --with-deps chromium
+      - run: python3 -m http.server 8765 > /tmp/server.log 2>&1 &
+      - run: |
+          mkdir -p captures
+          node <<'JS'
+          const {chromium}=require('/tmp/audit/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            const base='http://localhost:8765/';
+            const failures=[];
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              let errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              async function check(name,fn){errors=[];try{await fn();assert.deepEqual(errors,[]);console.log('PASS',width,name)}catch(e){failures.push(width+' '+name+': '+e.message);console.log('FAIL',width,name,e.message)}}
+              for(const file of ['index.html','teaching-lab.html','linguistic-qa.html','system-notes.html','system-notes-bios.html','system-notes-editorial.html','system-notes-atlas.html','research-atlas.html','visual-notes.html']){
+                await check(file,async()=>{
+                  assert.equal((await page.goto(base+file)).status(),200);
+                  await page.locator('body').waitFor();
+                  await page.screenshot({path:'captures/'+file+'-'+width+'.png'});
+                  const dimensions=await page.evaluate(()=>({body:document.documentElement.scrollWidth,viewport:innerWidth}));
+                  assert(dimensions.body<=dimensions.viewport+2,'Horizontal overflow '+JSON.stringify(dimensions));
+                });
+              }
+              await check('legacy practice and reload',async()=>{
+                await page.goto(base+'teaching-lab.html');
+                await page.evaluate(()=>localStorage.setItem('teaching-lab-v1',JSON.stringify({practice:{1:{answer:1,correct:true,date:new Date().toISOString(),revision:1},2:{answer:1,correct:true,date:new Date().toISOString(),revision:1}}})));
+                await page.goto(base+'teaching-lab.html?tl=practice');
+                for(const text of ['carry out','attended'])assert(await page.getByRole('button',{name:text,exact:true}).isEnabled());
+                await page.getByRole('button',{name:'realise',exact:true}).click();
+                assert(await page.getByRole('button',{name:'carry out',exact:true}).isEnabled());
+                await page.getByRole('button',{name:'carry out',exact:true}).click();
+                assert(await page.getByRole('button',{name:'carry out — Correct answer',exact:true}).isVisible());
+                await page.reload();
+                for(const text of ['carry out','attended'])assert(await page.getByRole('button',{name:text,exact:true}).isEnabled());
+              });
+              await check('QA preview and dynamic evidence',async()=>{
+                await page.goto(base+'linguistic-qa.html');
+                await page.locator('.qa-preview-archive > summary').click();
+                for(const selector of ['.qa-toolkit','.qa-case-library','.qa-workflow','.qa-guide'])assert(await page.locator(selector).first().isVisible());
+                for(const id of ['decision-case-spec','decision-case-source','decision-case-scope']){
+                  await page.goto(base+'linguistic-qa.html#'+id);
+                  assert(await page.locator('#'+id).isVisible());
+                  assert(await page.locator('#'+id).evaluate(e=>e.open));
+                }
+              });
+              await check('QA bilingual example and navigation',async()=>{
+                await page.goto(base+'linguistic-qa.html#bilingual');
+                await page.locator('#bq-example').click();
+                await page.locator('#bq-right').selectOption('0');
+                await page.locator('#bq-decision').selectOption('Accepted');
+                await page.locator('#bq-rationale').fill('Example comparison checked.');
+                await page.locator('#bq-save').click();
+                await page.evaluate(()=>location.hash='workspace-report');
+                await page.locator('#workspace-report').waitFor({state:'visible'});
+                assert(await page.locator('#bq-export').isEnabled());
+                await page.evaluate(()=>location.hash='bilingual');
+                await page.locator('#bilingual').waitFor({state:'visible'});
+                assert.equal(await page.locator('#bq-rationale').inputValue(),'Example comparison checked.');
+              });
+              await check('Code Lab retry and map',async()=>{
+                await page.goto(base+'system-notes.html#code-lab');
+                await page.locator('#lab-change-pattern').click();
+                assert.match(await page.locator('#lab-structure-output').innerText(),/PATTERN INTERRUPTED/);
+                await page.locator('#lab-change-pattern').click();
+                assert.match(await page.locator('#lab-structure-output').innerText(),/PATTERN RECOGNISED/);
+                await page.locator('[data-evidence-choice=a]').click();
+                assert.match(await page.locator('#lab-evidence-feedback').innerText(),/Try again/);
+                await page.locator('[data-evidence-choice=c]').click();
+                assert.match(await page.locator('#lab-evidence-feedback').innerText(),/^CORRECT/);
+                await page.locator('[data-map-first=correct]').click();
+                await page.locator('[data-map-second=correct]').click();
+                assert(await page.locator('#lab-map-completed').isVisible());
+                await page.locator('#lab-map-reset').click();
+                assert(!(await page.locator('#lab-map-completed').isVisible()));
+              });
+              await page.close();
+            }
+            await browser.close();
+            if(failures.length)throw Error(failures.join('\n'));
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-audit-captures
+          path: captures/
