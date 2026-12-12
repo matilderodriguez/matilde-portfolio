@@ -90,6 +90,43 @@ jobs:
                 await page.locator('#lab-map-reset').click();
                 assert(!(await page.locator('#lab-map-completed').isVisible()));
               });
+              await check('Research Atlas search and comparisons',async()=>{
+                await page.goto(base+'research-atlas.html#pattern-engine');
+                await page.locator('#pattern-query').fill('Mercury + rooster');
+                await page.locator('#pattern-search-submit').click();
+                assert((await page.locator('#pattern-search-results').innerText()).includes('Mercury'));
+                await page.locator('#pattern-search-clear').click();
+                await page.goto(base+'research-atlas.html#invariance-lab');
+                for(let i=0;i<3;i++){
+                  await page.locator('[data-pair="'+i+'"]').click();
+                  const c=page.locator('[data-case="'+i+'"]');
+                  assert(await c.isVisible());
+                  await c.locator('.invariance-reveal > summary').click();
+                  assert(await c.locator('.invariance-reveal').evaluate(e=>e.open));
+                }
+              });
+              await check('Research Atlas evidence and hidden connections',async()=>{
+                await page.goto(base+'research-atlas.html#evidence-game');
+                for(const correct of [0,1,0]){
+                  const options=page.locator('#eg-options button');
+                  await options.nth(1-correct).click();
+                  assert.match(await page.locator('#eg-feedback').innerText(),/Try again/);
+                  await options.nth(correct).click();
+                  assert.match(await page.locator('#eg-feedback').innerText(),/^\[ SUPPORTED \]/);
+                  await page.locator('#eg-next').click();
+                }
+                await page.goto(base+'research-atlas.html#hidden-connections');
+                for(const pair of [[0,1],[0,2],[0,2]]){
+                  const options=page.locator('#hc-options button');
+                  await options.nth(pair[0]).click();
+                  await options.nth(3-pair[0]-pair[1]).click();
+                  assert(!(await page.locator('#hc-link').isVisible()));
+                  await page.locator('#hc-clear').click();
+                  for(const n of pair)await options.nth(n).click();
+                  assert(await page.locator('#hc-link').isVisible());
+                  await page.locator('#hc-next').click();
+                }
+              });
               await page.close();
             }
             await browser.close();
