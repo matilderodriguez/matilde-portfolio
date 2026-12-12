@@ -1,0 +1,54 @@
+name: Candidate browser verification
+on:
+  push:
+    branches: ['ux/portada-first']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/ux-test playwright
+      - run: /tmp/ux-test/node_modules/.bin/playwright install --with-deps chromium
+      - run: python3 -m http.server 8765 > /tmp/ux-server.log 2>&1 &
+      - run: |
+          node <<'JS'
+          const { chromium } = require('/tmp/ux-test/node_modules/playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch();
+            for (const width of [390, 1440]) {
+              const page = await browser.newPage({viewport:{width,height:900}});
+              const errors=[];
+              page.on('pageerror', e=>errors.push(e.message));
+              const base='http://localhost:8765/';
+              await page.goto(base+'teaching-lab.html?tl=practice');
+              await page.getByRole('button',{name:'perform',exact:true}).click();
+              assert(await page.getByText('perform — Your answer (incorrect)',{exact:true}).isVisible());
+              assert(await page.getByText('address — Correct answer',{exact:true}).isVisible());
+              await page.getByRole('button',{name:'Try again (reset attempt)'}).first().click();
+              assert(await page.getByRole('button',{name:'perform',exact:true}).isEnabled());
+              await page.goto(base+'teaching-lab.html');
+              assert(await page.getByText('C1 / 11-week syllabus',{exact:true}).isVisible());
+              await page.goto(base+'linguistic-qa.html');
+              await page.locator('.qa-entry a[href="#case"]').click();
+              assert(await page.locator('#case').isVisible());
+              assert.equal(await page.locator('#case-reader .qa-changed-draft').count(),2);
+              await page.locator('.version-controls button[value="en"]').click();
+              assert(await page.locator('#case-reader').isVisible());
+              await page.goto(base+'system-notes.html#code-lab');
+              await page.locator('#lab-change-pattern').click();
+              assert.match(await page.locator('#lab-structure-output').innerText(),/line 2/);
+              await page.locator('[data-evidence-choice="c"]').click();
+              assert.equal(await page.locator('#lab-evidence-feedback').getAttribute('data-result'),'correct');
+              assert.deepEqual(errors,[]);
+              console.log('Passed at '+width+'px');
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
