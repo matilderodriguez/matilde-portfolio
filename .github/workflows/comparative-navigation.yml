@@ -33,7 +33,8 @@ jobs:
             for(const [engine,type] of Object.entries({chromium,firefox,webkit})){
               const browser=await type.launch();
               for(const version of ['previous','current'])for(const width of [390,1440]){
-                const page=await browser.newPage({viewport:{width,height:900}});
+                const context=await browser.newContext({viewport:{width,height:900}});
+                const page=await context.newPage();
                 const base='http://localhost:8765/'+version+'/';
                 page.setDefaultTimeout(6000);
                 const errors=[];
@@ -139,21 +140,23 @@ jobs:
                 });
                 await test('System Notes return scroll',async()=>{
                   await page.goto(base+'system-notes.html#map');
-                  const link=page.locator('a[href="#learning"]').filter({visible:true}).last();
+                  const link=page.locator('#map a[href="#learning"], #map a[href="#learning-design"]').first();
+                  const target=await link.getAttribute('href');
+                  await link.evaluate(a=>{for(let p=a.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
                   await link.scrollIntoViewIfNeeded();
                   const before=await page.evaluate(()=>scrollY);
                   await link.click();
-                  await page.locator('#learning').waitFor({state:'visible'});
-                  await page.locator('#learning a[href="#map"]').first().click();
+                  await page.locator(target).waitFor({state:'visible'});
+                  await page.locator(target+' a[href="#map"]').first().click();
                   await page.locator('#map').waitFor({state:'visible'});
                   return {before,after:await page.evaluate(()=>scrollY)};
                 });
-                await page.close();
+                await context.close();
               }
               await browser.close();
             }
             fs.writeFileSync('captures/comparative-results.json',JSON.stringify(results,null,2));
-            console.log(JSON.stringify(results.map(({engine,version,width,name,error,errors})=>({engine,version,width,name,error,errors}))));
+            for(const r of results) console.log('AUDIT_RESULT '+JSON.stringify(r));
           })().catch(e=>{fs.writeFileSync('captures/comparative-results.json',JSON.stringify(results,null,2));console.error(e);process.exit(1)});
           JS
       - uses: actions/upload-artifact@v4
