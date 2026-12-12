@@ -2,11 +2,11 @@
 (function(){
 "use strict";
 function structural(input){
- const rows=input.split(/\r?\n/).filter(x=>x.trim()).map(x=>x.split("|").map(y=>y.trim()));
+ const rows=input.split(/\r?\n/).map((text,index)=>({line:index+1,text})).filter(x=>x.text.trim()).map(x=>({line:x.line,fields:x.text.split("|").map(y=>y.trim())}));
  if(!rows.length)return "NO RECORDS / Enter a line to test its structure.";
- const counts=rows.map(x=>x.length);
- const bad=rows.flatMap((row,i)=>row.length!==3||row.some(x=>!x)?[i+1]:[]);
- return "Fields per record: "+counts.join(" | ")+"\n"+(bad.length?"PATTERN INTERRUPTED / Check record"+(bad.length===1?" ":"s ")+bad.join(", ")+". Expected three non-empty fields.":"PATTERN RECOGNISED / Every record has three non-empty fields.");
+ const counts=rows.map(x=>x.fields.length);
+ const bad=rows.filter(row=>row.fields.length!==3||row.fields.some(x=>!x)).map(row=>row.line);
+ return "Fields per record: "+counts.join(" | ")+"\n"+(bad.length?"PATTERN INTERRUPTED / Check input line"+(bad.length===1?" ":"s ")+bad.join(", ")+". Expected three non-empty fields.":"PATTERN RECOGNISED / Every record has three non-empty fields.");
 }
 function evidence(source,quote){
  const norm=x=>x.replace(/\s+/g," ").trim();
@@ -37,10 +37,10 @@ function boot(){
    handler(button.getAttribute(attribute));
   })});
  }
- function feedback(id,message){const el=q(id);el.textContent=message;el.hidden=!message;}
+ function feedback(id,message){const el=q(id);el.textContent=message;el.hidden=!message;el.dataset.result=message.startsWith("CORRECT /")?"correct":message.startsWith("INCORRECT /")?"incorrect":"";}
  bindChoices("data-evidence-choice",choice=>feedback("lab-evidence-feedback",({
-  a:"INCORRECT / The source requires an inspection, not replacement.",
-  b:"INCORRECT / The source does not prohibit replacement either.",
+  a:"INCORRECT / The source requires an inspection. It does not establish a replacement interval.",
+  b:"INCORRECT / The source neither requires nor prohibits replacement before every startup.",
   c:"CORRECT / Inspection is required; the source gives no replacement interval."
  })[choice]));
  let first=false,second=false;
