@@ -136,11 +136,9 @@
           p.append(text.slice(end));
         }
       }
-      // These case-specific annotations distinguish terminology consistency
-      // and an unresolved source query from numerical translation errors.
+      // Highlight the case-specific terminology revision.
       const annotations = [
-        {before: 'mando a distancia', after: 'control remoto', classes: ['qa-changed-draft', 'qa-changed-revised']},
-        {before: 'Potencia nominal: 12.', after: 'Potencia nominal: [pendiente de confirmación del proveedor].', classes: ['qa-source-query', 'qa-source-query'], spans: ['12', '[pendiente de confirmación del proveedor]']}
+        {before: 'mando a distancia', after: 'control remoto', classes: ['qa-changed-draft', 'qa-changed-revised']}
       ];
       for (const annotation of annotations) {
         if (!draft.includes(annotation.before) || !revised.includes(annotation.after)) continue;
