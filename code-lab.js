@@ -39,8 +39,8 @@ function boot(){
  }
  function feedback(id,message){const el=q(id);el.textContent=message;el.hidden=!message;el.dataset.result=message.startsWith("CORRECT /")?"correct":message.startsWith("INCORRECT /")?"incorrect":"";}
  bindChoices("data-evidence-choice",choice=>feedback("lab-evidence-feedback",({
-  a:"INCORRECT / The source requires an inspection. It does not establish a replacement interval.",
-  b:"INCORRECT / The source neither requires nor prohibits replacement before every startup.",
+  a:"INCORRECT / Compare the action in the proposed instruction with the action in the source. Try again.",
+  b:"INCORRECT / Look for an explicit statement that rules out the proposed instruction. Try again.",
   c:"CORRECT / Inspection is required; the source gives no replacement interval."
  })[choice]));
  let first=false,second=false;
@@ -52,13 +52,13 @@ function boot(){
  }
  bindChoices("data-map-first",choice=>{
   first=choice==="correct";second=false;clearChoices("data-map-second");feedback("lab-map-second-feedback","");
-  feedback("lab-map-first-feedback",first?"CORRECT / The sensor sends readings to the controller.":"INCORRECT / The controller receives readings from the sensor.");renderMap();
+  feedback("lab-map-first-feedback",first?"CORRECT / The sensor sends readings to the controller.":"INCORRECT / Check which component receives the readings. Try the other direction.");renderMap();
  });
  bindChoices("data-map-second",choice=>{
   if(!first)return;second=choice==="correct";
-  feedback("lab-map-second-feedback",second?"CORRECT / The controller sends readings to the display.":"INCORRECT / The display receives readings from the controller.");renderMap();
+  feedback("lab-map-second-feedback",second?"CORRECT / The controller sends readings to the display.":"INCORRECT / Identify the component that presents the readings. Try the other direction.");renderMap();
  });
- bindChoices("data-map-limit",choice=>feedback("lab-map-limit-feedback",choice==="no"?"CORRECT / No temperature-changing relationship is established.":"INCORRECT / Receiving readings does not establish that the controller changes temperature."));
+ bindChoices("data-map-limit",choice=>feedback("lab-map-limit-feedback",choice==="no"?"CORRECT / No temperature-changing relationship is established.":"INCORRECT / Look for an explicit statement about changing temperature."));
  q("lab-map-reset").addEventListener("click",()=>{first=false;second=false;for(const attr of ["data-map-first","data-map-second","data-map-limit"])clearChoices(attr);for(const id of ["lab-map-first-feedback","lab-map-second-feedback","lab-map-limit-feedback"])feedback(id,"");renderMap()});
  renderMap();runStructure();runEvidence();
 }
