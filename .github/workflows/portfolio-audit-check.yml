@@ -178,6 +178,29 @@ jobs:
             if(failures.length)throw Error(failures.join('\n'));
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
+      - name: Inventory and probe external links
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,html,json,urllib.request,urllib.error,concurrent.futures
+          links={}
+          for p in pathlib.Path('.').glob('*.html'):
+              for u in re.findall(r'href=["\x27](https?://[^"\x27]+)["\x27]',p.read_text()):
+                  u=html.unescape(u).split('#')[0]
+                  if u.startswith(('https://fonts.googleapis.com','https://fonts.gstatic.com')):continue
+                  links.setdefault(u,set()).add(p.name)
+          def probe(item):
+              u,pages=item
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Range':'bytes=0-1023'}),timeout=15) as response:
+                      return dict(url=u,pages=sorted(pages),status=response.status,destination=response.url)
+              except urllib.error.HTTPError as e:return dict(url=u,pages=sorted(pages),status=e.code)
+              except Exception as e:return dict(url=u,pages=sorted(pages),error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:results=list(pool.map(probe,links.items()))
+          pathlib.Path('captures').mkdir(exist_ok=True)
+          pathlib.Path('captures/external-links.json').write_text(json.dumps(results,indent=2))
+          for result in results:print(json.dumps(result))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
