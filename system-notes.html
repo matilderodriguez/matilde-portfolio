@@ -469,7 +469,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ WHAT TO PRACTISE NEXT ]</pre></figure>
-<p>A manual might describe a machine component by component. A new operator may need to begin with a task and meet each component when it becomes relevant. Putting the material in that order reveals prerequisites the original manual can afford to leave implicit.</p>
+<p>A manual may introduce a machine component by component. Before training a new operator, I would ask which components they can already identify and which actions they can perform. The gap between those answers and the task reveals what needs to be learnt first.</p>
 <h3>RELATED NOTES</h3>
 <ul class="related">
 <li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#learning-design">Learning as System Design</a></li>
@@ -537,7 +537,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ UNDERSTANDABLE STRUCTURE ]</pre></figure>
-<p>A dense document may contain all the necessary facts and still be difficult to use. Making its structure visible can mean separating a prerequisite from an instruction, or showing how two apparently separate concepts depend on each other. That gives each detail a place in the explanation.</p>
+<p>A prerequisite may be described several pages before the instruction that depends on it. Bringing the two together makes the dependency explicit without removing technical detail.</p>
 <h3>RELATED NOTES</h3>
 <ul class="related">
 <li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#architecture">The Architecture of Knowledge</a></li>
@@ -615,7 +615,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ MAKE IT REUSABLE ]</pre></figure>
-<p>When the same question keeps coming up, the answer may be known only to an experienced colleague or buried in a manual. A checklist or troubleshooting guide makes it easier to find and gives the team a procedure to improve.</p>
+<p>When the same question keeps coming up, I would compare the cases before documenting an answer. If they share a cause, a checklist can capture the checks that resolved it and the conditions under which they apply.</p>
 <h3>RELATED NOTES</h3>
 <ul class="related">
 
@@ -634,7 +634,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ PRACTICE AND APPLICATION ]</pre></figure>
-<p>A learning experience starts with what people already understand and gives them a way to practise what comes next. In staff training, I would connect each explanation to a task the person needs to perform. The sequence then reflects how someone learns to do the work.</p>
+<p>Once the prerequisites are clear, I would demonstrate a task, let learners practise it with guidance and then ask them to perform it independently. The final activity should show whether they can apply what the explanation introduced.</p>
 <p class="implementation-note"><strong>IN PRACTICE / </strong>The analysis instructions ask for document-specific learning objectives, worked explanations, practice activities and aligned assessments. These are design requirements for generated content, not a guarantee of pedagogical quality. See <a class="note-link" href="#pixel-to-teach">Pixel to Teach</a>.</p>
 <details class="source-fragment technical-trace"><summary>[ TECHNICAL TRACE / 05 ] ASSESSMENT / FILTER</summary><p>Quiz candidates pass structural and source-matching checks before up to five are selected.</p><pre tabindex="0"><code>  const structured = raw.quiz.filter(isStructurallyValidQuiz);
   const verified = structured.map(v).filter(q =&gt; q.source.verified);
@@ -663,7 +663,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ APPLICATION ]</pre></figure>
-<p>The person who builds a system and the person learning to use it can approach the same material with different assumptions. Bridging that gap means understanding the subject, listening to the audience and choosing a form that preserves technical accuracy. Translation, engineering and pedagogy each contribute to that work.</p>
+<p>An engineer may describe a component by its function, while a technician identifies it by the label on a drawing. A translator needs to establish that both refer to the same part; a trainer must then help the learner connect the label with the function. Each discipline contributes a different check on understanding.</p>
 
 
 <h3>RELATED NOTES</h3>
@@ -686,7 +686,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ COHORTS AND TEAMS ]</pre></figure>
-<p>A training module can serve several cohorts, and a troubleshooting guide can help several teams. A clear structure also helps specialists identify what needs updating when a procedure changes.</p>
+<p>A training module can serve several cohorts. When a procedure changes, its instructions, examples and assessment tasks may all need updating. Keeping their relationship visible helps the team revise the shared resource without leaving obsolete guidance behind.</p>
 
 
 <h3>RELATED NOTES</h3>
@@ -708,7 +708,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ BUILD A RESOURCE OR TOOL ]</pre></figure>
-<p>Once an explanation works, I consider whether it belongs in a checklist, a training resource or a digital tool. A sequence of checks, for instance, could become a guided troubleshooting workflow.</p>
+<p>A checklist may be enough for a fixed sequence of checks. If the next action depends on the result of each check, a guided workflow can make those decisions explicit. The procedure determines which tool is useful.</p>
 <h3>RELATED NOTES</h3>
 <ul class="related">
 <li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#architecture">The Architecture of Knowledge</a></li>
