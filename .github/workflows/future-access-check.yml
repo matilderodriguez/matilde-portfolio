@@ -1,0 +1,64 @@
+name: Teaching material access check
+on:
+  push:
+    branches: ['fix/teaching-future-access']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/lesson-test playwright
+      - run: /tmp/lesson-test/node_modules/.bin/playwright install --with-deps chromium
+      - run: python3 -m http.server 8765 > /tmp/server.log 2>&1 &
+      - run: |
+          mkdir -p captures
+          node <<'JS'
+          const {chromium}=require('/tmp/lesson-test/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            const base='http://localhost:8765/';
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:900}});
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              await page.goto(base+'teaching-lab.html');
+              const link=page.getByRole('link',{name:/Future and Future in the Past/});
+              assert.equal(await link.count(),1);
+              await page.screenshot({path:'captures/teaching-index-'+width+'.png',fullPage:true});
+              await link.click();
+              await page.waitForURL('**/*#future-forms');
+              const lesson=page.locator('#future-forms');
+              await lesson.waitFor({state:'visible'});
+              assert(await lesson.locator('details').first().evaluate(x=>x.open));
+              assert(await lesson.getByRole('heading',{name:'Choose the appropriate question'}).isVisible());
+              assert(await lesson.getByRole('heading',{name:'A future intention or an action in progress?'}).isVisible());
+              const pdf=lesson.getByRole('link',{name:'Open original PDF'});
+              assert(await pdf.isVisible());
+              const url=await pdf.evaluate(x=>x.href);
+              const response=await page.request.get(url,{headers:{Range:'bytes=0-31'}});
+              assert([200,206].includes(response.status()));
+              assert.match(response.headers()['content-type'],/application\/pdf/i);
+              assert.equal((await response.body()).subarray(0,5).toString(),'%PDF-');
+              await page.screenshot({path:'captures/future-lesson-'+width+'.png',fullPage:true});
+              await page.reload();
+              assert(await lesson.locator('details').first().evaluate(x=>x.open));
+              await page.goBack();
+              await page.getByRole('link',{name:/Future and Future in the Past/}).waitFor();
+              assert.deepEqual(errors,[]);
+              console.log('Passed at '+width+'px');
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: future-access-captures
+          path: captures/
