@@ -51,6 +51,22 @@ jobs:
               await page.goBack();
               await page.getByRole('link',{name:/Future and Future in the Past/}).waitFor();
               assert.deepEqual(errors,[]);
+              await page.goto(base+'teaching-lab.html?tl=practice');
+              const exercise=page.locator('article').filter({hasText:'We need to ___ the issue before the meeting.'});
+              await exercise.getByRole('button',{name:'perform',exact:true}).click();
+              assert.equal(await exercise.getByText('address — Correct answer',{exact:true}).count(),0);
+              assert.equal(await exercise.getByText('Compare all options',{exact:true}).count(),0);
+              assert(await exercise.getByRole('button',{name:'address',exact:true}).isEnabled());
+              await exercise.getByRole('button',{name:'address',exact:true}).click();
+              assert(await exercise.getByText('address — Correct answer',{exact:true}).isVisible());
+              assert(await exercise.getByText('Compare all options',{exact:true}).isVisible());
+              await exercise.getByRole('button',{name:'Try again (reset attempt)',exact:true}).click();
+              await exercise.getByRole('button',{name:'commit',exact:true}).click();
+              await exercise.getByRole('button',{name:'Show answer',exact:true}).click();
+              assert(await exercise.getByText('address — Correct answer',{exact:true}).isVisible());
+              await page.reload();
+              assert(await exercise.getByText('address — Correct answer',{exact:true}).isVisible());
+              assert.deepEqual(errors,[]);
               console.log('Passed at '+width+'px');
               await page.close();
             }
