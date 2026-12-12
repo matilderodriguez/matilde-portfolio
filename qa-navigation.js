@@ -38,6 +38,9 @@
     skip.href = '#' + heading.id;
     if (!hash) return;
     if (target instanceof HTMLDetailsElement) target.open = true;
+    for (let parent = target?.parentElement; parent && parent !== route; parent = parent.parentElement) {
+      if (parent instanceof HTMLDetailsElement) parent.open = true;
+    }
     const destination = route.contains(target) ? target : route;
     const focus = destination.matches('details') ? destination.querySelector('summary')
       : destination.querySelector('h1,h2,h3,button') || destination;
