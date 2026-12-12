@@ -15,6 +15,7 @@
 <meta name="twitter:image" content="https://matilderodriguez.github.io/matilde-portfolio/portfolio-share.png">
 <link rel="icon" href="favicon.svg"><link rel="stylesheet" href="linguistic-qa.css?v=12"><script src="linguistic-qa.js?v=2" defer></script><script src="bilingual-qa.js?v=5" defer></script><script src="linguistic-qa/case.js?v=2" defer></script><script src="linguistic-qa/glossary-case.js?v=3" defer></script><script src="qa-navigation.js?v=7" defer></script><link rel="canonical" href="https://matilderodriguez.github.io/matilde-portfolio/linguistic-qa.html">
 <link rel="stylesheet" href="approved-ux.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 @media screen {
 body.ux-qa {max-width:980px;background:#111110;padding-inline:clamp(16px,4vw,48px)}
@@ -36,6 +37,24 @@ body.ux-qa {max-width:980px;background:#111110;padding-inline:clamp(16px,4vw,48p
 .ux-qa .ux-panel,.ux-qa .ux-tabs a,.ux-qa .ux-button {border-radius:0;box-shadow:none;background-image:none}
 .ux-qa .ux-tabs a {background:transparent;border:0;border-bottom:1px dotted #665333}
 .ux-qa .ux-tabs a[aria-current] {background:#ce9949;color:#151009}
+}
+@media screen {
+body.ux-qa {background:#101010;color:#d8d8d8;max-width:1200px}
+.ux-qa .ux-hero .ux-hero-title {font-size:clamp(24px,4vw,36px);letter-spacing:.04em}
+.ux-qa .qa-entry {max-width:760px;font-family:"Share Tech Mono","IBM Plex Mono",monospace}
+.ux-qa .qa-entry h2 {font-size:clamp(19px,2.4vw,25px);padding:.4em .65em;letter-spacing:0;font-weight:400}
+.ux-qa .qa-entry a {display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:clamp(16px,2vw,21px);padding:.85em .65em;min-height:44px;border-bottom:1px dotted #b68b47}
+.ux-qa .qa-entry a.qa-entry-case {justify-content:flex-start;gap:clamp(14px,4vw,32px)}
+.ux-qa .qa-entry-case svg {width:clamp(65px,15vw,108px);height:auto;flex:none}
+.ux-qa .qa-entry a strong {font-size:inherit}
+.ux-qa .qa-entry a small {font-size:.86em}
+.ux-qa .qa-open {display:block;margin-top:8px;font-size:.8em}
+.ux-qa .qa-preview-archive {max-width:760px}
+.ux-qa .qa-preview-archive>summary {font-size:14px}
+.ux-qa .qa-preview-archive .qa-toolkit,.ux-qa .qa-preview-archive .qa-case-library,.ux-qa .qa-preview-archive .qa-workflow,.ux-qa .qa-preview-archive .qa-guide {display:none}
+.ux-qa .qa-preview-archive .qa-workbench {display:block}
+.ux-qa .qa-preview-archive .qa-comparison-board {max-width:none}
+.ux-qa #main>section:not(#lab) h1 {font-family:"Share Tech Mono","IBM Plex Mono",monospace;font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:0}
 }
 </style></head>
 <body class="ux-page ux-qa">
@@ -66,7 +85,19 @@ body.ux-qa {max-width:980px;background:#111110;padding-inline:clamp(16px,4vw,48p
 <main id="main" tabindex="-1">
 <section id="lab" class="lab-landing" aria-labelledby="lab-title">
   <h1 class="ux-sr-only" id="lab-title">Linguistic QA Lab</h1>
-  <nav class="qa-entry" aria-label="Choose a case or tool"><h2>CASE STUDIES</h2><a href="#case"><strong>01 / Aster L4 product listing</strong><small>Technical translation · simulated EN–ES review</small></a><a href="#glossary-case"><strong>02 / AI-generated technical glossary</strong><small>Pixel to Teach · human terminology review</small></a><h2>TOOLS &amp; REFERENCES</h2><a href="#workspace"><strong>Review workspace</strong><small>Bilingual review, terminology and documents</small></a><a href="#evidence-library"><strong>Evidence library</strong><small>Sources for both cases</small></a><a href="#quality-reports"><strong>Quality reports</strong><small>Case outcomes and review exports</small></a></nav><details class="qa-preview-archive"><summary>Preview the Aster review</summary><div class="qa-workbench">
+  <nav class="qa-entry" aria-label="Choose a case or tool">
+<h2>CASE STUDIES</h2>
+<a class="qa-entry-case" href="#case"><svg viewBox="0 0 96 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><path d="M5 5H43V66H5ZM53 5H91V66H53Z"/><path opacity=".6" d="M12 14H36M12 22H36M12 37H36M12 45H36M12 53H36M60 14H84M60 22H84M60 37H84M60 45H84M60 53H84"/></g><path fill="#a94b38" d="M11 27H37V33H11Z"/><path fill="#608a65" d="M59 27H85V33H59Z"/></svg><span><strong>01 / Aster L4</strong><small>Technical translation review</small><span class="qa-open">Open case →</span></span></a>
+<a class="qa-entry-case" href="#glossary-case"><svg viewBox="0 0 96 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><path d="M5 5H91V66H5ZM42 5V66M75 5V66M5 20H91M5 35H91M5 50H91"/><path opacity=".6" d="M12 13H35M49 13H68M12 28H35M49 28H68M12 43H35M49 43H68M12 58H35M49 58H68"/></g><g stroke="#8bb18a" fill="none"><path d="M79 12L82 15L88 8M79 27L82 30L88 23M79 57L82 60L88 53"/></g><text x="84" y="46" font-size="12" text-anchor="middle" fill="currentColor">?</text></svg><span><strong>02 / Pixel to Teach</strong><small>AI-generated glossary review</small><span class="qa-open">Open case →</span></span></a>
+<h2>QA WORKSPACE</h2>
+<a href="#bilingual">Bilingual review <span aria-hidden="true">→</span></a>
+<a href="#review">Terminology search <span aria-hidden="true">→</span></a>
+<a href="#documents">Document reader <span aria-hidden="true">→</span></a>
+<h2>REFERENCES</h2>
+<a href="#evidence-library">Evidence library <span aria-hidden="true">→</span></a>
+<a href="#quality-reports">Quality reports <span aria-hidden="true">→</span></a>
+<a href="#workspace">Workspace index <span aria-hidden="true">→</span></a>
+</nav><details class="qa-preview-archive"><summary>Preview the Aster review</summary><div class="qa-workbench">
     <aside class="ux-panel qa-case-library">
       <details id="qa-case-library" open>
         <summary><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#folder"></use></svg> <span>Case library</span><small>2 cases</small></summary>
