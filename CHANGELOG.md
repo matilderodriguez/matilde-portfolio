@@ -91,3 +91,6 @@ For each user-requested portfolio change, including small wording corrections, a
 
 ## 2026-12-12 — Interactive Code Lab state correction
 - `code-lab.js`: unify the restore button label and clear dependent conclusion feedback when either map connection changes. No layout or exercise content changes. Source inspection completed; browser regression and publication pending.
+
+## 2026-12-12 — Visual research editorial refinement
+- Replaced nine generic comparison questions and four repeated interpretation prompts in each of `research-atlas.html` and `visual-notes.html` with artwork-specific wording. Preserved attribution caveats, links, tags and scripts. Static tag comparison passed; browser and publication checks pending.
