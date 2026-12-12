@@ -72,3 +72,11 @@ For each user-requested portfolio change, including small wording corrections, a
 
 ## 2026-12-11 — Google Search Console verification
 - Added the owner-provided public HTML verification file at the portfolio root. No existing website pages or settings changed. Google verification and deployment confirmation pending.
+
+## 2026-12-12 — Approved portfolio redesign in the private review copy
+
+- Teaching Lab now presents C1 and C2 as parallel programme records with their original document previews, direct curriculum and PDF links, separate lesson and practice actions, and expandable training context. Updated `teaching-lab.html`.
+- Linguistic QA now opens to a comparison sourced from the Aster case. The Spanish draft, revision and English source remain distinct. The case library leads to the existing AI glossary review, while evidence, report and workspace routes remain available. Updated `linguistic-qa.html`, `linguistic-qa/case.js` and `qa-navigation.js`.
+- System Notes now leads with a relationship map, project links and an independent research feature for Angulo. Interactive Code Lab pairs its editable input with its live result. Research Atlas and Visual Notes carry the Angulo comparison through their existing routes. Updated `system-notes.html`, `research-atlas.html` and `visual-notes.html`.
+- Shared presentation in `approved-ux.css` and `ux-assets/`. The BIOS, Editorial and Atlas views retain the earlier navigation correction that names the return destination Portfolio.
+- Local verification covered five viewport widths, 14 redesigned journeys and 12 selected regression checks. Tests include original programme PDFs, exercise reset, glossary loading, DOCX comparison, JSON export, display modes and photo return. The external application, physical devices and participant studies are outside this run. The review copy has no deployment.

@@ -14,19 +14,89 @@
 <meta name="twitter:description" content="Applied English–Spanish linguistic quality assurance, technical terminology, AI output evaluation and human review.">
 <meta name="twitter:image" content="https://matilderodriguez.github.io/matilde-portfolio/portfolio-share.png">
 <link rel="icon" href="favicon.svg"><link rel="stylesheet" href="linguistic-qa.css?v=12"><script src="linguistic-qa.js?v=2" defer></script><script src="bilingual-qa.js?v=5" defer></script><script src="linguistic-qa/case.js?v=2" defer></script><script src="linguistic-qa/glossary-case.js?v=3" defer></script><script src="qa-navigation.js?v=7" defer></script><link rel="canonical" href="https://matilderodriguez.github.io/matilde-portfolio/linguistic-qa.html">
+<link rel="stylesheet" href="approved-ux.css">
 </head>
-<body>
+<body class="ux-page ux-qa">
 <a class="skip" href="#lab-title">Skip to content</a>
-<header class="site-header">
-  <a href="#lab">← Lab home</a>
-  <a href="#workspace">Review Workspace</a>
+<header class="site-header ux-masthead">
+  <a class="ux-brand" href="index.html" aria-label="Matilde Rodríguez · Portfolio"><b aria-hidden="true">MR</b><span>Matilde Rodríguez</span></a>
+  <nav class="ux-site-links" aria-label="Portfolio navigation"><a href="index.html">← Portfolio</a><a href="teaching-lab.html">Teaching Lab</a><a href="system-notes.html#code-lab">Interactive Code Lab</a><a href="system-notes.html">System Notes</a></nav>
+  <a class="ux-mobile-back" href="index.html">← Portfolio</a>
+  <details class="ux-mobile-menu">
+    <summary>Menu <svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#menu"></use></svg></summary>
+    <nav aria-label="Portfolio menu"><a href="index.html">← Portfolio</a><a href="teaching-lab.html">Teaching Lab</a><a href="system-notes.html#code-lab">Interactive Code Lab</a><a href="system-notes.html">System Notes</a></nav>
+  </details>
 </header>
+<div class="ux-hero qa-hero">
+  <div class="ux-hero-icon"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#review"></use></svg></div>
+  <div class="ux-hero-copy">
+    <p class="ux-kicker">Technical translation · Terminology · AI output evaluation</p>
+    <p class="ux-hero-title" aria-hidden="true">Linguistic <em>QA Lab</em></p>
+  </div>
+  <p class="qa-hero-description">English–Spanish quality assurance and human review</p>
+</div>
+<nav class="ux-tabs qa-tabs" aria-label="Linguistic QA Lab sections">
+  <a href="#lab" aria-current="location" data-qa-region="cases"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#folder"></use></svg><span>Cases</span></a>
+  <a href="#evidence-library" data-qa-region="evidence"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#stack"></use></svg><span>Evidence</span></a>
+  <a href="#quality-reports" data-qa-region="report"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#bars"></use></svg><span>Reports</span></a>
+  <a href="#workspace" data-qa-region="workspace"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#terminal"></use></svg><span>Workspace</span></a>
+</nav>
 <main id="main" tabindex="-1">
 <section id="lab" class="lab-landing" aria-labelledby="lab-title">
-  <h1 id="lab-title">Linguistic QA Lab</h1>
-  <p>Technical translation · Terminology · AI output evaluation</p>
-  <div class="dashboard"><a href="#case-studies"><strong>Case Studies</strong><span>Explore two applied review cases: a simulated product listing and an AI-generated glossary.</span></a><a href="#workspace"><strong>Review Workspace</strong><span>Read full documents or review terms.</span></a><a href="#evidence-library"><strong>Evidence Library</strong><span>Inspect the sources behind both cases.</span></a><a href="#quality-reports"><strong>Quality Report</strong><span>See case outcomes or export your review.</span></a></div>
-  <p><a href="index.html">← Portfolio</a></p>
+  <h1 class="ux-sr-only" id="lab-title">Linguistic QA Lab</h1>
+  <div class="qa-workbench">
+    <aside class="ux-panel qa-case-library">
+      <details id="qa-case-library" open>
+        <summary><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#folder"></use></svg> <span>Case library</span><small>2 cases</small></summary>
+        <nav aria-label="QA cases"><a class="ux-line-link" href="#case" aria-current="true"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#sheet"></use></svg><span><strong>Aster L4 product listing</strong><small>Simulated review case</small></span></a><a class="ux-line-link" href="#glossary-case"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#chip"></use></svg><span><strong>Human QA of an AI-generated technical glossary</strong><small>Pixel to Teach · 15 entries</small></span></a></nav>
+        <a class="ux-line-link qa-library-index" href="#case-studies">View case index →</a>
+      </details>
+      <a class="qa-next-case" href="#glossary-case" aria-label="Next case: Human QA of an AI-generated technical glossary">Next case →</a>
+    </aside>
+    <article class="ux-panel qa-comparison-board" aria-labelledby="qa-comparison-title">
+      <div class="qa-board-heading">
+        <p class="ux-kicker">Simulated review case <span>EN → International Spanish</span></p>
+        <h2 id="qa-comparison-title">Aster L4 product listing</h2>
+      </div>
+      <div class="qa-comparison-nav">
+        <span><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#compare"></use></svg> Technical specifications</span>
+        <a href="#case">Read full case →</a>
+      </div>
+      <div id="qa-specimen"></div>
+      <details class="qa-source-preview">
+        <summary><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#sheet"></use></svg> English source · excerpt</summary>
+        <div id="qa-summary-en"></div>
+        <a href="#case-versions">Read the complete documents →</a>
+      </details>
+      <div class="qa-decision">
+        <div><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#review"></use></svg> <strong>Review decision</strong></div>
+        <div><strong id="qa-summary-outcome"></strong><p id="qa-summary-reason"></p></div>
+      </div>
+      <div class="qa-board-actions">
+        <a class="ux-button" href="#report"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#bars"></use></svg> View quality report</a>
+        <a class="ux-button" href="#decision-case-spec"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#search"></use></svg> Inspect evidence</a>
+      </div>
+      <noscript><p>Enable JavaScript to read the case documents.</p></noscript>
+    </article>
+    <aside class="ux-panel qa-toolkit" aria-labelledby="qa-toolkit-title">
+      <h2 id="qa-toolkit-title"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#terminal"></use></svg> QA toolkit</h2>
+      <nav aria-label="QA workspace tools"><a class="ux-line-link" href="#bilingual"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#compare"></use></svg><span><strong>Bilingual review</strong></span></a><a class="ux-line-link" href="#review"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#search"></use></svg><span><strong>Terminology search</strong></span></a><a class="ux-line-link" href="#documents"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#book"></use></svg><span><strong>Document reader</strong></span></a></nav>
+      <h3>Case outcome</h3>
+      <p class="qa-hold"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#review"></use></svg> Publication on hold</p>
+      <p>Awaiting confirmation of the power rating.</p>
+      <a class="ux-line-link" href="#decision-case-source">Inspect the open finding →</a>
+    </aside>
+  </div>
+  <nav class="ux-panel qa-workflow" aria-label="Review workflow in the Aster case">
+    <h2>QA workflow</h2>
+    <ol>
+      <li><a href="#case-versions"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#sheet"></use></svg><strong>Input</strong><small>Source &amp; draft</small></a></li>
+      <li><a href="#decision-case-scope"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#search"></use></svg><strong>Analysis</strong><small>Brief &amp; risks</small></a></li>
+      <li><a href="#decision-case-spec"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#compare"></use></svg><strong>Review</strong><small>Changes &amp; evidence</small></a></li>
+      <li><a href="#report"><svg class="ux-icon" aria-hidden="true" focusable="false"><use href="ux-assets/icons.svg#bars"></use></svg><strong>QA output</strong><small>Report &amp; release</small></a></li>
+    </ol>
+  </nav>
+  <details class="ux-panel qa-guide"><summary>About this lab</summary><div class="dashboard"><a href="#case-studies"><strong>Case Studies</strong><span>Explore two applied review cases: a simulated product listing and an AI-generated glossary.</span></a><a href="#workspace"><strong>Review Workspace</strong><span>Read full documents or review terms.</span></a><a href="#evidence-library"><strong>Evidence Library</strong><span>Inspect the sources behind both cases.</span></a><a href="#quality-reports"><strong>Quality Report</strong><span>See case outcomes or export your review.</span></a></div></details>
 </section>
 <section id="case-studies" hidden aria-labelledby="case-studies-title">
   <p><a href="#lab">← Lab home</a></p>
@@ -74,6 +144,10 @@
   </div>
   <div class="reader-layout">
     <aside class="reader-index">
+      <div class="qa-reader-case-nav">
+        <a href="#lab">← Lab home</a>
+        <a href="#case-studies">Case library</a>
+      </div>
       <details id="case-index">
         <summary>Document contents</summary>
         <nav id="case-contents" aria-label="Document contents"></nav>

@@ -17,6 +17,8 @@ The terminal-inspired home page uses a near-black background (#0a0a0a), panel #1
 ### Fonts and dependencies
 Local assets: fonts/IBMPlexMono-Regular.ttf, fonts/IBMPlexMono-Bold.ttf, fonts/retro-bios.ttf, fonts/retro-vga.ttf, fonts/retro-crt.ttf, system-notes-modes/Anton-Regular.ttf. Home also requests IBM Plex Mono and Share Tech Mono from Google Fonts; preserve local fallbacks. See fonts/README.md and included licence files for retro font provenance; verify licences before redistribution or adding fonts. Do not replace fonts with approximations without approval. Audit font paths and external dependencies when moving hosting. The modes.css IBM Plex Mono path is ../fonts/IBMPlexMono-Regular.ttf, corrected after checking the repository tree.
 
+The private redesign uses `approved-ux.css` on Teaching Lab, Linguistic QA Lab, System Notes Original, Research Atlas and Visual Notes. It keeps original IBM Plex Mono files and the display-specific fonts of the alternative modes. `ux-assets/` contains a shared set of line icons, a System Notes relationship illustration and first-page previews of the two original programme PDFs. The Aster entry comparison reads the existing case data in `linguistic-qa/case.js`.
+
 ## Site map and source files
 - index.html, style.css, script.js: professional landing page, navigation, terminal identity, CV and case studies. Preserve the established headline and introduction.
 - teaching-lab.html: training and curriculum design, Cambridge programme evidence, classroom/digital learning. C1 Programme Syllabus.pdf and C2 Programme.pdf are source materials. C1 key word transformations use three to six words.

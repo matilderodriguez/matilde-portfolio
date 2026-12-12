@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="books" viewBox="0 0 48 48"><path d="M7 23 25 6h19L27 23zM7 23v6h20l17-17M27 23v6M12 26h11M21 13h12M5 32l4-4M5 32v6h23l17-16M5 32h23l17-16M28 32v6M9 35h15M3 41l3-4m-3 4v5h24l18-16M3 41h24l18-16M27 41v5M7 44h16"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6v15M12 6c-3-3-6-4-10-2v15c4-2 7-1 10 2 3-3 6-4 10-2V4c-4-2-7-1-10 2z"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 8 4 4-4 4m7 0h5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="clipboard" viewBox="0 0 24 24"><path d="M8 5H5v17h14V5h-3M8 3h8v4H8zM8 11h8m-8 4h8m-8 4h5"/></symbol>
+  <symbol id="sheet" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 10h8m-8 4h8m-8 4h5"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2 20V4h7l3 3h10v13zM2 20l5-9h15l-4 9"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 6 6M8 10.5a2.5 2.5 0 0 1 2.5-2.5"/></symbol>
+  <symbol id="review" viewBox="0 0 24 24"><path d="M13 21H4V3h11l4 4v3M14 3v5h5M7 8h4m-4 4h6m-6 4h3"/><circle cx="17.5" cy="16.5" r="5"/><path d="m15 16 2 2 3-4"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M2 21h20M4 20v-6h3v6m4 0V9h3v11m4 0V4h3v16"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M12 8v4m-2 0-3 3m7-3 3 3"/></symbol>
+  <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 19v3m6-3v3"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-5 5 5"/></symbol>
+  <symbol id="lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10m-5 3h1"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17m8-14v17"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14m0-9H4v15h15v-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="compare" viewBox="0 0 24 24"><path d="M3 4h7v16H3zM14 4h7v16h-7zM6 8h1m-1 4h1m10-4h1m-1 4h1"/></symbol>
+</svg>

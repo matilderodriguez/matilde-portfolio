@@ -126,6 +126,34 @@
     return pair;
   }
 
+  function renderComparisonPreview() {
+    const preview = get('qa-specimen');
+    if (!preview) return;
+
+    const specifications = sections.find(section => section.id === 'case-spec');
+    const [source, draft, revised] = specifications.paragraphs[0];
+    const pair = comparison(draft, revised);
+    const measurements = text => [...text.matchAll(/−?\d+\s(?:cm|mm|m|°C)\b/g)];
+    const values = [measurements(draft), measurements(revised)];
+    for (const [index, panel] of [...pair.children].entries()) {
+      const paragraph = panel.querySelector('[lang]');
+      const text = paragraph.textContent;
+      const changes = values[index].filter((match, i) => match[0] !== values[1 - index][i]?.[0]);
+      let end = 0;
+      paragraph.replaceChildren();
+      for (const match of changes) {
+        paragraph.append(text.slice(end, match.index), element('mark', match[0]));
+        end = match.index + match[0].length;
+      }
+      paragraph.append(text.slice(end));
+    }
+
+    preview.append(pair);
+    get('qa-summary-en').append(paragraph(source, 'en-GB'));
+    get('qa-summary-outcome').textContent = specifications.finding.outcome;
+    get('qa-summary-reason').textContent = specifications.finding.reason;
+  }
+
   function render(mode) {
     const opened = new Set([...reader.querySelectorAll('details[open]')].map(detail => detail.id));
     get('case-view-title').textContent = modes[mode];
@@ -178,5 +206,6 @@
     if (button && button.getAttribute('aria-pressed') !== 'true') render(button.value);
   });
   get('case-print').addEventListener('click', () => window.print());
+  renderComparisonPreview();
   render('compare');
 })();

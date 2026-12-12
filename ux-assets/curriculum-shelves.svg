@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 164" fill="none">
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#d7f0a2" opacity=".6"/></pattern>
+    <linearGradient id="cover" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#43634b"/><stop offset="1" stop-color="#192b22"/></linearGradient>
+  </defs>
+  <path d="M11 160h329M44 145h296M68 130h272" stroke="#78623d" stroke-dasharray="1 5"/>
+  <g transform="translate(15 31) rotate(-12 135 100)" stroke="#819b74" stroke-linejoin="round">
+    <path d="M43 32 91 15H251l-47 20H45z" fill="#375241"/><path d="M44 33h160v108H44z" fill="url(#cover)"/><path d="m204 35 47-20v107l-47 19z" fill="#1e3026"/>
+    <path d="M50 39h148v95H50z" fill="url(#dots)"/>
+    <path d="M70 52h95v36H70z" fill="#b9ca9e"/><path d="M76 58h83v24H76z" stroke="#52684d" stroke-dasharray="2 2"/>
+    <text x="87" y="78" fill="#18261a" stroke="none" font-family="monospace" font-size="21" font-weight="bold">C1</text>
+  </g>
+  <g transform="translate(128 52) rotate(-12 135 100)" stroke="#9bb189" stroke-linejoin="round">
+    <path d="M43 32 91 15H251l-47 20H45z" fill="#475f48"/><path d="M44 33h160v108H44z" fill="url(#cover)"/><path d="m204 35 47-20v107l-47 19z" fill="#1e3026"/>
+    <path d="M50 39h148v95H50z" fill="url(#dots)"/>
+    <path d="M70 52h95v36H70z" fill="#c6d6aa"/><path d="M76 58h83v24H76z" stroke="#52684d" stroke-dasharray="2 2"/>
+    <text x="87" y="78" fill="#18261a" stroke="none" font-family="monospace" font-size="21" font-weight="bold">C2</text>
+  </g>
+</svg>
