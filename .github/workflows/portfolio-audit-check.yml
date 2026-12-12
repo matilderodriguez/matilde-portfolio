@@ -1,7 +1,7 @@
 name: Portfolio browser audit
 on:
   push:
-    branches: ['fix/portfolio-audit']
+    branches: ['fix/portfolio-audit', 'audit-final-validation-2026-12-12']
 permissions:
   contents: read
 jobs:
@@ -44,6 +44,8 @@ jobs:
                 await check(file,async()=>{
                   assert.equal((await page.goto(base+file)).status(),200);
                   await page.locator('body').waitFor();
+                  if(file==='index.html')await page.waitForTimeout(3200);
+                  await page.evaluate(()=>document.fonts.ready);
                   await page.screenshot({path:'captures/'+file+'-'+width+'.png'});
                   const dimensions=await page.evaluate(()=>({body:document.documentElement.scrollWidth,viewport:innerWidth}));
                   assert(dimensions.body<=dimensions.viewport+2,'Horizontal overflow '+JSON.stringify(dimensions));
