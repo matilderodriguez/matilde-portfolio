@@ -87,3 +87,7 @@ For each user-requested portfolio change, including small wording corrections, a
 - Linguistic QA gives visual priority to the original comparison and the findings. The case brief and rationale use disclosures. The case brief is expanded for printing and its state is restored afterwards. Updated `linguistic-qa.html`, `qa-navigation.js` and `approved-ux.css`.
 - Visual Notes has a responsive archive index and a labelled Angulo triptych. The third plate uses a local preview with the exact original photo linked. Angulo connections open below the triptych. The Research Atlas dialog shares the image treatment and retains its return focus. Updated `visual-notes.html`, `research-atlas.html`, `approved-ux.css` and `ux-assets/angulo-poster-preview.webp`.
 - Verified 55 route and viewport combinations, 18 primary interaction checks and 14 selected regressions in Chromium. Tested locally in the independent candidate. Physical-device checks and the GitHub Pages deployment remain pending.
+
+
+## 2026-12-12 — Interactive Code Lab state correction
+- `code-lab.js`: unify the restore button label and clear dependent conclusion feedback when either map connection changes. No layout or exercise content changes. Source inspection completed; browser regression and publication pending.
