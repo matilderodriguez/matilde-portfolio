@@ -764,7 +764,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 <h3>01 / SUPPORT TICKET</h3>
 <details class="quick-interactive" id="quick-interactive"><summary>[ RUN DECISION MAP ]</summary><p>A customer reports a problem. Choose YES or NO at each step to determine the appropriate next action. No answers are stored.</p><div class="quick-terminal"><p class="quick-system">SYS.SUPPORT_TICKET</p><ol id="quick-history" class="quick-history" aria-label="Previous decisions" hidden></ol><p id="quick-state" class="quick-state">01 / REPRODUCE</p><pre class="quick-arrow" aria-hidden="true">    │
     ▼</pre><p id="quick-question" class="quick-question" aria-live="polite">Can the problem be reproduced?</p><div id="quick-choices" class="quick-choices"></div><button id="quick-exit" type="button" class="quick-exit">[ EXIT MAP ]</button><noscript><p>The ASCII map below remains available without JavaScript.</p></noscript></div></details>
-<pre class="protocol-ascii" tabindex="0" role="img" aria-label="Support ticket decision map: reproduce the issue or request details; apply a documented fix if available; otherwise escalate if the customer is blocked, or log and review tomorrow. When escalating, distinguish observations from assumptions.">+--------------------------------------+
+<pre class="protocol-ascii" tabindex="0" role="img" aria-label="Support ticket decision map: reproduce the issue or request details; apply a documented fix if available; otherwise escalate if the customer is blocked, or log and schedule follow-up. When escalating, distinguish observations from assumptions.">+--------------------------------------+
 | DECISION MAP / SUPPORT TICKET        |
 | INPUT: A CUSTOMER REPORTS A PROBLEM  |
 +--------------------------------------+
@@ -788,7 +788,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 +--------------------------------------+
 | 03 / IS THE CUSTOMER BLOCKED?        |
 | YES -&gt; Escalate now.                 |
-| NO  -&gt; Log it. Review tomorrow.      |
+| NO  -&gt; Log it. Schedule follow-up.   |
 +--------------------------------------+
                    |
                    v (YES only)
@@ -930,7 +930,7 @@ request:{code:"OUTCOME / REQUEST INFORMATION",question:"Ask for the steps to rep
 fix:{code:"02 / DOCUMENTED FIX",question:"Is there a documented fix?",choices:[["YES","resolve"],["NO","blocked"]]},
 resolve:{code:"OUTCOME / RESOLVE",question:"Apply the documented fix, verify the result and reply to the customer.",choices:[]},
 blocked:{code:"03 / CUSTOMER IMPACT",question:"Is the customer blocked?",choices:[["YES","escalate"],["NO","review"]]},
-review:{code:"OUTCOME / LOG AND REVIEW",question:"Log the issue and review it tomorrow.",choices:[]},
+review:{code:"OUTCOME / LOG AND REVIEW",question:"Log the issue and schedule follow-up according to the support procedure.",choices:[]},
 escalate:{code:"04 / WRITE THE ESCALATION",question:"Escalate now. Keep two lines separate: OBSERVED — what the logs show; ASSUMED — what you think caused the issue.",choices:[]},
 exit:{code:"SESSION CLOSED",question:"Decision map closed.",choices:[]}
 };const code=root.querySelector("#quick-state"),question=root.querySelector("#quick-question"),choices=root.querySelector("#quick-choices"),exit=root.querySelector("#quick-exit"),history=root.querySelector("#quick-history");let path=[],current="start";
