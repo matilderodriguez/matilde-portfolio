@@ -106,3 +106,7 @@ For each user-requested portfolio change, including small wording corrections, a
 
 ## 2026-12-12 — System Notes conceptual refinement
 - Differentiated seven short notes through concrete hypothetical examples and distinct instructional, technical and maintenance purposes. Titles, diagrams, links, scripts, styles and personal essays unchanged. Exact text substitutions checked; browser and deployment verification pending.
+
+
+## 2026-12-12 — Visual Notes mobile index
+- Replaced standalone separators in selected research links with wrapping flex spacing. All four links and archive entries retained. Static source checked; final browser verification pending.
