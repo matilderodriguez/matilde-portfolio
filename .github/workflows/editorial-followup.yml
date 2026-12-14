@@ -29,6 +29,8 @@ jobs:
                 const errors=[];page.on('pageerror',e=>errors.push(e.message));
                 for(const [file,id,expected] of [
                   ['system-notes.html','pixel-to-teach','The local engine records repeated columns as structural candidates.'],
+                  ['research-atlas.html','patterns','the writing gesture remains recognisable in Kostabi'],
+                  ['system-notes.html','reusable','recurring questions about a technical procedure'],
                   ['research-atlas.html','mercury','Communication is not only the transmission of information.'],
                   ['research-atlas.html','failure-to-communicate','The comparison draws attention to the writing gesture'],
                   ['teaching-lab.html','','Spanish-speaking learners']]){
