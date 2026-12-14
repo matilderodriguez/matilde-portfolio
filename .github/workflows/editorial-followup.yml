@@ -37,7 +37,11 @@ jobs:
                   assert.equal(response.status(),200);
                   const section=id?page.locator('#'+id):page.locator('header').filter({has:page.locator('h1')}).first();
                   await section.waitFor({state:'visible'});
-                  assert((await section.innerText()).includes(expected));
+                  console.log('Checking '+name+' '+width+' '+file+'#'+id);
+                  assert((await section.textContent()).includes(expected),'Missing expected text: '+expected);
+                  const target=section.getByText(expected,{exact:false}).first();
+                  await target.evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}});
+                  await target.waitFor({state:'visible'});
                   await page.evaluate(()=>document.fonts.ready);
                   assert((await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=2);
                   await page.screenshot({path:'review/'+name+'-'+width+'-'+(id||'teaching')+'.png',fullPage:true});
