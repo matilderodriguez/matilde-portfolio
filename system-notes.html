@@ -469,7 +469,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ WHAT TO PRACTISE NEXT ]</pre></figure>
-<p>A manual may introduce a machine component by component. Before training a new operator, I would ask which components they can already identify and which actions they can perform. The gap between those answers and the task reveals what needs to be learnt first.</p>
+<p>A manual may introduce a machine component by component. Before training a new operator, I would ask which components they can already identify and which actions they can perform. Their answers tell me where to begin the training.</p>
 <h3>RELATED NOTES</h3>
 <ul class="related">
 <li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#learning-design">Learning as System Design</a></li>
@@ -550,7 +550,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 <p class="note-id">SYSTEM NOTE 001</p>
 <h2 id="architecture-title">The Architecture of Knowledge</h2>
 <p class="summary">Organise information so it can guide action.</p>
-<div class="operations"><div><h3>INFORMATION PROCESSING</h3><p>What does the source say? I gather the terms, quantities and instructions, keeping each with its context as I move between languages.</p></div><div><h3>STRATEGIC SYNTHESIS</h3><p>Which relationships support a decision? I compare cases and identify dependencies.</p></div></div>
+<div class="operations"><div><h3>INFORMATION PROCESSING</h3><p>I start by recording the terms, quantities and instructions together with their references in the source.</p></div><div><h3>STRATEGIC SYNTHESIS</h3><p>I then check how those pieces of information relate to one another.</p></div></div>
 
 <h3>FROM PATTERNS TO SYSTEMS</h3>
 <figure><figcaption class="visually-hidden">Information reveals patterns. Comparing those patterns establishes relationships that can be organised and applied.</figcaption><pre aria-hidden="true">INFORMATION
@@ -558,9 +558,9 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
        +-- RELATIONSHIPS
             +-- ARCHITECTURE
                  +-- APPLICATION</pre></figure>
-<h3>PRACTICAL APPLICATION</h3><p>An engineering drawing can show an assembly in numbered parts. A translator needs to know which label belongs to each part. A new colleague also needs to know which part must be fitted first and why. That dependency gives a trainer the sequence for a demonstration and a technical writer the point at which to place a warning. A team can then reuse the same relationship in a manual, a lesson or a troubleshooting guide.</p>
+<h3>PRACTICAL APPLICATION</h3><p>An engineering drawing can show an assembly in numbered parts. I would keep each number with its label, its position in the drawing and any relevant assembly instructions. If two parts have similar names, their references help distinguish them. The order of the numbered parts may not be the order in which they are fitted.</p>
 
-<p>The same dependency informs all three tasks.</p>
+<p>The references make it possible to trace each instruction back to the relevant part.</p>
 
 <p class="implementation-note"><strong>IN PRACTICE / </strong>Concepts and labelled relationships form a knowledge map, while a shared internal inventory of evidence-linked knowledge units is requested to organise the generated outputs. See <a class="note-link" href="#pixel-to-teach">Pixel to Teach</a>.</p>
 <details class="source-fragment technical-trace"><summary>[ TECHNICAL TRACE / 03 ] KNOWLEDGE / REPRESENTATION</summary><p>Patterns, interpretations and evidence identifiers have separate fields in the generation schema.</p><pre tabindex="0"><code>export const generationSchema = analysisSchema.extend({
@@ -588,10 +588,10 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ A USABLE EXPLANATION ]</pre></figure>
-<p>An explanation is an interface between a system and the person trying to understand it. Accuracy alone is insufficient: introduce terms and dependencies when the reader needs them.</p>
+<p>When explaining how a pump works, I would first consider what the reader needs to do with that information.</p>
 <h3>One manual, two ways in</h3>
 <p>A technician learning how a pump works needs a flow diagram; a colleague investigating a stopped pump needs a sequence of checks. The same drawing serves two different questions.</p>
-<p>The reader’s task determines which details matter and in what order they should appear.</p>
+<p>For the second reader, I would put the checks in the order they need to be carried out.</p>
 
 <h3>RELATED NOTES</h3>
 <ul class="related">
@@ -663,7 +663,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ APPLICATION ]</pre></figure>
-<p>An engineer may describe a component by its function, while a technician identifies it by the label on a drawing. A translator needs to establish that both refer to the same part; a trainer must then help the learner connect the label with the function. Each discipline contributes a different check on understanding.</p>
+<p>An engineer may describe a component by its function, while a technician identifies it by the label on a drawing. Before choosing a translation, I would check whether those descriptions refer to the same part. The trainer can then use both descriptions to help a learner recognise it in the equipment.</p>
 
 
 <h3>RELATED NOTES</h3>
@@ -686,7 +686,7 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
   |
   v
 [ COHORTS AND TEAMS ]</pre></figure>
-<p>A training module can serve several cohorts. When a procedure changes, its instructions, examples and assessment tasks may all need updating. Keeping their relationship visible helps the team revise the shared resource without leaving obsolete guidance behind.</p>
+<p>At Accenture, online sessions, recordings and a shared repository allowed employees to continue their Business English training around project commitments. The materials remained accessible beyond the individual session. A shared resource also needs maintenance: when a procedure changes, its instructions, examples and assessment tasks may all need updating.</p>
 
 
 <h3>RELATED NOTES</h3>
@@ -747,9 +747,9 @@ h1{color:#f0e9d9;letter-spacing:-.055em;border-bottom:1px solid #9a7138;padding-
 <li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#reusable">From Problems to Reusable Solutions</a></li></ul></article>
 <article class="note" hidden id="knowledge-design" tabindex="-1" aria-labelledby="knowledge-design-title">
 <p class="back"><a href="#map">[ SYSTEM NOTES INDEX ]</a></p><h2 id="knowledge-design-title">Where Language, Learning and Systems Meet</h2><p class="summary">Explore three ways into the same piece of knowledge.</p>
-<p>Building a Cambridge C2 Proficiency programme from scratch gave me one way into knowledge design. A syllabus has to establish what learners can already do, what comes next and how they can demonstrate the difference. Technical translation gives me another way in. An English term and its Spanish equivalent have to lead the reader back to the same component, action or condition.</p>
-<p>Engineering adds a third question. Which part depends on which other part? The order that makes sense on a parts list may differ from the order in which someone needs to learn a procedure. In corporate training, that difference matters when a new colleague has the manual open and needs to decide what to do.</p>
-<p>This is the intersection I explore through Pixel to Teach. A bilingual glossary can preserve a distinction between terms. A map can make a dependency visible. A practice task can ask someone to use both. The practical aim is to make expertise easier to find, teach and reuse across a team.</p>
+<p>Building a Cambridge C2 Proficiency programme from scratch brought together curriculum planning, materials development and assessment. My work in technical translation, by contrast, requires close attention to the meaning of the source and the terminology used by its readers.</p>
+<p>My degree in Engineering Design and my experience in corporate training bring another perspective: how people use technical information in their work.</p>
+<p>Pixel to Teach brings these areas together in a prototype for developing learning materials from technical documents.</p>
 <p class="implementation-note"><strong>CURRICULUM DESIGN / </strong>The programme planning documents make this connection concrete: an eleven-week C1 syllabus and a C2 programme organised around examination requirements and language focus. <a class="note-link" href="#curriculum-design">Inspect C1 &amp; C2 programmes</a>.</p>
 <h3>RELATED NOTES</h3><ul class="related"><li><span class="branch" aria-hidden="true">+-- </span><a class="note-link" href="#learning-design">Learning as System Design</a></li>
 
