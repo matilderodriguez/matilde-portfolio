@@ -1,0 +1,59 @@
+name: Editorial followup validation
+on:
+  push:
+    branches: ['editorial-followup-2026-12-14']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/audit playwright
+      - run: /tmp/audit/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - run: python3 -m http.server 8765 >/tmp/server.log 2>&1 &
+      - run: |
+          mkdir -p review
+          node <<'JS'
+          const {chromium,firefox,webkit}=require('/tmp/audit/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            let n=0;
+            for(const [name,type] of Object.entries({chromium,firefox,webkit})){
+              const browser=await type.launch();
+              for(const width of [390,1440]){
+                const page=await browser.newPage({viewport:{width,height:900}});
+                const errors=[];page.on('pageerror',e=>errors.push(e.message));
+                for(const [file,id,expected] of [
+                  ['system-notes.html','pixel-to-teach','The local engine records repeated columns as structural candidates.'],
+                  ['research-atlas.html','mercury','Communication is not only the transmission of information.'],
+                  ['research-atlas.html','failure-to-communicate','The comparison draws attention to the writing gesture'],
+                  ['teaching-lab.html','','Spanish-speaking learners']]){
+                  await page.goto('about:blank');
+                  const response=await page.goto('http://localhost:8765/'+file+(id?'#'+id:''));
+                  assert.equal(response.status(),200);
+                  const section=id?page.locator('#'+id):page.locator('header').filter({has:page.locator('h1')}).first();
+                  await section.waitFor({state:'visible'});
+                  assert((await section.innerText()).includes(expected));
+                  await page.evaluate(()=>document.fonts.ready);
+                  assert((await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=2);
+                  await page.screenshot({path:'review/'+name+'-'+width+'-'+(id||'teaching')+'.png',fullPage:true});
+                  if(id){await section.locator('a[href="#map"]').first().click();await page.locator('#map').waitFor({state:'visible'});}
+                  n++;
+                }
+                assert.deepEqual(errors,[]);
+                await page.close();
+              }
+              await browser.close();
+            }
+            console.log('Passed '+n+' checks');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-followup-screenshots
+          path: review/
