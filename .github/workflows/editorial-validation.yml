@@ -1,0 +1,60 @@
+name: System Notes editorial validation
+on:
+  push:
+    branches: ['editorial-system-notes-2026-12-14']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/audit playwright
+      - run: /tmp/audit/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - run: python3 -m http.server 8765 >/tmp/server.log 2>&1 &
+      - run: |
+          mkdir -p review
+          node <<'JS'
+          const {chromium,firefox,webkit}=require('/tmp/audit/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          const fs=require('fs');
+          (async()=>{
+            const results=[];
+            const ids=['learning','architecture','explanation','bridge','scale','knowledge-design'];
+            for(const [name,type] of Object.entries({chromium,firefox,webkit})){
+              const browser=await type.launch();
+              for(const width of [390,1440]){
+                const page=await browser.newPage({viewport:{width,height:900}});
+                const errors=[];page.on('pageerror',e=>errors.push(e.message));
+                for(const id of ids){
+                  const response=await page.goto('http://localhost:8765/system-notes.html#'+id);
+                  assert.equal(response.status(),200);
+                  await page.locator('#'+id).waitFor({state:'visible'});
+                  await page.evaluate(()=>document.fonts.ready);
+                  assert((await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=2);
+                  await page.screenshot({path:'review/'+name+'-'+width+'-'+id+'.png',fullPage:true});
+                  await page.locator('#'+id+' a[href="#map"]').first().click();
+                  await page.locator('#map').waitFor({state:'visible'});
+                  results.push({name,width,id,pass:true});
+                }
+                assert.deepEqual(errors,[]);
+                await page.close();
+              }
+              await browser.close();
+            }
+            fs.writeFileSync('review/results.json',JSON.stringify(results,null,2));
+            console.log('Passed '+results.length+' article and navigation checks');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - run: |
+          git show da959faaeb15bd0e2d458b22c8b60bfbe4a7bab6:system-notes.html > review/system-notes-original.html
+          cp system-notes.html review/system-notes-revised.html
+          git diff da959faaeb15bd0e2d458b22c8b60bfbe4a7bab6 -- system-notes.html > review/editorial-changes.diff
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: system-notes-editorial-review
+          path: review/
