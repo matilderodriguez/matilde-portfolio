@@ -1,7 +1,7 @@
 'use strict';
 
 (() => {
-  // All three versions and the review evidence were authored for this fictional demonstration.
+  // Adapted from Matilde Rodríguez’s professional EN–ES translation work; displayed versions and review evidence are demonstration adaptations, not a record of actual client incidents.
   const sections = [
     {
       id: 'case-scope', title: 'Overview', es: 'Descripción',
@@ -170,7 +170,7 @@
     get('case-view-title').textContent = modes[mode];
     get('case-view-note').textContent = mode === 'compare'
       ? 'Changed wording appears side by side or in sequence.'
-      : 'Complete fictional product listing.';
+      : 'Complete adapted product listing.';
     for (const button of controls.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.value === mode));
     }
