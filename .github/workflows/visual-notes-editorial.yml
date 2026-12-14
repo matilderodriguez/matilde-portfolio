@@ -33,7 +33,7 @@ jobs:
                   ['photo-intensity-volume','I use the cover as an analogy for productive effort']]){
                   console.log(name,width,id);
                   await page.goto('about:blank');
-                  const response=await page.goto('http://localhost:8765/visual-notes.html#'+id);
+                  const response=await page.goto('http://localhost:8765/visual-notes.html?check='+name+'-'+width+'-'+id+'#'+id);
                   assert.equal(response.status(),200);
                   const section=page.locator('#'+id);
                   await section.waitFor({state:'visible'});
