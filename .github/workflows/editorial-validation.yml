@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -30,6 +32,7 @@ jobs:
                 const page=await browser.newPage({viewport:{width,height:900}});
                 const errors=[];page.on('pageerror',e=>errors.push(e.message));
                 for(const id of ids){
+                  await page.goto('about:blank');
                   const response=await page.goto('http://localhost:8765/system-notes.html#'+id);
                   assert.equal(response.status(),200);
                   await page.locator('#'+id).waitFor({state:'visible'});
@@ -49,7 +52,9 @@ jobs:
             console.log('Passed '+results.length+' article and navigation checks');
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
-      - run: |
+      - if: always()
+        run: |
+          mkdir -p review
           git show da959faaeb15bd0e2d458b22c8b60bfbe4a7bab6:system-notes.html > review/system-notes-original.html
           cp system-notes.html review/system-notes-revised.html
           git diff da959faaeb15bd0e2d458b22c8b60bfbe4a7bab6 -- system-notes.html > review/editorial-changes.diff
