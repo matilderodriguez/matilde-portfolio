@@ -105,7 +105,7 @@ async function initialiseBIOS() {
 
     const serial = position => String(position + 1).padStart(2, '0');
     function filename(id) {
-        const canonical = {'research-atlas':'RESEARCH-LAB','invariance-lab':'VISUAL-COMPARISONS','pattern-engine':'PATTERN-ENGINE','code-lab':'INTERACTIVE-CODE-LAB','curriculum-design':'CURRICULUM-ARCHITECTURE','technical-writing':'TECHNICAL-DOCUMENTATION','map':'SYSTEM-DIRECTORY'};
+        const canonical = {'knowledge-to-learning-studio':'KNOWLEDGE-REVIEW-STUDIO','research-atlas':'RESEARCH-LAB','invariance-lab':'VISUAL-COMPARISONS','pattern-engine':'PATTERN-ENGINE','code-lab':'INTERACTIVE-CODE-LAB','curriculum-design':'CURRICULUM-ARCHITECTURE','technical-writing':'TECHNICAL-DOCUMENTATION','map':'SYSTEM-DIRECTORY'};
         return (canonical[id] || id.toUpperCase()) + '.TXT';
     }
 
