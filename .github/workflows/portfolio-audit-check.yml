@@ -1,7 +1,7 @@
 name: Portfolio browser audit
 on:
   push:
-    branches: ['fix/portfolio-audit', 'audit-final-validation-2026-12-12']
+    branches: ['audit-system-notes-navigation']
 permissions:
   contents: read
 jobs:
@@ -86,6 +86,36 @@ jobs:
                 await page.evaluate(()=>location.hash='bilingual');
                 await page.locator('#bilingual').waitFor({state:'visible'});
                 assert.equal(await page.locator('#bq-rationale').inputValue(),'Example comparison checked.');
+              });
+              await check('System Notes simplified navigation',async()=>{
+                await page.goto(base+'system-notes.html');
+                assert(await page.locator('.sys-map img').first().isVisible());
+                assert.equal(await page.locator('#map a').count(),28);
+                await page.locator('.sys-all-notes > summary').click();
+                await page.locator('.sys-all-notes a[href="#before-learning"]').click();
+                await page.locator('#before-learning').waitFor({state:'visible'});
+                await page.locator('#before-learning .back a').click();
+                await page.locator('#map').waitFor({state:'visible'});
+                await page.locator('.sys-directory > summary').click();
+                assert.equal(await page.locator('.sys-directory a').count(),4);
+                for(const href of ['C1%20Programme%20Syllabus.pdf','C2%20Programme.pdf'])assert.equal((await page.request.get(base+href)).status(),200);
+              });
+              await check('BIOS record and return',async()=>{
+                await page.goto(base+'system-notes-bios.html');
+                await page.locator('#bios-records a[data-item]').first().waitFor();
+                await page.locator('#bios-records a[data-item]').first().click();
+                await page.locator('#record-reader').waitFor({state:'visible'});
+                await page.locator('#return-to-mode').click();
+                await page.locator('#mode-landing').waitFor({state:'visible'});
+              });
+              await check('Editorial and Atlas record navigation',async()=>{
+                for(const mode of ['editorial','atlas']){
+                  await page.goto(base+'system-notes-'+mode+'.html');
+                  await page.locator('a[data-record="pixel-to-teach"]').first().click();
+                  await page.locator('#record-reader').waitFor({state:'visible'});
+                  await page.locator('#return-to-mode').click();
+                  await page.locator('#mode-landing').waitFor({state:'visible'});
+                }
               });
               await check('Code Lab retry and map',async()=>{
                 await page.goto(base+'system-notes.html#code-lab');
