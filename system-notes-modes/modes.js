@@ -19,11 +19,12 @@ function renderLocation() {
         return;
     }
 
-    const id = decodeURIComponent(location.hash.slice(readingPrefix.length));
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(readingPrefix.length)); }
+    catch { id = 'map'; }
     const target = recordURL(id);
     if (reader.hidden || originalLink.href !== target.href) {
-        if (frame.getAttribute('src')) frame.contentWindow.location.replace(target);
-        else frame.src = target;
+        frame.src = target.href;
     }
     originalLink.href = target;
     landing.hidden = true;
@@ -38,7 +39,7 @@ function openRecord(id, link) {
 }
 
 function syncOriginalLocation() {
-    if (reader.hidden) return;
+    if (reader.hidden || !location.hash.startsWith(readingPrefix)) return;
     let url;
     try {
         url = new URL(frame.contentWindow.location.href);
@@ -72,7 +73,7 @@ window.addEventListener('hashchange', renderLocation);
 renderLocation();
 
 const directories = [
-    { name: 'PROJECTS', index: 'Professional Work', records: ['pixel-to-teach', 'curriculum-design', 'technical-writing', 'code-lab'] },
+    { name: 'PROJECTS', index: 'Professional Work', records: ['pixel-to-teach', 'knowledge-to-learning-studio', 'curriculum-design', 'technical-writing', 'code-lab'] },
     { name: 'METHODS', index: 'Methods', records: ['architecture', 'learning-design', 'learning', 'explanation', 'clarity', 'reusable', 'bridge', 'knowledge-design', 'before-learning', 'scale', 'tools'] },
     { name: 'RESEARCH', index: 'Lab · Research & Experiments', records: ['research-atlas', 'patterns', 'mercury', 'pallas', 'failure-to-communicate', 'decision-maps', 'invariance-lab', 'pattern-engine', 'map'] }
 ];
