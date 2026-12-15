@@ -1,7 +1,7 @@
 name: Portfolio browser audit
 on:
   push:
-    branches: ['fix/portfolio-audit', 'audit-final-validation-2026-12-12']
+    branches: ['audit-system-notes-studio']
 permissions:
   contents: read
 jobs:
@@ -87,6 +87,62 @@ jobs:
                 await page.locator('#bilingual').waitFor({state:'visible'});
                 assert.equal(await page.locator('#bq-rationale').inputValue(),'Example comparison checked.');
               });
+              await check('System Notes simplified navigation',async()=>{
+                await page.goto(base+'system-notes.html');
+                assert(await page.locator('.sys-map img').first().isVisible());
+                assert.equal(await page.locator('#map a').count(),29);
+                await page.locator('.sys-all-notes > summary').click();
+                await page.locator('.sys-all-notes a[href="#before-learning"]').click();
+                await page.locator('#before-learning').waitFor({state:'visible'});
+                await page.locator('#before-learning .back a').click();
+                await page.locator('#map').waitFor({state:'visible'});
+                await page.locator('.sys-directory > summary').click();
+                assert.equal(await page.locator('.sys-directory a').count(),4);
+                for(const href of ['C1%20Programme%20Syllabus.pdf','C2%20Programme.pdf'])assert.equal((await page.request.get(base+href)).status(),200);
+              });
+              await check('BIOS record and return',async()=>{
+                await page.goto(base+'system-notes-bios.html');
+                await page.locator('#bios-records a[data-item]').first().waitFor();
+                await page.locator('#bios-records a[data-item]').first().click();
+                await page.locator('#record-reader').waitFor({state:'visible'});
+                await page.locator('#return-to-mode').click();
+                await page.locator('#mode-landing').waitFor({state:'visible'});
+              });
+              await check('Editorial and Atlas record navigation',async()=>{
+                for(const mode of ['editorial','atlas']){
+                  await page.goto(base+'system-notes-'+mode+'.html');
+                  await page.locator('a[data-record="pixel-to-teach"]').first().click();
+                  await page.locator('#record-reader').waitFor({state:'visible'});
+                  await page.locator('#return-to-mode').click();
+                  await page.locator('#mode-landing').waitFor({state:'visible'});
+                }
+              });
+              await check('New studio Original and BIOS',async()=>{
+                await page.goto(base+'system-notes.html');
+                await page.locator('#map a[href="#knowledge-to-learning-studio"]').click();
+                await page.locator('#knowledge-to-learning-studio').waitFor({state:'visible'});
+                assert.match(await page.locator('#knowledge-to-learning-studio').innerText(),/Private, unpublished prototype/);
+                await page.locator('#knowledge-to-learning-studio .back a').click();
+                await page.locator('#map').waitFor({state:'visible'});
+                await page.goto(base+'system-notes-bios.html');
+                await page.locator('#bios-records a[data-item="knowledge-to-learning-studio"]').click();
+                await page.locator('#record-reader').waitFor({state:'visible'});
+                await page.frameLocator('#original-reader').locator('#knowledge-to-learning-studio').waitFor({state:'visible'});
+                await page.locator('#return-to-mode').click();
+                await page.locator('#mode-landing').waitFor({state:'visible'});
+              });
+              for(const mode of ['editorial','atlas']){
+                await check(mode+' studio and repeated reader navigation',async()=>{
+                  await page.goto(base+'system-notes-'+mode+'.html');
+                  for(const id of ['knowledge-to-learning-studio','pixel-to-teach','knowledge-to-learning-studio']){
+                    await page.locator('a[data-record="'+id+'"]').first().click();
+                    await page.locator('#record-reader').waitFor({state:'visible'});
+                    await page.frameLocator('#original-reader').locator('#'+id).waitFor({state:'visible'});
+                    await page.locator('#return-to-mode').click();
+                    await page.locator('#mode-landing').waitFor({state:'visible'});
+                  }
+                });
+              }
               await check('Code Lab retry and map',async()=>{
                 await page.goto(base+'system-notes.html#code-lab');
                 await page.locator('#lab-change-pattern').click();
