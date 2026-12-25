@@ -110,3 +110,7 @@ For each user-requested portfolio change, including small wording corrections, a
 
 ## 2026-12-12 — Visual Notes mobile index
 - Replaced standalone separators in selected research links with wrapping flex spacing. All four links and archive entries retained. Static source checked; final browser verification pending.
+
+## 2026-12-25 — CV employment dates correction
+- Replaced `Matilde_Rodriguez_ASCII_A4.pdf` with the corrected PDF approved in the owner's CV work: Accenture (Sep 2017–Sep 2018), Dancover (Sep 2017–present) and O2 Telefónica (Jan 2013–Jun 2017). Preserved the download filename and link, terminal design and all other CV text.
+- Original retained in `backups/Matilde_Rodriguez_ASCII_A4_2026-12-25_previous.pdf`. Verified the corrected one-page vector PDF opens, renders and contains the intended dates; extracted text comparison confirms only the three dates changed. Both versions use the same A3 page size despite the existing filename. GitHub Pages deployment and live download to be checked after publishing.
